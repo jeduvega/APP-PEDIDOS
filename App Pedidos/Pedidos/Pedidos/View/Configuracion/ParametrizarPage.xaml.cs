@@ -407,8 +407,8 @@ namespace Pedidos.View.Configuracion
 
                 LoadingScreen(true, "Realizando copia de seguridad...");
                 await Task.Delay(500);
-                await FileManager.CopyFile("App_Plus.sqlite", "APL Copias");
-                await FileManager.CopyFile("App_Plus_Location.sqlite", "APL Copias");
+                await FileManager.CopyFile("App_Plus.sqlite", "Xion");
+                await FileManager.CopyFile("App_Plus_Location.sqlite", "Xion");
                 TextoDeEspera = "Copia de seguridad realizada exitosamente";
                 await Task.Delay(500);
                 LoadingScreen(false);
@@ -432,7 +432,7 @@ namespace Pedidos.View.Configuracion
 
                 LoadingScreen(true, "Restaurando base de datos...");
 
-                var destFolder = await SystemFolderManagement.ManageFolder("APL Copias", "App_Plus.sqlite");
+                var destFolder = await SystemFolderManagement.ManageFolder("Xion", "App_Plus.sqlite");
                 var fromFile = destFolder.Path + "/App_Plus.sqlite";
 
                 var config = DependencyService.Get<IConfig>();
@@ -582,7 +582,7 @@ namespace Pedidos.View.Configuracion
         {
             Device.BeginInvokeOnMainThread(async () =>
             {
-                await FileManager.CopyFile("App_Plus_Backup.sqlite", "APL Copias", "App_Plus.sqlite");
+                await FileManager.CopyFile("App_Plus_Backup.sqlite", "Xion", "App_Plus.sqlite");
             });
 
             var config = DependencyService.Get<IConfig>();

@@ -2399,8 +2399,8 @@ namespace Pedidos.View.Pedido
 
         private async Task LimpiarVista()
         {
-            await CopiarBd("App_Plus.sqlite", "APL Copias");
-            await CopiarBd("App_Plus_Location.sqlite", "APL Copias");
+            await CopiarBd("App_Plus.sqlite", "Xion");
+            await CopiarBd("App_Plus_Location.sqlite", "Xion");
             Cliente = null;
         }
 
