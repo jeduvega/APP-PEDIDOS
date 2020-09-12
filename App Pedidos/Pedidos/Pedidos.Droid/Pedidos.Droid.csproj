@@ -466,6 +466,7 @@
     <AndroidResource Include="Resources\drawable\clean_broom_blue.png" />
     <AndroidResource Include="Resources\drawable\ic_more_horiz_black_36dp.png" />
     <AndroidResource Include="Resources\drawable\xion_slogan_azul.png" />
+    <AndroidResource Include="Resources\drawable\xion_fondo.png" />
     <Content Include="Scripts\jquery-3.2.1.intellisense.js" />
     <Content Include="Scripts\jquery-3.2.1.js" />
     <Content Include="Scripts\jquery-3.2.1.min.js" />

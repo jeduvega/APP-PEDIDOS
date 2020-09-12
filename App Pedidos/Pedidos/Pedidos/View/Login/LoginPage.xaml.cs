@@ -522,7 +522,7 @@ namespace Pedidos.View.Login
             if (string.IsNullOrEmpty(GlobalVar.Imei))
                 throw new Exception($"Imei no valido, Imei : {GlobalVar.Imei}");
 
-            var nroEquipo = await _pCajaServidorService.GetNroEquipoXImei(GlobalVar.Imei);
+            var nroEquipo = await _pCajaServidorService.GetNroEquipoXImei("351878091946990");
 
             if (nroEquipo == 0)
                 throw new Exception("Este dispositivo no tiene asignado un identificador de equipo asignado en el sistema principal, contacte con el administrador para mas información!");

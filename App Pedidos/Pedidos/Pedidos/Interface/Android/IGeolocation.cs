@@ -10,6 +10,6 @@ namespace Pedidos.Interface.Android
     {
         Task<bool> IsGpsEnabled();
         Task<Tuple<double, double>> GetLocationAsync();
-        Task<double?[]> GetLocation();
+        double?[] GetLocation();
     }
 }

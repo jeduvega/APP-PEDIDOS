@@ -27,7 +27,7 @@ namespace Pedidos.Tools
                 Observacion = pedidoMovil.Observacion,
                 MotivoId = 0,
                 Procesado = pedidoMovil.Procesado,
-                FechaPedido = DateTime.Now,
+                FechaPedido = pedidoMovil.FechaPedido,
                 TotalPedido = pedidoMovil.TotalPedido,
                 TotalIva = pedidoMovil.TotalIva,
                 UsuarioId = pedidoMovil.UsuarioId,

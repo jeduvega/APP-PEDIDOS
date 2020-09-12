@@ -27,7 +27,7 @@ namespace Pedidos.LocalServices
         public List<ProductosSinExistencia> GuardarPedido(PedidoMovil pedido)
         {
             var nP = EntityConverterMovil.PedidoMovilToPedidoDb(pedido);
-            var idPedido = UnitOfWorkGlobal.PedidoRepository.Insert2(nP);
+            UnitOfWorkGlobal.PedidoRepository.Insert2(nP);
 
             if (!pedido.PedidoDetalle.Any()) return new List<ProductosSinExistencia>();
             var nuevoDetalle = EntityConverterMovil.DetalleMovilToDetalleDb(pedido.PedidoDetalle.ToList());

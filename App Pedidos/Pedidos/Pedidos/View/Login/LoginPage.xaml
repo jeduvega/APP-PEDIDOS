@@ -61,7 +61,7 @@
             </Image>
 
             <Image 
-                Source="xion_slogan_azul"
+                Source="xion_fondo"
                 AbsoluteLayout.LayoutFlags="All" 
                 AbsoluteLayout.LayoutBounds=".5, -.2, .65, .6"/>
 

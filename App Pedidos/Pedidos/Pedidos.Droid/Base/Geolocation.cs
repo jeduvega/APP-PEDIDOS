@@ -45,17 +45,17 @@ namespace Pedidos.Droid.Base
             return Task.FromResult(_locationManager.IsProviderEnabled(LocationManager.GpsProvider));
         }
 
-        public async Task<double?[]> GetLocation()
+        public double?[] GetLocation()
         {
             var loc = new double?[2];
 
-            if (_locationManager.AllProviders.Count <= 0) return null;
+            if (_locationManager.AllProviders.Count <= 0) return loc;
             var provider = _locationManager.GetBestProvider(new Criteria { Accuracy = Accuracy.Fine, PowerRequirement = Power.Medium }, true);
+            if(provider == null) return loc;
             if (_locationManager.IsProviderEnabled(provider))
             {
                 var ubicacion = _locationManager.GetLastKnownLocation(provider);
-
-                if (ubicacion == null) return null;
+                if (ubicacion == null) return loc;
 
                 loc[0] = ubicacion.Latitude;
                 loc[1] = ubicacion.Longitude;
@@ -63,7 +63,7 @@ namespace Pedidos.Droid.Base
                 return loc;
             }
 
-            return null;
+            return loc;
         }
     }
 }

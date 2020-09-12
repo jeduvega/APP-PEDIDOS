@@ -5310,13 +5310,16 @@ namespace Pedidos.Droid
 			public const int visitados = 2131165588;
 			
 			// aapt resource value: 0x7F070195
-			public const int xion_slogan_azul = 2131165589;
+			public const int xion_fondo = 2131165589;
 			
 			// aapt resource value: 0x7F070196
-			public const int zona = 2131165590;
+			public const int xion_slogan_azul = 2131165590;
 			
 			// aapt resource value: 0x7F070197
-			public const int zoom_blue = 2131165591;
+			public const int zona = 2131165591;
+			
+			// aapt resource value: 0x7F070198
+			public const int zoom_blue = 2131165592;
 			
 			static Drawable()
 			{

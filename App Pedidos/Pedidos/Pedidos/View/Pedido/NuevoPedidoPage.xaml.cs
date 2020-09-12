@@ -618,7 +618,7 @@ namespace Pedidos.View.Pedido
         private async Task SaveData(ZPedidoDb pedidoZ, List<ZPedidoDetalleDb> detalleZ, List<ZPedidoComboDb> combos)
         {
             var locationService = DependencyService.Get<IGeolocation>();
-            var location = await locationService.GetLocation();
+            var location =  locationService.GetLocation();
             var visitado = GetClienteVisitadoNuevo(pedidoZ.IdCliente, pedidoZ.PedidoId, 0, string.Empty, location);
             var pedidoMovil = GetPedidoConstruido(pedidoZ, detalleZ, combos, visitado);
 
@@ -716,7 +716,7 @@ namespace Pedidos.View.Pedido
             var pedidoZ = _zPedidoLocalService.GetPedidoZ();
 
             var locationService = DependencyService.Get<IGeolocation>();
-            var location = await locationService.GetLocation();
+            var location = locationService.GetLocation();
 
             var visitado = GetClienteVisitadoNuevo(pedidoZ.IdCliente, string.Empty, Motivo, ObservacionMotivo, location);
 
