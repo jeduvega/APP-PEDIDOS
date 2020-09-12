@@ -1,0 +1,573 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pedidos.View.Configuracion.ParametrizarPage"
+             xmlns:controls="clr-namespace:Messier16.Forms.Controls;assembly=Messier16.Forms.Controls"
+             xmlns:customViews="clr-namespace:Pedidos.CustomRenderers.Android;assembly=Pedidos"
+             Title="Configuración">
+
+    <ContentPage.ToolbarItems>
+        
+        <ToolbarItem 
+            Text="Guardar" 
+            Clicked="TbiGuardar_OnClicked"/>
+        
+        <ToolbarItem 
+            Text="Actualizar equipo" 
+            Order="Secondary" 
+            Clicked="TbiActualizar_OnClicked"/>
+        
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Content>
+        
+        <StackLayout>
+
+            <!--<TableView
+                Intent="Form">
+
+                <TableRoot>
+
+                    <TableSection 
+                        Title="Dispositivo">
+
+                        <EntryCell
+                        Label="Equipo"
+                        Placeholder="Digite id del equipo"
+                        LabelColor="#001850"/>
+
+                        <SwitchCell
+                        Text="Contexto de Trabajo:"/>
+
+
+                    </TableSection>
+
+                    <TableSection Title="Sincronización">
+
+                        <ImageCell
+                            Text="Cargar"
+                            Detail="Presione para cargar los datos al servidor."
+                            ImageSource="upload_blue"/>
+
+                        <ImageCell
+                            Text="Descargar"
+                            Detail="Presione para descargar los datos de la app."
+                            ImageSource="download_blue"/>
+                    </TableSection>
+
+                    <TableSection Title="Dispositivo">
+
+                    </TableSection>
+
+                </TableRoot>
+
+            </TableView>-->
+
+            <Grid 
+                VerticalOptions="FillAndExpand" 
+                HorizontalOptions="FillAndExpand">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackLayout
+                    x:Name="mainStackContainer"
+                    Grid.Row="0" 
+                    Grid.Column="0"
+                    HorizontalOptions="FillAndExpand"
+                    VerticalOptions="FillAndExpand">
+
+                    <!--Seccion Dispositivo-->
+                    <StackLayout>
+
+                        <Label
+                            HorizontalOptions="FillAndExpand"
+                            HorizontalTextAlignment="Center"
+                            Text="Dispositivo"
+                            BackgroundColor="{StaticResource accent}"
+                            TextColor="White"
+                            FontSize="Medium"/>
+
+                        <Grid 
+                            VerticalOptions="FillAndExpand" 
+                            HorizontalOptions="FillAndExpand">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackLayout 
+                                Grid.Row="0" 
+                                Grid.Column="0"
+                                VerticalOptions="FillAndExpand"
+                                HorizontalOptions="FillAndExpand"
+                                Padding="6">
+
+                                <Label
+                                    Text="Equipo"
+                                    FontSize="Small"
+                                    TextColor="Black"
+                                    VerticalOptions="CenterAndExpand"
+                                    HorizontalOptions="CenterAndExpand"/>
+
+                                <Label
+                                    Text="Equipo"
+                                    x:Name="LblNroEquipo"
+                                    FontSize="Medium"
+                                    FontAttributes="Bold"
+                                    TextColor="Black"
+                                    VerticalOptions="CenterAndExpand"
+                                    HorizontalOptions="CenterAndExpand"/>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Grid.Row="0" 
+                                Grid.Column="1"
+                                Grid.ColumnSpan="2"
+                                VerticalOptions="FillAndExpand"
+                                HorizontalOptions="FillAndExpand"
+                                Orientation="Horizontal"
+                                Padding="6">
+
+                                <Label
+                                    Text="Contexto de Trabajo:"
+                                    FontSize="Small"
+                                    TextColor="Black"
+                                    VerticalOptions="CenterAndExpand"
+                                    HorizontalOptions="Start"/>
+
+                                <StackLayout 
+                                    HorizontalOptions="FillAndExpand"
+                                    VerticalOptions="CenterAndExpand"
+                                    Orientation="Vertical"
+                                    Spacing="5">
+
+                                    <Label 
+                                        x:Name="lblContexto" 
+                                        Text="Contexto"
+                                        FontSize="Small" 
+                                        HorizontalOptions="Center"/>
+
+                                    <Switch 
+                                        x:Name="boolServidor" 
+                                        HorizontalOptions="Center"
+                                        Toggled="SwitchServidor_OnToggled"/>
+                                </StackLayout>
+                                
+                            </StackLayout>
+                            
+                        </Grid>
+
+                    </StackLayout>
+
+                    <!--Seccion Sincronizacion-->
+                    <StackLayout>
+
+                        <Label
+                            HorizontalOptions="FillAndExpand"
+                            HorizontalTextAlignment="Center"
+                            Text="Sincronización"
+                            BackgroundColor="{StaticResource accent}"
+                            TextColor="White"
+                            FontSize="Medium"/>
+
+                        <Grid 
+                            VerticalOptions="FillAndExpand" 
+                            HorizontalOptions="FillAndExpand">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackLayout 
+                                Grid.Row="0" 
+                                Grid.Column="0"
+                                VerticalOptions="FillAndExpand"
+                                HorizontalOptions="FillAndExpand"
+                                Padding="6">
+
+                                <Label
+                                    Text="Descargar"
+                                    FontSize="Small"
+                                    TextColor="Black"
+                                    VerticalOptions="Start"
+                                    HorizontalOptions="CenterAndExpand"/>
+
+                                <Image 
+                                    x:Name="sincroDatos" 
+                                    Source="download_darkblue"
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="End">
+
+                                    <Image.WidthRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="50"
+                                            Tablet="70">
+                                        </OnIdiom>
+                                    </Image.WidthRequest>
+
+                                    <Image.HeightRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="35"
+                                            Tablet="40">
+                                        </OnIdiom>
+                                    </Image.HeightRequest>
+
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer 
+                                            Tapped="SincronizarAppData_OnTapped"/>
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Grid.Row="0" 
+                                Grid.Column="1"
+                                VerticalOptions="FillAndExpand"
+                                HorizontalOptions="FillAndExpand"
+                                Padding="6">
+
+                                <Label
+                                    Text="Subir Datos"
+                                    FontSize="Small"
+                                    TextColor="Black"
+                                    VerticalOptions="Start"
+                                    HorizontalOptions="CenterAndExpand"/>
+
+                                <Image 
+                                    x:Name="uploadDatos" 
+                                    Source="upload_darkblue"
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="End">
+
+                                    <Image.WidthRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="50"
+                                            Tablet="70">
+                                        </OnIdiom>
+                                    </Image.WidthRequest>
+
+                                    <Image.HeightRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="35"
+                                            Tablet="40">
+                                        </OnIdiom>
+                                    </Image.HeightRequest>
+
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="UploadDatos_OnTapped"/>
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </StackLayout>
+                        </Grid>
+
+                    </StackLayout>
+
+                    <!--Seccion gestion local-->
+                    <StackLayout>
+
+                        <Label
+                            HorizontalOptions="FillAndExpand"
+                            HorizontalTextAlignment="Center"
+                            Text="Gestión Local"
+                            BackgroundColor="{StaticResource accent}"
+                            TextColor="White"
+                            FontSize="Medium"/>
+
+                        <Grid 
+                            VerticalOptions="FillAndExpand" 
+                            HorizontalOptions="FillAndExpand">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <StackLayout 
+                                Grid.Row="0" 
+                                Grid.Column="0"
+                                VerticalOptions="FillAndExpand"
+                                HorizontalOptions="FillAndExpand"
+                                Padding="6">
+
+                                <Label
+                                    Text="Restaurar copia"
+                                    FontSize="Small"
+                                    TextColor="Black"
+                                    VerticalOptions="Start"
+                                    LineBreakMode="TailTruncation"
+                                    HorizontalOptions="CenterAndExpand"/>
+
+                                <Image 
+                                    x:Name="RestoreBackup" 
+                                    Source="refresh"
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="End">
+
+                                    <Image.WidthRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="50"
+                                            Tablet="70">
+                                        </OnIdiom>
+                                    </Image.WidthRequest>
+
+                                    <Image.HeightRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="35"
+                                            Tablet="40">
+                                        </OnIdiom>
+                                    </Image.HeightRequest>
+
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="RestoreBackup_OnTapped"/>
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Grid.Row="0" 
+                                Grid.Column="1"
+                                VerticalOptions="FillAndExpand"
+                                HorizontalOptions="FillAndExpand"
+                                Padding="6">
+
+                                <Label
+                                    Text="Realizar copia de seguridad"
+                                    FontSize="Small"
+                                    TextColor="Black"
+                                    VerticalOptions="Start"
+                                    LineBreakMode="TailTruncation"
+                                    HorizontalOptions="CenterAndExpand"/>
+
+                                <Image 
+                                    x:Name="MakeBackup" 
+                                    Source="refresh"
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="End">
+
+                                    <Image.WidthRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="50"
+                                            Tablet="70">
+                                        </OnIdiom>
+                                    </Image.WidthRequest>
+
+                                    <Image.HeightRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="35"
+                                            Tablet="40">
+                                        </OnIdiom>
+                                    </Image.HeightRequest>
+
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="MakeBackup_OnTapped"/>
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Grid.Row="0" 
+                                Grid.Column="2"
+                                VerticalOptions="FillAndExpand"
+                                HorizontalOptions="FillAndExpand"
+                                Padding="6">
+
+                                <Label
+                                    Text="Limpiar local"
+                                    FontSize="Small"
+                                    TextColor="Black"
+                                    VerticalOptions="Start"
+                                    LineBreakMode="TailTruncation"
+                                    HorizontalOptions="CenterAndExpand"/>
+
+                                <Image 
+                                    x:Name="ClearLocal" 
+                                    Source="clean_broom_blue"
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="End">
+
+                                    <Image.WidthRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="50"
+                                            Tablet="70">
+                                        </OnIdiom>
+                                    </Image.WidthRequest>
+
+                                    <Image.HeightRequest>
+                                        <OnIdiom 
+                                            x:TypeArguments="x:Double"
+                                            Phone="35"
+                                            Tablet="40">
+                                        </OnIdiom>
+                                    </Image.HeightRequest>
+
+                                    <Image.GestureRecognizers>
+                                        <TapGestureRecognizer Tapped="ClearLocal_OnTapped"/>
+                                    </Image.GestureRecognizers>
+                                </Image>
+                            </StackLayout>
+                        </Grid>
+
+                    </StackLayout>
+                    
+                    <!--Versión-->
+                    <StackLayout
+                        VerticalOptions="EndAndExpand"
+                        HorizontalOptions="FillAndExpand"
+                        BackgroundColor="Transparent">
+
+                        <Label
+                            VerticalOptions="CenterAndExpand"
+                            HorizontalOptions="CenterAndExpand"
+                            Text="Versión 1.1.16"
+                            FontSize="Small"
+                            TextColor="{StaticResource primaryColor}"/>
+                    </StackLayout>
+                    
+                </StackLayout>
+
+                <!--Modal del activity indicator-->
+                <StackLayout 
+                    x:Name="loadingContainer" 
+                    BackgroundColor="#60303030" 
+                    IsVisible="False"
+                    Grid.Column="0"
+                    Grid.Row="0">
+
+                    <Grid VerticalOptions="FillAndExpand">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="100"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="220"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackLayout 
+                            Grid.Column="1" 
+                            Grid.Row="1" 
+                            Padding="5" 
+                            Spacing="8" 
+                            BackgroundColor="White" 
+                            Orientation="Horizontal">
+
+                            <ActivityIndicator 
+                                IsRunning="True"
+                                HorizontalOptions="Start"
+                                x:Name="loading"/>
+
+                            <Label 
+                                Text="Descargando..."
+                                x:Name="lblCarga"
+                                HorizontalOptions="CenterAndExpand" 
+                                VerticalOptions="CenterAndExpand"/>
+
+                        </StackLayout>
+
+                    </Grid>
+
+                </StackLayout>
+
+                <!--<StackLayout 
+                    x:Name="infoContainer"
+                    IsVisible="True" 
+                    Opacity="1" 
+                    BackgroundColor="#95c6de" 
+                    Padding="0"
+                    Grid.Row="0"
+                    Grid.Column="0">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="50"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="4*"/>
+                            <RowDefinition Height="4*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackLayout
+                            Grid.Column="0"
+                            Grid.Row="0"
+                            Grid.ColumnSpan="4"
+                            Padding="10">
+
+                            <Label 
+                                Text="X" 
+                                FontSize="Large" 
+                                TextColor="Red"
+                                x:Name="lblCerrarModal" 
+                                HorizontalOptions="End"/>
+                        </StackLayout>
+
+                        <StackLayout
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Grid.Row="4">
+
+                            <Image 
+                                Source="help_half_informacion_general"  
+                                Opacity="1" 
+                                x:Name="imgDialogo"
+                                VerticalOptions="FillAndExpand"/>
+                        </StackLayout>
+
+                        <StackLayout
+                            Grid.Column="2"
+                            Grid.ColumnSpan="2"
+                            Grid.Row="1"
+                            BackgroundColor="White">
+                            
+                            <Image 
+                                Source="help_dialogo_configuracion"
+                                Opacity="1" 
+                                x:Name="imgInformacion"/>
+                        </StackLayout>
+                    </Grid>
+
+                </StackLayout>-->
+
+            </Grid>
+
+        </StackLayout>
+        
+    </ContentPage.Content>
+    
+</ContentPage>

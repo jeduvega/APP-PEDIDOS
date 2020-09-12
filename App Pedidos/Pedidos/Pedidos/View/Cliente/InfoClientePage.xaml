@@ -1,0 +1,531 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<InfoClientePage:BasePage  xmlns:InfoClientePage="clr-namespace:Pedidos.View"
+                           xmlns:circleButton="clr-namespace:ButtonCircle.FormsPlugin.Abstractions;assembly=ButtonCircle.FormsPlugin.Abstractions" xmlns="http://xamarin.com/schemas/2014/forms"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                         x:Class="Pedidos.View.Cliente.InfoClientePage"
+                         Title="Informacion del Cliente">
+    
+    <RelativeLayout 
+        x:Name="mainContainer">
+
+        <ScrollView 
+            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}" 
+            RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
+            RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}">
+
+            <StackLayout
+                x:Name="infoContainer" 
+                Spacing="8" 
+                Padding="4">
+
+                <!--Seccion Datos Personales-->
+                <StackLayout
+                    Padding="0"
+                    Spacing="0">
+
+                    <Frame 
+                        Padding="4" 
+                        BackgroundColor="{StaticResource primaryColor}"
+                        x:Name="personalContainer">
+
+                        <StackLayout 
+                        Spacing="5" 
+                        Padding="2">
+
+                            <StackLayout 
+                                Padding="2" 
+                                Orientation="Horizontal" 
+                                HorizontalOptions="FillAndExpand">
+
+                                <Image 
+                                    Source="circle_person_blue"/>
+
+                                <Label 
+                                    Text="Datos Personales" 
+                                    TextColor="White"
+                                    FontSize="Medium" 
+                                    HorizontalOptions="StartAndExpand"/>
+
+                                <Image 
+                                    Source="arrow_down_blue" 
+                                    HorizontalOptions="End"
+                                    x:Name="rotarImg" 
+                                    Rotation="180" 
+                                    WidthRequest="25" 
+                                    HeightRequest="25"/>
+
+                                <StackLayout.GestureRecognizers>
+
+                                    <TapGestureRecognizer 
+                                        Tapped="personalData_OnTapped"/>
+                                </StackLayout.GestureRecognizers>
+
+                            </StackLayout>
+
+                        </StackLayout>
+
+                    </Frame>
+
+                    <Frame 
+                        Padding="8" 
+                        BackgroundColor="White"
+                        x:Name="personalData">
+
+                        <Grid 
+                            x:Name="infoPersonal" 
+                            ColumnSpacing="5" 
+                            RowSpacing="1">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!--Fila 0-1-->
+                            <Label 
+                                Text="Nombres:" 
+                                Grid.Row="0" 
+                                Grid.Column="0"
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"
+                                HorizontalTextAlignment="Start"/>
+
+                            <Label 
+                                x:Name="lblNombre" 
+                                Text="Nombre" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="1" 
+                                Grid.Column="0" 
+                                FontSize="Small"/>
+
+                            <Label 
+                                Text="Apellidos:" 
+                                Grid.Row="0" 
+                                Grid.Column="1"
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"
+                                HorizontalTextAlignment="Start"/>
+
+                            <Label 
+                                x:Name="lblApellido" 
+                                Text="Apellido" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="1" 
+                                Grid.Column="1" 
+                                FontSize="Small"/>
+
+                            <!--Fila 2-3-->
+                            <Label 
+                                Text="Documento" 
+                                Grid.Row="2" 
+                                Grid.Column="0"
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"
+                                HorizontalTextAlignment="Start"/>
+
+                            <Label 
+                                x:Name="lblDocumentoIdentidad" 
+                                Text="Tipo de documento" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="3" 
+                                Grid.Column="0" 
+                                FontSize="Small"/>
+
+                            <Label 
+                                Text="Nro. Documento" 
+                                Grid.Row="2" 
+                                Grid.Column="1"
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"
+                                HorizontalTextAlignment="Start"/>
+
+                            <Label  
+                                x:Name="lblNroDocumento" 
+                                Text="Nro. Documento" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="3" 
+                                Grid.Column="1" 
+                                FontSize="Small"/>
+
+                            <!--Fila 4-5-->
+                            <Label 
+                                Text="Teléfono" 
+                                Grid.Row="4" 
+                                Grid.Column="0"
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"
+                                HorizontalTextAlignment="Start" 
+                                />
+
+                            <Label 
+                                x:Name="lblTelefono" 
+                                Text="Nro. Teléfono" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="5" 
+                                Grid.Column="0" 
+                                FontSize="Small"/>
+
+                            <Label 
+                                Text="Correo Electrónico" 
+                                Grid.Row="4" 
+                                Grid.Column="1"
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"
+                                HorizontalTextAlignment="Start"/>
+
+                            <Label 
+                                x:Name="lblEmail" 
+                                Text="Correo electrónico" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="5"
+                                Grid.Column="1" 
+                                FontSize="Small"/>
+
+                        </Grid>
+
+                    </Frame>
+                    
+                </StackLayout>
+
+                <!--Seccion Datos de Ubicación-->
+                <StackLayout
+                    Padding="0"
+                    Spacing="0">
+
+                    <Frame 
+                        Padding="4" 
+                        BackgroundColor="{StaticResource primaryColor}"
+                        x:Name="locationContainer">
+
+                        <StackLayout 
+                            Spacing="5" 
+                            Padding="2">
+
+                            <StackLayout 
+                                Padding="2" 
+                                Orientation="Horizontal">
+
+                                <Image 
+                                    Source="route_hint_blue"/>
+
+                                <Label 
+                                    Text="Ubicación" 
+                                    TextColor="White"
+                                    FontSize="Medium" 
+                                    HorizontalOptions="StartAndExpand"/>
+
+                                <Image 
+                                    Source="arrow_down_blue" 
+                                    HorizontalOptions="End"
+                                    x:Name="rotarImg1" 
+                                    WidthRequest="25"
+                                    HeightRequest="25"/>
+
+                                <StackLayout.GestureRecognizers>
+
+                                    <TapGestureRecognizer 
+                                        Tapped="locationData_OnTapped"/>
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+
+                        </StackLayout>
+
+                    </Frame>
+
+                    <Frame 
+                        Padding="8" 
+                        BackgroundColor="White"
+                        x:Name="locationData" 
+                        IsVisible="False">
+
+                        <Grid 
+                            x:Name="infoLocation" 
+                            ColumnSpacing="5" 
+                            RowSpacing="1">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!--Fila 0-1-->
+                            <Label 
+                                Text="País" 
+                                Grid.Row="0" 
+                                Grid.Column="0"
+                                HorizontalTextAlignment="Start" 
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"/>
+
+                            <Label 
+                                x:Name="lblPais" 
+                                Text="Pais" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="1" 
+                                Grid.Column="0" 
+                                FontSize="Small"/>
+
+                            <Label 
+                                Text="Departamento" 
+                                Grid.Row="0" 
+                                Grid.Column="1"
+                                HorizontalTextAlignment="Start" 
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"/>
+
+                            <Label 
+                                x:Name="lblDepartamento" 
+                                Text="Departamento" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="1" 
+                                Grid.Column="1" 
+                                FontSize="Small"/>
+
+                            <!--Fila 2-3-->
+                            <Label 
+                                Text="Ciudad" 
+                                Grid.Row="2" 
+                                Grid.Column="0"
+                                HorizontalTextAlignment="Start" 
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"/>
+
+                            <Label 
+                                x:Name="lblCiudad" 
+                                Text="Ciudad" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="3" 
+                                Grid.Column="0" 
+                                FontSize="Small"/>
+
+                            <Label 
+                                Text="Barrio" 
+                                Grid.Row="2" 
+                                Grid.Column="1"
+                                HorizontalTextAlignment="Start" 
+                                TextColor="{StaticResource primaryColor}"
+                                FontSize="Small"/>
+
+                            <Label 
+                                x:Name="lblBarrio" 
+                                Text="Barrio" 
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="3" 
+                                Grid.Column="1" 
+                                FontSize="Small"/>
+
+                            <!--Fila 4-5-->
+                            <Label 
+                                Text="Dirección" 
+                                FontSize="Small"
+                                Grid.Row="4"
+                                Grid.Column="0"
+                                HorizontalTextAlignment="Start" 
+                                TextColor="{StaticResource primaryColor}"/>
+
+                            <Label 
+                                x:Name="lblDireccion" 
+                                Text="Direccion"
+                                TextColor="{StaticResource accent}"
+                                Grid.Row="5" 
+                                Grid.Column="0" 
+                                Grid.ColumnSpan="2" 
+                                FontSize="Small"/>
+
+                        </Grid>
+
+                    </Frame>
+                    
+                </StackLayout>
+
+                <!--Seccion Datos Fiscales-->
+                <StackLayout
+                    Padding="0"
+                    Spacing="0">
+
+                    <Frame 
+                        Padding="4" 
+                        BackgroundColor="{StaticResource primaryColor}"
+                        x:Name="fiscalContainer">
+
+                        <StackLayout 
+                            Spacing="5" 
+                            Padding="2">
+
+                            <StackLayout 
+                                Padding="2" 
+                                Orientation="Horizontal">
+
+                                <Image 
+                                    Source="multiuser_blue"/>
+
+                                <Label 
+                                    Text="Información Empresarial"
+                                    TextColor="White"
+                                    FontSize="Medium" 
+                                    HorizontalOptions="StartAndExpand"/>
+
+                                <Image 
+                                    Source="arrow_down_blue" 
+                                    HorizontalOptions="End"
+                                    x:Name="rotarImg2" 
+                                    WidthRequest="25" 
+                                    HeightRequest="25"/>
+
+                                <StackLayout.GestureRecognizers>
+
+                                    <TapGestureRecognizer 
+                                        Tapped="fiscalData_OnTapped"/>
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+
+                        </StackLayout>
+
+                    </Frame>
+
+                    <Frame 
+                        Padding="2" 
+                        BackgroundColor="White"
+                        x:Name="fiscalData" 
+                        IsVisible="false">
+
+                        <Grid 
+                            x:Name="infoFiscal" 
+                            ColumnSpacing="2" 
+                            RowSpacing="1">
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="20"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!--Fila 0-1-->
+                            <Label 
+                                Text="Regimen" 
+                                Grid.Row="0" 
+                                Grid.Column="0"
+                                HorizontalTextAlignment="Start" 
+                                TextColor="{StaticResource primaryColor}"/>
+
+                            <Label 
+                                x:Name="lblRegimen" 
+                                Text="Regimen" 
+                                Grid.Row="1" 
+                                Grid.Column="0" 
+                                FontSize="Small"
+                                TextColor="{StaticResource accent}"/>
+
+                            <Label 
+                                Text="Tipo de Contribuyente" 
+                                Grid.Row="0" 
+                                Grid.Column="1"
+                                HorizontalTextAlignment="Start" 
+                                TextColor="{StaticResource primaryColor}"/>
+
+                            <Label 
+                                x:Name="lblTContribuyente" 
+                                Text="Tipo Contribuyente" 
+                                Grid.Row="1"
+                                Grid.Column="1" 
+                                FontSize="Small"
+                                TextColor="{StaticResource accent}"/>
+
+                            <!--Fila 2-3-->
+                            <Label 
+                                Text="Jornada" 
+                                Grid.Row="2"
+                                Grid.Column="0"
+                                HorizontalTextAlignment="Start" 
+                                TextColor="{StaticResource primaryColor}"/>
+
+                            <Label 
+                                x:Name="lblJornada" 
+                                Text="Jornada" 
+                                Grid.Row="3" 
+                                Grid.Column="0" 
+                                FontSize="Small"
+                                TextColor="{StaticResource accent}"/>
+
+                            <Label 
+                                Text="Alias" 
+                                Grid.Row="2" 
+                                Grid.Column="1"
+                                HorizontalTextAlignment="Start" 
+                                TextColor="{StaticResource primaryColor}"/>
+
+                            <Label 
+                                x:Name="lblAlias" 
+                                Text="Alias" 
+                                Grid.Row="3" 
+                                Grid.Column="1" 
+                                FontSize="Small"
+                                TextColor="{StaticResource accent}"/>
+
+                        </Grid>
+
+                    </Frame>
+                    
+                </StackLayout>
+
+            </StackLayout>
+
+        </ScrollView>
+
+        <circleButton:CircleButton
+                    x:Name="fabBtnPedido"
+                    RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1, Constant=-75}"
+                    RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-75}" 
+                    Icon="ic_arrow_forward"
+                    Clicked="PedidoCliente_OnClicked"
+                    TextColor="White"
+                    HeightRequest="48"
+                    WidthRequest="48"
+                    BorderThickness="0" 
+                    BorderColor="OrangeRed"
+                    BackgroundColor="OrangeRed" 
+                    BorderRadius="30"/>
+        
+        <StackLayout
+                x:Name="LoadingContainer"
+                IsVisible="False"
+                BackgroundColor="#C0808080"
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+
+            <ActivityIndicator
+                    x:Name="Loading"
+                    IsRunning="False"
+                    VerticalOptions="CenterAndExpand"/>
+        </StackLayout>
+
+    </RelativeLayout>
+
+</InfoClientePage:BasePage>

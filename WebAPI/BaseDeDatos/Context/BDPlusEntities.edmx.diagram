@@ -1,0 +1,952 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="1f2135205b9942a7a82a213e7fa2fca0" Name="Diagram1">
+        <EntityTypeShape EntityType="BDPlusModel.Abono" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Actividade" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AjustePunto" Width="1.5" PointX="6.75" PointY="88.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Arp" Width="1.5" PointX="10.5" PointY="160.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ArqueoCaja" Width="1.5" PointX="5.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ArqueoCajasDetalle" Width="1.5" PointX="15.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ArqueoSeccionCierre" Width="1.5" PointX="2.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ArqueoSeccionCierreDato" Width="1.5" PointX="7.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ArqueoSeccione" Width="1.5" PointX="9.75" PointY="15.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AsociadoProductoEquipos" Width="1.5" PointX="17.25" PointY="152.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AsociadoProductoServidore" Width="1.5" PointX="21.25" PointY="183.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaBasico" Width="1.5" PointX="17.75" PointY="5.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaEvento" Width="1.5" PointX="3" PointY="15" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaEventosTraza" Width="1.5" PointX="0.75" PointY="15.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaGeneral" Width="1.5" PointX="17.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaGeneralPermiso" Width="1.5" PointX="11.75" PointY="17.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaPermiso" Width="1.5" PointX="17.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaPersona" Width="1.5" PointX="17" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaPersonasTraza" Width="1.5" PointX="14.75" PointY="1.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaProducto" Width="1.5" PointX="15" PointY="13" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AuditoriaProductosTraza" Width="1.5" PointX="12.75" PointY="13.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Averia" Width="1.5" PointX="0.75" PointY="195" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AveriasCambio" Width="1.5" PointX="3" PointY="230.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AveriasCambioDetalle" Width="1.5" PointX="5.25" PointY="216" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AveriasCambioLote" Width="1.5" PointX="7.5" PointY="238.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AveriasCambioSeriale" Width="1.5" PointX="7.5" PointY="241.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AveriasDetalle" Width="1.5" PointX="3" PointY="200.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AveriasLote" Width="1.5" PointX="5.25" PointY="195.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.AveriasSeriale" Width="1.5" PointX="5.25" PointY="207.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Balanza" Width="1.5" PointX="13.75" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Barrio" Width="1.5" PointX="1.5" PointY="108.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.BitDato" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.BitParada" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.BitSegundo" Width="1.5" PointX="8.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Bodega" Width="1.5" PointX="1.5" PointY="153.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.BonoKardex" Width="1.5" PointX="9.75" PointY="87.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Bono" Width="1.5" PointX="9.75" PointY="93.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CajaDeCompensacion" Width="1.5" PointX="10.5" PointY="163.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CambioDeMercancia" Width="1.5" PointX="6" PointY="183.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CambioDeMercanciaDetalle" Width="1.5" PointX="8.25" PointY="216.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CanalDePrecio" Width="1.5" PointX="2.25" PointY="50.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CanalDePreciosEquipos" Width="1.5" PointX="6.75" PointY="52.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CanalDePreciosExcluir" Width="1.5" PointX="4.5" PointY="46.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CanalDePreciosServidore" Width="1.5" PointX="4.5" PointY="86.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CanalDePreciosSucursal" Width="1.5" PointX="7.5" PointY="84.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Cargo" Width="1.5" PointX="10.5" PointY="166.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CargueDeMercancia" Width="1.5" PointX="5.75" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CargueDeMercanciaFactura" Width="1.5" PointX="8" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CargueDeMercanciaPendiente" Width="1.5" PointX="8" PointY="11.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CasaComercial" Width="1.5" PointX="0.75" PointY="207.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CentroDeCosto" Width="1.5" PointX="1.5" PointY="97.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Ciudad" Width="1.5" PointX="1.5" PointY="144.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteCaracteristicaSucursal" Width="1.5" PointX="26.25" PointY="120.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteCategoria" Width="1.5" PointX="10.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteClasificacion" Width="1.5" PointX="21.75" PointY="174.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteEmpresaClasificacion" Width="1.5" PointX="24" PointY="129.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteFrecuencia" Width="1.5" PointX="7.5" PointY="47.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteFrecuenciaFalla" Width="1.5" PointX="9.75" PointY="83.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteFrecuenciaHistorial" Width="1.5" PointX="12.75" PointY="87.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteFrecuenciaHistorialConsolidado" Width="1.5" PointX="6.75" PointY="121.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteFrecuenciaMovimiento" Width="1.5" PointX="12.75" PointY="83.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Cliente" Width="1.5" PointX="4.5" PointY="50" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClientesCortePunto" Width="1.5" PointX="11.75" PointY="69.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClientesEmpresa" Width="1.5" PointX="24" PointY="112" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClientesEquipos" Width="1.5" PointX="19.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClientesNuevo" Width="1.5" PointX="0.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClientesPuntoKardex" Width="1.5" PointX="6.75" PointY="94.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClientesServidore" Width="1.5" PointX="2.75" PointY="19.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClientesVisitado" Width="1.5" PointX="19.75" PointY="3.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ClienteTipo" Width="1.5" PointX="19.75" PointY="7.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Color" Width="1.5" PointX="15" PointY="250" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Concepto" Width="1.5" PointX="1.5" PointY="45.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ConceptosContabilidad" Width="1.5" PointX="6" PointY="107.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Conductor" Width="1.5" PointX="3.75" PointY="256" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ConsolidadoMovimiento" Width="1.5" PointX="3.75" PointY="117.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ConsolidadoTiposDePago" Width="1.5" PointX="3.75" PointY="120.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Conversione" Width="1.5" PointX="9" PointY="251.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ConversionesEntrada" Width="1.5" PointX="5.25" PointY="221.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ConversionesSalida" Width="1.5" PointX="11.25" PointY="215.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CreditosBancario" Width="1.5" PointX="3.75" PointY="90.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CreditosBancariosAbono" Width="1.5" PointX="6" PointY="115" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CreditosBancariosCuota" Width="1.5" PointX="6" PointY="125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Cuenta" Width="1.5" PointX="5.25" PointY="4.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CuentasAuxiliar" Width="1.5" PointX="9.75" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CuentasClase" Width="1.5" PointX="0.75" PointY="2.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CuentasGrupo" Width="1.5" PointX="3" PointY="6" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CuentasSubAuxiliar" Width="1.5" PointX="12" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.CuentasSubCuenta" Width="1.5" PointX="7.5" PointY="4.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Departamento" Width="1.5" PointX="1.5" PointY="139.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.DevolucionEntradaDeMercancia" Width="1.5" PointX="3.75" PointY="185.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.DevolucionEntradaDeMercanciaDetalle" Width="1.5" PointX="6" PointY="199.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.DevolucionEntradaDeMercanciaLote" Width="1.5" PointX="8.25" PointY="207.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.DevolucionEntradaDeMercanciaRetencione" Width="1.5" PointX="9" PointY="182.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.DevolucionEntradaDeMercanciaSeriale" Width="1.5" PointX="8.25" PointY="210.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Empleado" Width="1.5" PointX="12.75" PointY="166.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Empresa" Width="1.5" PointX="1.5" PointY="83.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EmpresasContabilidad" Width="1.5" PointX="6" PointY="104.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EmpresasParametro" Width="1.5" PointX="3.75" PointY="134.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EmpresasPlanDeCuenta" Width="1.5" PointX="3.75" PointY="126.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EnSa" Width="1.5" PointX="6.75" PointY="188.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EnSaDetalle" Width="1.5" PointX="9" PointY="200.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EnSaLote" Width="1.5" PointX="11.25" PointY="193.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EnSaSeriale" Width="1.5" PointX="11.25" PointY="210.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Entidade" Width="1.5" PointX="1.5" PointY="40" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EntidadesContabilidad" Width="1.5" PointX="9" PointY="107.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EntradaSalidaDinero" Width="1.5" PointX="19.75" PointY="10.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EntradasDeMercancia" Width="1.5" PointX="9.75" PointY="185.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EntradasDeMercanciaDetalle" Width="1.5" PointX="12" PointY="197.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EntradasDeMercanciaLote" Width="1.5" PointX="14.25" PointY="187.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EntradasDeMercanciaRetencione" Width="1.5" PointX="12" PointY="183" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EntradasDeMercanciaSeriale" Width="1.5" PointX="14.25" PointY="215.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EntradasDeMercanciaTotale" Width="1.5" PointX="12" PointY="187.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Ep" Width="1.5" PointX="10.5" PointY="169.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Equipos" Width="1.5" PointX="4.5" PointY="58.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EquiposSeccion" Width="1.5" PointX="2.25" PointY="60.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EquipoVerificadorConfig" Width="1.5" PointX="19.75" PointY="14.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EstadisticaCompra" Width="1.5" PointX="15.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EstadisticaMovimiento" Width="1.5" PointX="17.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EstadisticaMovimientosDetalle" Width="1.5" PointX="19.75" PointY="20.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EstadisticaMovimientosMes" Width="1.5" PointX="21.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EstadoCivil" Width="1.5" PointX="1.5" PointY="272.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EstadoGpsVendedor" Width="1.5" PointX="21.75" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Estrato" Width="1.5" PointX="1.5" PointY="105.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Evento" Width="1.5" PointX="24" PointY="171.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosBodega" Width="1.5" PointX="29.25" PointY="166" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosClienteFrecuencia" Width="1.5" PointX="26.25" PointY="168.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosDescuento" Width="1.5" PointX="21.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosDescuentoDetalle" Width="1.5" PointX="8.25" PointY="221.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosEquipos" Width="1.5" PointX="26.25" PointY="116.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosEquiposDetalle" Width="1.5" PointX="5.25" PointY="212" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosFinalizado" Width="1.5" PointX="26.25" PointY="171" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosGrupos" Width="1.5" PointX="26.25" PointY="176" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosGruposDetalle" Width="1.5" PointX="28.5" PointY="175.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosObsequio" Width="1.5" PointX="10.75" PointY="8.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosPunto" Width="1.5" PointX="9" PointY="213.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosPuntosDetalle" Width="1.5" PointX="11.25" PointY="222.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosRegalo" Width="1.5" PointX="26.25" PointY="165.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosServidore" Width="1.5" PointX="26.25" PointY="146.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosServidoresDetalle" Width="1.5" PointX="14.25" PointY="219" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventosTiposDePago" Width="1.5" PointX="13" PointY="9.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.EventoTiposDeCliente" Width="1.5" PointX="26.25" PointY="162" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Familia1" Width="1.5" PointX="0.75" PointY="210.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Familia2" Width="1.5" PointX="0.75" PointY="213.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Familia3" Width="1.5" PointX="0.75" PointY="217.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Familia4" Width="1.5" PointX="0.75" PointY="221.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Familia5" Width="1.5" PointX="0.75" PointY="224.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.FondoDeCesantia" Width="1.5" PointX="10.5" PointY="172.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.FondoDePension" Width="1.5" PointX="10.5" PointY="175.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Gasto" Width="1.5" PointX="12.75" PointY="175" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.GastosConcepto" Width="1.5" PointX="18" PointY="163.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.GastosDescargue" Width="1.5" PointX="15" PointY="174.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.GastosDistribucion" Width="1.5" PointX="15" PointY="137.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.GrupoContable" Width="1.5" PointX="6" PointY="250.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.GrupoContableDetalle" Width="1.5" PointX="9.25" PointY="179.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Idioma" Width="1.5" PointX="21.75" PointY="13.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.IngresosEgreso" Width="1.5" PointX="6.75" PointY="162.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.IngresosEgresosDetalle" Width="1.5" PointX="9" PointY="156.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Inventario" Width="1.5" PointX="12" PointY="245.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.InventarioAuditoria" Width="1.5" PointX="21.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.InventarioDetalle" Width="1.5" PointX="14.25" PointY="223" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.InventarioLote" Width="1.5" PointX="16.5" PointY="238.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.InventarioMovimiento" Width="1.5" PointX="9" PointY="264.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.InventarioMovimientoAuditoria" Width="1.5" PointX="21.75" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.InventarioMovimientoDetalle" Width="1.5" PointX="11.25" PointY="227.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.InventarioMovimientoLote" Width="1.5" PointX="13.5" PointY="238.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.InventarioMovimientoSerial" Width="1.5" PointX="13.5" PointY="241.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.InventarioSerial" Width="1.5" PointX="16.5" PointY="241.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Iva" Width="1.5" PointX="0.75" PointY="200.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ListaDePrecio" Width="1.5" PointX="24" PointY="190.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ListaDePreciosDetalle" Width="1.5" PointX="5.25" PointY="228.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ListaDePreciosEquipos" Width="1.5" PointX="26.25" PointY="125.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ListaDePreciosEquiposDetalle" Width="1.5" PointX="8.25" PointY="228" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ListaDePreciosServidore" Width="1.5" PointX="26.25" PointY="153.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ListaDePreciosServidoresDetalle" Width="1.5" PointX="17.25" PointY="217" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.LocalizacionVendedor" Width="1.5" PointX="2.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.LocalizacionVendedorActual" Width="1.5" PointX="23.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Marca" Width="1.5" PointX="15" PointY="253.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Meta" Width="1.5" PointX="3.75" PointY="144.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.MetasItem" Width="1.5" PointX="6" PointY="146" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Motivo" Width="1.5" PointX="4.5" PointY="65.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.MotivosContabilidad" Width="1.5" PointX="9.75" PointY="98.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.MotivosValor" Width="1.5" PointX="1.5" PointY="67" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.MotivosValorContabilidad" Width="1.5" PointX="9" PointY="103.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.MotivosValorParametrizacion" Width="1.5" PointX="3.75" PointY="82.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.MovimientoContableAcumuladoDiario" Width="1.5" PointX="9" PointY="113.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.MovimientoContableAcumuladoMe" Width="1.5" PointX="12" PointY="107.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.MovimientoContable" Width="1.5" PointX="8" PointY="172.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.MovimientosxProcesar" Width="1.5" PointX="23.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.NotaContable" Width="1.5" PointX="17.75" PointY="167.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.NotaContableConcepto" Width="1.5" PointX="31" PointY="173.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.NotaContableDescargue" Width="1.5" PointX="20" PointY="155.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OpcionesCategoriaPermiso" Width="1.5" PointX="13" PointY="260" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OpcionesMenu" Width="1.5" PointX="1.75" PointY="288.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OpcionesPermiso" Width="1.5" PointX="15.25" PointY="259.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OpcionesSubMenu" Width="1.5" PointX="9" PointY="281.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OrdenDePedido" Width="1.5" PointX="0.75" PointY="174.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OrdenDePedidoDetalle" Width="1.5" PointX="3" PointY="192.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OrdenDePedidoRetencion" Width="1.5" PointX="3" PointY="175.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OrdenDeProduccionDetalle" Width="1.5" PointX="17.25" PointY="212.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OrdenDeProduccionIngrediente" Width="1.5" PointX="28.5" PointY="216.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.OrdenDeProducion" Width="1.5" PointX="15" PointY="167.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Pai" Width="1.5" PointX="1.5" PointY="135.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ParametrizarCaja" Width="1.5" PointX="15" PointY="191.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Paridad" Width="1.5" PointX="23.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PerfilDeImpresion" Width="1.5" PointX="23.75" PointY="12.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Perfile" Width="1.5" PointX="1.5" PointY="238.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PerfilesMenu" Width="1.5" PointX="4" PointY="265.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PerfilesSubMenu" Width="1.5" PointX="11.25" PointY="281.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PerfilPermiso" Width="1.5" PointX="17.5" PointY="259.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PeridoContableHistorial" Width="1.5" PointX="5.75" PointY="152.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonaAsociado" Width="1.5" PointX="1.5" PointY="243.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonaAsociadosDetalle" Width="1.5" PointX="3.75" PointY="262.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Persona" Width="1.5" PointX="1.5" PointY="255.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagar" Width="1.5" PointX="27.75" PointY="181.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagarAbono" Width="1.5" PointX="30" PointY="179.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagarAjuste" Width="1.5" PointX="30" PointY="183.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagarCorte" Width="1.5" PointX="20.75" PointY="159.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagarDescuento" Width="1.5" PointX="33" PointY="183.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagarKardex" Width="1.5" PointX="30" PointY="188.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagarKardexPersona" Width="1.5" PointX="3.75" PointY="272.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagarRetencion" Width="1.5" PointX="33" PointY="179" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagarRetencionDevolucion" Width="1.5" PointX="35.25" PointY="122.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentasXPagarVencimiento" Width="1.5" PointX="30" PointY="204" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrar" Width="1.5" PointX="23.75" PointY="160.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarAbono" Width="1.5" PointX="26" PointY="157.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarAbonoDevolucion" Width="1.5" PointX="28.25" PointY="112" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarAjuste" Width="1.5" PointX="29" PointY="162.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarCorte" Width="1.5" PointX="15.75" PointY="157.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarCuota" Width="1.5" PointX="23.75" PointY="16.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarDescuento" Width="1.5" PointX="29" PointY="169.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarKardex" Width="1.5" PointX="26" PointY="141" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarKardexPersona" Width="1.5" PointX="3.75" PointY="284.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarRetencion" Width="1.5" PointX="32" PointY="163.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasCuentaXCobrarRetencionDevolucion" Width="1.5" PointX="34.25" PointY="115.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasEmpresa" Width="1.5" PointX="3.75" PointY="167.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PersonasSucursale" Width="1.5" PointX="3.75" PointY="277.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PlanDeCuenta" Width="1.5" PointX="23.75" PointY="22.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.PremioPunto" Width="1.5" PointX="25.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Producto" Width="1.5" PointX="3" PointY="207.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosAlterno" Width="1.5" PointX="5.25" PointY="281.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosAsociado" Width="1.5" PointX="15" PointY="245.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosAsociadosDetalle" Width="1.5" PointX="17.25" PointY="221.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosAveriasProveedor" Width="1.5" PointX="17.25" PointY="224.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosBodega" Width="1.5" PointX="17.25" PointY="208.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosCaracteristica" Width="1.5" PointX="17.25" PointY="228.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosCaracteristicasSucursal" Width="1.5" PointX="14.25" PointY="228.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosComisione" Width="1.5" PointX="17.25" PointY="205" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosConjunto" Width="1.5" PointX="5.25" PointY="307.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosConjuntosDetalle" Width="1.5" PointX="7.5" PointY="257.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosConjuntosPrecio" Width="1.5" PointX="10.5" PointY="260.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosCorteExistencia" Width="1.5" PointX="20.25" PointY="214.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosCorteIva" Width="1.5" PointX="2.75" PointY="25.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosCortePrecio" Width="1.5" PointX="20.25" PointY="205.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosEquipos" Width="1.5" PointX="5.25" PointY="319.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosGrupoContable" Width="1.5" PointX="8.25" PointY="232.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosKardex" Width="1.5" PointX="20.25" PointY="223.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosKardexLote" Width="1.5" PointX="22.5" PointY="249.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosKardexSerial" Width="1.5" PointX="22.5" PointY="252.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosLote" Width="1.5" PointX="20.25" PointY="231.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosNoPermitido" Width="1.5" PointX="9" PointY="269.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosNoPermitidosDetalle" Width="1.5" PointX="11.25" PointY="232.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosNoPermitidosEquipos" Width="1.5" PointX="13.25" PointY="162.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosNoPermitidosServidore" Width="1.5" PointX="20.25" PointY="194.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosNoPermitidosSucursal" Width="1.5" PointX="20.25" PointY="186.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosPareto" Width="1.5" PointX="17.25" PointY="202.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosPrecio" Width="1.5" PointX="23.25" PointY="213.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosProveedoresCosto" Width="1.5" PointX="20.25" PointY="198.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosPunto" Width="1.5" PointX="5.25" PointY="233.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosRotacionFecha" Width="1.5" PointX="23.25" PointY="207.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosRotacionUnidade" Width="1.5" PointX="23.25" PointY="227.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosRotacionValor" Width="1.5" PointX="26.25" PointY="207.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosSeriale" Width="1.5" PointX="17.25" PointY="233.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosServidore" Width="1.5" PointX="20.25" PointY="234.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosStock" Width="1.5" PointX="8.25" PointY="235.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosUltimaCompra" Width="1.5" PointX="23.25" PointY="223.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosUltimaVenta" Width="1.5" PointX="14.25" PointY="234.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosUltimoPrecioVenta" Width="1.5" PointX="23.25" PointY="201.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProductosUnidadDeMedida" Width="1.5" PointX="11.25" PointY="235.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Profesione" Width="1.5" PointX="2.25" PointY="55.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProgramacionCuentasXPagar" Width="1.5" PointX="3.75" PointY="181.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProgramacionCuentasXPagarDetalle" Width="1.5" PointX="26" PointY="237.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProgramacionCuentasXPagarEntidad" Width="1.5" PointX="30.5" PointY="238.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProgramacionCuentasXPagarTiposPago" Width="1.5" PointX="28.25" PointY="238.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Proveedore" Width="1.5" PointX="1.5" PointY="247" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProveedoresBanco" Width="1.5" PointX="3.75" PointY="251.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProveedoresContabilidad" Width="1.5" PointX="6" PointY="167.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ProveedoresSucursal" Width="1.5" PointX="5.75" PointY="176.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Regiman" Width="1.5" PointX="1.5" PointY="79.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ResolucionDian" Width="1.5" PointX="6.75" PointY="77.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ResolucionDianAuditoria" Width="1.5" PointX="9" PointY="145.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Retencione" Width="1.5" PointX="9.75" PointY="50" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.RetencionesContabilidad" Width="1.5" PointX="12" PointY="110.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Ruta" Width="1.5" PointX="4.5" PointY="72.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.RutasCliente" Width="1.5" PointX="6.75" PointY="74.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SaldosIniciale" Width="1.5" PointX="3.75" PointY="243.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidaDeMercanciaAuditoria" Width="1.5" PointX="25.75" PointY="4.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidaDeMercanciaCodigoInexitente" Width="1.5" PointX="9" PointY="55.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercancia" Width="1.5" PointX="6.75" PointY="55.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaCartera" Width="1.5" PointX="9" PointY="59" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaCombo" Width="1.5" PointX="28.5" PointY="193.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaDescuento" Width="1.5" PointX="9" PointY="64.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaDetalle" Width="1.5" PointX="26.25" PointY="189.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaImpuesto" Width="1.5" PointX="9" PointY="195.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaLote" Width="1.5" PointX="28.5" PointY="197.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaProductoNoEncontrado" Width="1.5" PointX="9" PointY="67.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaRemision" Width="1.5" PointX="9" PointY="71.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaRetencione" Width="1.5" PointX="12" PointY="63.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SalidasDeMercanciaSerial" Width="1.5" PointX="28.5" PointY="200.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Sucursal" Width="1.5" PointX="1.5" PointY="113.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.SucursalParametro" Width="1.5" PointX="3.75" PointY="158.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TablasEquipos" Width="1.5" PointX="6.75" PointY="82" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TablasServidore" Width="1.5" PointX="3.75" PointY="163.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Talla" Width="1.5" PointX="15" PointY="256.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TarjetaPremioAjuste" Width="1.5" PointX="12" PointY="92.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TarjetaPremio" Width="1.5" PointX="9.75" PointY="78.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Tesoreria" Width="1.5" PointX="6.75" PointY="156" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TesoreriaContabilidad" Width="1.5" PointX="12" PointY="113.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TipoDeContribuyente" Width="1.5" PointX="1.5" PointY="276" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TipoDeContribuyenteDetalle" Width="1.5" PointX="12" PointY="51.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TipoDeDocumento" Width="1.5" PointX="1.5" PointY="279.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TrasladoLote" Width="1.5" PointX="17.25" PointY="197.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Traslado" Width="1.5" PointX="24" PointY="256.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TrasladosDetalle" Width="1.5" PointX="26.25" PointY="230" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.TrasladoSeriale" Width="1.5" PointX="28.5" PointY="232.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.UnidadesDeMedida" Width="1.5" PointX="0.75" PointY="227.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Usuario" Width="1.5" PointX="0.75" PointY="232.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.UsuariosEquipos" Width="1.5" PointX="6.75" PointY="149" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.UsuariosMenu" Width="1.5" PointX="4" PointY="247.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.UsuariosPermiso" Width="1.5" PointX="17.5" PointY="250.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.UsuariosPermisosBodega" Width="1.5" PointX="6.75" PointY="180.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.UsuariosPermisosSucursal" Width="1.5" PointX="3.75" PointY="172.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.UsuariosServidore" Width="1.5" PointX="3" PointY="235.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.UsuariosSubMenu" Width="1.5" PointX="11.25" PointY="250.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.ValoresPermitido" Width="1.5" PointX="25.75" PointY="9.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.VendedorComision" Width="1.5" PointX="3.75" PointY="104.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.VendedorComisionDetalle" Width="1.5" PointX="6" PointY="129.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Vendedore" Width="1.5" PointX="2.25" PointY="71.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.VendedoresEmpresa" Width="1.5" PointX="12.5" PointY="78.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.VendedoresEquipos" Width="1.5" PointX="11.75" PointY="60.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.VendedoresMeta" Width="1.5" PointX="6" PointY="111" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.VendedoresMetasItem" Width="1.5" PointX="8.25" PointY="117.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.VendedoresPortafolio" Width="1.5" PointX="4.5" PointY="80" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.VendedoresServidore" Width="1.5" PointX="4.5" PointY="100.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.VendedoresSucursal" Width="1.5" PointX="7.5" PointY="100.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xAveria" Width="1.5" PointX="18.75" PointY="178.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xAveriasCambio" Width="1.5" PointX="21" PointY="180.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xAveriasCambioDetalle" Width="1.5" PointX="23.25" PointY="196" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xAveriasCambioLote" Width="1.5" PointX="25.5" PointY="185.625" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xAveriasCambioSeriale" Width="1.5" PointX="25.5" PointY="181.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xAveriasDetalle" Width="1.5" PointX="5.25" PointY="236.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xAveriasLote" Width="1.5" PointX="7.5" PointY="244.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xAveriasSeriale" Width="1.5" PointX="7.5" PointY="247.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xEntradasDeMercancia" Width="1.5" PointX="15" PointY="179.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xEntradasDeMercanciaDetalle" Width="1.5" PointX="17.25" PointY="185.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xEntradasDeMercanciaLote" Width="1.5" PointX="19.5" PointY="189.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xEntradasDeMercanciaSerial" Width="1.5" PointX="17.25" PointY="174.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xTrasladoLote" Width="1.5" PointX="20.25" PointY="237.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xTraslado" Width="1.5" PointX="9" PointY="274" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xTrasladosDetalle" Width="1.5" PointX="11.25" PointY="238" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.xTrasladoSeriale" Width="1.5" PointX="19.5" PointY="241.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BDPlusModel.Zona" Width="1.5" PointX="2.25" PointY="76.25" IsExpanded="true" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AjustePuntos_dbo_Clientes_ClienteId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AjustePuntos_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AjustePuntos_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Empleados_dbo_Arp_ArpId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AsociadoProductoEquipos_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AsociadoProductoEquipos_dbo_ProductosAsociados_AsociadoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AsociadoProductoServidores_dbo_ProductosAsociados_AsociadoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AsociadoProductoServidores_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AuditoriaEventos_dbo_AuditoriaEventosTraza_TransaccionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AuditoriaPersonas_dbo_AuditoriaPersonasTraza_TransaccionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AuditoriaProductos_dbo_AuditoriaProductosTraza_TransaccionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Averias_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Averias_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Averias_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Averias_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasCambio_dbo_Averias_AveriaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasDetalle_dbo_Averias_AveriaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasCambioDetalle_dbo_AveriasCambio_AveriaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasCambioDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasCambioLotes_dbo_AveriasCambioDetalle_AveriaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasCambioSeriales_dbo_AveriasCambioDetalle_AveriaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasDetalle_dbo_Ivas_IvaCompraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasLotes_dbo_AveriasDetalle_AveriaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AveriasSeriales_dbo_AveriasDetalle_AveriaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Barrios_dbo_Ciudad_CiudadId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Barrios_dbo_Estratos_EstratoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Personas_dbo_Barrios_BarrioId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Sucursal_dbo_Barrios_BarrioId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Bodegas_dbo_Ciudad_CiudadId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Bodegas_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CambioDeMercancia_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucion_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Conversiones_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EnSa_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercancia_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosBodegas_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Inventario_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioMovimiento_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDePedido_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDeProducion_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ParametrizarCajas_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosAveriasProveedor_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosBodegas_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCorteExistencia_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosKardex_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosLotes_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionFechas_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionUnidades_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionValor_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosSeriales_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Traslados_dbo_Bodegas_BodegaDestinoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Traslados_dbo_Bodegas_BodegaOrigenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosBodega_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAverias_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xEntradasDeMercancia_dbo_Bodegas_BodegaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTraslados_dbo_Bodegas_BodegaDestinoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTraslados_dbo_Bodegas_BodegaOrigenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_BonoKardex_dbo_Clientes_ClienteId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_BonoKardex_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_BonoKardex_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Bonos_dbo_Clientes_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Bonos_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Bonos_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Empleados_dbo_CajaDeCompesacion_CajaDeCompensacionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CambioDeMercancia_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CambioDeMercanciaDetalle_dbo_CambioDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CambioDeMercanciaDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CanalDePreciosEquipos_dbo_CanalDePrecios_CanalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CanalDePreciosExcluir_dbo_CanalDePrecios_CanalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CanalDePreciosServidores_dbo_CanalDePrecios_CanalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CanalDePreciosSucursal_dbo_CanalDePrecios_CanalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Clientes_dbo_CanalDePrecios_CanalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaDetalle_dbo_CanalDePrecios_CanalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CanalDePreciosEquipos_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CanalDePreciosServidores_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CanalDePreciosSucursal_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Empleados_dbo_Cargos_CargoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CargueDeMercanciaFactura_dbo_CargueDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CargueDeMercanciaPendiente_dbo_CargueDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_CasaComercial_CasaComercialId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Conversiones_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CreditosBancarios_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EnSa_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercancia_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_GastosDistribucion_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioMovimiento_dbo_CentroDeCostos_CentroDeCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContables_dbo_CentroDeCostos_CentroDeCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDeProducion_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ParametrizarCajas_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagar_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_CentroDeCostos_CentroDeCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Sucursal_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Traslados_dbo_CentroDeCostos_CentroCostoDestinoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Traslados_dbo_CentroDeCostos_CentroCostoOrigenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAverias_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xEntradasDeMercancia_dbo_CentroDeCostos_CentroCostoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTraslados_dbo_CentroDeCostos_CentroCostoDestinoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTraslados_dbo_CentroDeCostos_CentroCostoOrigenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Ciudad_dbo_Departamentos_DepartamentoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Personas_dbo_Ciudad_CiudadDeExpedicionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Personas_dbo_Ciudad_CiudadId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Sucursal_dbo_Ciudad_CiudadId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteCaracteristicaSucursal_dbo_ClienteFrecuencia_FrecuenciaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteCaracteristicaSucursal_dbo_Clientes_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteCaracteristicaSucursal_dbo_ListaDePrecios_ListaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteCaracteristicaSucursal_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteClasificacionEmpresa_dbo_ClasificacionClientes_ClasificacionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClientesEmpresa_dbo_ClasificacionClientes_ClasificacionAnteriorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClientesEmpresa_dbo_ClasificacionClientes_ClasificacionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteClasificacionEmpresa_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaFallas_dbo_ClienteFrecuencia_FrecuenciaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaHistorialConsolidado_dbo_ClienteFrecuencia_FrecuenciaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaMovimiento_dbo_ClienteFrecuencia_FrecuenciaAnteriorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaMovimiento_dbo_ClienteFrecuencia_FrecuenciaNuevaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaFallas_dbo_Clientes_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaFallas_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaHistorial_dbo_Clientes_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaHistorial_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaHistorialConsolidado_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaMovimiento_dbo_Clientes_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClienteFrecuenciaMovimiento_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Clientes_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Clientes_dbo_Profesiones_ProfesionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Clientes_dbo_Sucursal_SucursalOrigenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClientesCortePuntos_dbo_Clientes_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClientesEmpresa_dbo_Clientes_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClientesKardex_dbo_Clientes_ClienteId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Clientes_ClienteId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TarjetaPremios_dbo_Clientes_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClientesCortePuntos_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClientesEmpresa_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClientesKardex_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ClientesKardex_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCaracteristicas_dbo_Color_ColorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConceptosContabilidad_dbo_Conceptos_ConceptoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CreditosBancarios_dbo_Conceptos_ConceptoGastoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_GastosConceptos_dbo_Conceptos_ConceptoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_NotaContableDetalles_dbo_Conceptos_ConceptoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConceptosContabilidad_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConceptosContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuentaCredito" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Conductor_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConsolidadoMovimientos_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EstadisticasTiposDePago_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConversionesEntrada_dbo_Conversiones_ConversionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConversionesSalidas_dbo_Conversiones_ConversionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConversionesEntrada_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConversionesEntrada_dbo_UnidadesDeMedida_UnidadDeMedidaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConversionesSalidas_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ConversionesSalidas_dbo_UnidadesDeMedida_UnidadDeMedidaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CreditosBancarios_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CreditosBancarios_dbo_Entidades_EntidadId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CreditosBancarios_dbo_Entidades_EntidadIngresoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CreditosBancariosAbonos_dbo_CreditosBancarios_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CreditosBancariosCuotas_dbo_CreditosBancarios_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Cuentas_dbo_CuentasClase_CuentaClaseId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Cuentas_dbo_CuentasGrupo_CuentaGrupoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CuentasSubCuenta_dbo_Cuentas_CuentaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CuentasAuxiliar_dbo_CuentasSubCuenta_CuentaSubCuentaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CuentasSubAuxiliar_dbo_CuentasAuxiliar_CuentaAuxiliarId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_CuentasGrupo_dbo_CuentasClase_CuentaClaseId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Departamentos_dbo_Pais_PaisId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Personas_dbo_Departamentos_DepartamentoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Sucursal_dbo_Departamentos_DepartamentoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucion_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucion_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucionDetalle_dbo_ComprasDevolucion_DevolucionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucionRetenciones_dbo_ComprasDevolucion_DevolucionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucionDetalle_dbo_Ivas_IvaCompraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucionDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucionLote_dbo_ComprasDevolucionDetalle_DevolucionId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucionSerial_dbo_ComprasDevolucionDetalle_DevolucionId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ComprasDevolucionRetenciones_dbo_Retenciones_RetencionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Empleados_dbo_Eps_EpsId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Empleados_dbo_FondoDeCesantia_FondoDeCesantiaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Empleados_dbo_FondoDePension_FondoDePensionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Empleados_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDeProducion_dbo_Empleados_EmpleadoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Empresas_dbo_Regimen_RegimenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EmpresasContabilidad_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EmpresasParametros_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EmpresasPlanDeCuentas_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntidadesContabilidad_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Gastos_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_GrupoContable_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MotivosContabilidad_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MotivosValorContabilidad_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MotivosValorParametrizacion_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContableAcumuladoDiario_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContableAcumuladoMes_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContables_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_NotaContable_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrar_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarCorte_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXPagarCorte_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasEmpresas_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosGrupoContable_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionFechas_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionUnidades_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionValor_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProgramacionCuentasXPagar_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProveedoresContabilidad_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_RetencionesContabilidad_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SaldosIniciales_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Sucursal_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TarjetaPremios_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Tesoreria_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TesoreriaContabilidad_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TesoreriaFlujoDeCaja_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedorComision_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresEmpresa_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresPortafolio_dbo_Empresas_EmpresaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EmpresasContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntidadesContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntidadesContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuentaComisionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntidadesContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuentaReteIcaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntidadesContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuentaReteIvaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntidadesContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuentaRetencionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_GrupoContableDetalle_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MotivosContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MotivosValorContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContableAcumuladoDiario_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContableAcumuladoMes_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContables_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProveedoresContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_RetencionesContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TesoreriaContabilidad_dbo_EmpresasPlanDeCuentas_EmpresaId_NoCuenta" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EnSa_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EnSa_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EnSaDetalle_dbo_EnSa_EnSaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EnSaDetalle_dbo_Ivas_IvaCompraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EnSaDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EnSaLotes_dbo_EnSaDetalle_EnSaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EnSaSeriales_dbo_EnSaDetalle_EnSaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntidadesContabilidad_dbo_Entidades_EntidadId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProgramacionCuentasXPagarEntidad_dbo_Entidades_EntidadId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProveedoresBanco_dbo_Entidades_EntidadId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercancia_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercancia_dbo_Proveedores_TransportadorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercanciaDetalle_dbo_EntradasDeMercancia_EntradaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercanciaRetenciones_dbo_EntradasDeMercancia_EntradaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercanciaTotales_dbo_EntradasDeMercancia_EntradaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercanciaDetalle_dbo_Ivas_IvaCompraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercanciaDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasLotes_dbo_EntradasDeMercanciaDetalle_EntradaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasSeriales_dbo_EntradasDeMercanciaDetalle_EntradaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EntradasDeMercanciaRetenciones_dbo_Retenciones_RetencionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Equipos_dbo_EquiposSeccion_SeccionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosEquipos_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosEquiposDetalle_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosEquipos_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosEquiposDetalle_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ParametrizarCajas_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonaEquipos_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosNoPermitidosEquipos_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ResolucionDian_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ResolucionDianAuditoria_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Equipos_EquipoDestinoRemisionTemporalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Equipos_EquipoDestinoTemporalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TablasEquipos_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosEquipos_dbo_Equipos_EquipoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Personas_dbo_EstadoCivil_EstadoCivilId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Eventos_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosBodegas_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosClienteFrecuencia_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosDescuentoDetalle_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosEquipos_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosEquiposDetalle_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosFinalizados_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosGrupos_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosGruposDetalle_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosPuntos_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosPuntosDetalle_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosRegalos_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosServidores_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosServidoresDetalle_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventoTiposDeCliente_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaDetalle_dbo_Eventos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosDescuentoDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosEquiposDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosGruposDetalle_dbo_EventosGrupos_EventoId_GrupoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosTiposDePago_dbo_EventosObsequios_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosPuntosDetalle_dbo_EventosPuntos_EventoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosPuntosDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosServidores_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosServidoresDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_EventosServidoresDetalle_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Familia2_dbo_Familia1_Familia1Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_Familia1_Familia1Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaImpuestos_dbo_Familia1_Familia1Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Familia3_dbo_Familia2_Familia2Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_Familia2_Familia2Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Familia4_dbo_Familia3_Familia3Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_Familia3_Familia3Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_Familia4_Familia4Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_Familia5_Familia5Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Gastos_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_GastosConceptos_dbo_Gastos_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_GastosDescargue_dbo_Gastos_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_GastosDistribucion_dbo_Gastos_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_GrupoContableDetalle_dbo_GrupoContable_GrupoContableId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosGrupoContable_dbo_GrupoContable_GrupoContableId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_IngresosEgresosDetalles_dbo_IngresosEgresos_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TesoreriaFlujoDeCaja_dbo_Personas_TerceroId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Inventario_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioDetalle_dbo_Inventario_InventarioId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioLote_dbo_InventarioDetalle_InventarioId_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioSerial_dbo_InventarioDetalle_InventarioId_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioMovimiento_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioMovimientoDetalle_dbo_InventarioMovimiento_InventarioMovimientoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioMovimientoDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioMovimientoLote_dbo_InventarioMovimientoDetalle_InventarioMovimientoId_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_InventarioMovimientoSerial_dbo_InventarioMovimientoDetalle_InventarioMovimientoId_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDePedidoDetalle_dbo_Ivas_IvaCompraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ParametrizarCajas_dbo_Ivas_IvaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_Ivas_IvaCompraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_Ivas_IvaVentaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaDetalle_dbo_Ivas_IvaCompraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaDetalle_dbo_Ivas_IvaVentaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaImpuestos_dbo_Ivas_IvaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xEntradasDeMercanciaDetalle_dbo_Ivas_IvaCompraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePrecios_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosDetalle_dbo_ListaDePrecios_ListaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosEquipos_dbo_ListaDePrecios_ListaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosEquiposDetalle_dbo_ListaDePrecios_ListaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosServidores_dbo_ListaDePrecios_ListaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosServidoresDetalle_dbo_ListaDePrecios_ListaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaDetalle_dbo_ListaDePrecios_ListaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosEquiposDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosServidores_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosServidoresDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ListaDePreciosServidoresDetalle_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCaracteristicas_dbo_Marcas_MarcaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Metas_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MetasItem_dbo_Metas_MetaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresMetas_dbo_Metas_MetaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MotivosContabilidad_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarRetencionDevolucion_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarAbonoDevolucion_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarRetencionDevolucion_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Motivos_MotivoRemisionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Traslados_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAverias_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTraslados_dbo_Motivos_MotivoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MotivosValorContabilidad_dbo_MotivosValor_MotivoValorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MotivosValorParametrizacion_dbo_MotivosValor_MotivoValorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarAjuste_dbo_MotivosValor_MotivoValorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarAjuste_dbo_MotivosValor_MotivoValorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarDescuento_dbo_MotivosValor_MotivoValorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXPagarDescuento_dbo_MotivosValor_MotivoValorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Tesoreria_dbo_MotivosValor_MotivoValorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContables_dbo_PeridoContableHistorial_EmpresaId_PeridoContableId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContables_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_MovimientoContables_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_NotaContable_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_NotaContableConceptos_dbo_NotaContable_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_NotaContableDescargue_dbo_NotaContable_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OpcionesPermiso_dbo_OpcionesCategoriaPermisos_CategoriaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OpcionesSubMenu_dbo_OpcionesMenu_MenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PerfilesMenu_dbo_OpcionesMenu_MenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosMenu_dbo_OpcionesMenu_MenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OpcionesPermiso_dbo_OpcionesSubMenu_MenuId_SubMenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PerfilPermisos_dbo_OpcionesPermiso_MenuId_SubMenuId_PermisoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosPermisos_dbo_OpcionesPermiso_MenuId_SubMenuId_PermisoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PerfilesSubMenu_dbo_OpcionesSubMenu_MenuId_SubMenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosSubMenu_dbo_OpcionesSubMenu_MenuId_SubMenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDePedido_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDePedidoDetalle_dbo_OrdenDePedido_OrdenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDePedidoRetencion_dbo_OrdenDePedido_OrdenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDePedidoDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDePedidoRetencion_dbo_Retenciones_RetencionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDeProduccionDetalle_dbo_OrdenDeProducion_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDeProduccionDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDeProduccionIngredientes_dbo_OrdenDeProduccionDetalle_NoDocumento_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_OrdenDeProduccionIngredientes_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Personas_dbo_Pais_PaisId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Sucursal_dbo_Pais_PaisId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ParametrizarCajas_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ParametrizarCajas_dbo_Vendedores_VendedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PerfilesMenu_dbo_Perfiles_PerfilId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Usuarios_dbo_Perfiles_PerfilId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PerfilesSubMenu_dbo_PerfilesMenu_PerfilId_MenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PerfilPermisos_dbo_PerfilesSubMenu_PerfilId_MenuId_SubMenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonaAsociadosDetalle_dbo_PersonaAsociados_AsociadoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonaAsociadosDetalle_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Personas_dbo_Regimen_RegimenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Personas_dbo_TipoDeContribuyente_TipoDeContribuyenteId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Personas_dbo_TipoDeDocumento_TipoDeDocumentoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagar_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarKardexPersona_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrar_dbo_Personas_AsociadoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrar_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrar_dbo_Personas_VendedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarCorte_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarKardexPersona_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXPagarCorte_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasEmpresas_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasSucursales_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosKardex_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProgramacionCuentasXPagarDetalle_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Proveedores_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Tesoreria_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Traslados_dbo_Personas_ResponsableDestinoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Usuarios_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Vendedores_dbo_Personas_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTraslados_dbo_Personas_ResponsableDestinoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarAbono_dbo_PersonasCuentasXPagar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarAjuste_dbo_PersonasCuentasXPagar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarKardex_dbo_PersonasCuentasXPagar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarRetencion_dbo_PersonasCuentasXPagar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarVencimientos_dbo_PersonasCuentasXPagar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXPagarDescuento_dbo_PersonasCuentasXPagar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarRetencion_dbo_Retenciones_RetencionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentasXPagarRetencionDevolucion_dbo_PersonasCuentasXPagarRetencion_RetencionCarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarAbono_dbo_PersonasCuentaXCobrar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarAjuste_dbo_PersonasCuentaXCobrar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarDescuento_dbo_PersonasCuentaXCobrar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarKardex_dbo_PersonasCuentaXCobrar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarRetencion_dbo_PersonasCuentaXCobrar_CarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarAbonoDevolucion_dbo_PersonasCuentaXCobrarAbono_AbonoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarRetencion_dbo_Retenciones_RetencionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonasCuentaXCobrarRetencionDevolucion_dbo_PersonasCuentaXCobrarRetencion_RetencionCarteraId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AsociadosDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_UnidadesDeMedida_UnidadDeMedidaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Productos_dbo_Usuarios_UsuarioId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosAlternos_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosAveriasProveedor_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosBodegas_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCaracteristicas_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCaracteristicasSucursal_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosComisiones_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosConjuntos_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosConjuntosDetalle_dbo_Productos_ProductoConjuntoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosConjuntosPrecios_dbo_Productos_ProductoConjuntoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCorteExistencia_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCortePrecios_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosEquipos_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosGrupoContable_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosKardex_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosLotes_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosNoPermitidosDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosParetos_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosPrecios_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosProveedoresCostos_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosPuntos_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionFechas_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionUnidades_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionValor_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosSeriales_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosServidores_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosStocks_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosUltimaCompra_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosUltimaVenta_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosUltimoPrecioVenta_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosUnidadDeMedida_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TrasladoLotes_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TrasladosDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAveriasCambioDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAveriasDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xEntradasDeMercanciaDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTrasladoLotes_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTrasladosDetalle_dbo_Productos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_AsociadosDetalle_dbo_Asociados_AsociadoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosAveriasProveedor_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCaracteristicas_dbo_Tallas_TallaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCaracteristicasSucursal_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosComisiones_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosConjuntosDetalle_dbo_ProductosConjuntos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosConjuntosPrecios_dbo_ProductosConjuntos_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosConjuntosPrecios_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosCortePrecios_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosKardexLotes_dbo_ProductosKardex_KardexId_ProductoId_FacturadoxRemision" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosKardexSerial_dbo_ProductosKardex_KardexId_ProductoId_FacturadoxRemision" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosNoPermitidosDetalle_dbo_ProductosNoPermitidos_ProductosNoPermitidosId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosNoPermitidosEquipos_dbo_ProductosNoPermitidos_ProductoNoPermitidosId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosNoPermitidosServidores_dbo_ProductosNoPermitidos_ProductoNoPermitidosId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosNoPermitidosSucursal_dbo_ProductosNoPermitidos_ProductosNoPermitidosId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosNoPermitidosServidores_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosNoPermitidosSucursal_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosParetos_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosPrecios_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosProveedoresCostos_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosProveedoresCostos_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosPuntos_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionFechas_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionUnidades_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosRotacionValor_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TrasladoSeriales_dbo_ProductosSeriales_ProductoId_Serial" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTrasladoSeriales_dbo_ProductosSeriales_ProductoId_Serial" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosServidores_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosStocks_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosUltimaCompra_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosUltimaCompra_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosUltimaVenta_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosUltimoPrecioVenta_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProductosUnidadDeMedida_dbo_UnidadesDeMedida_UnidadDeMedidaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProgramacionCuentasXPagarDetalle_dbo_ProgramacionCuentasXPagar_ProgramacionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProgramacionCuentasXPagarTiposPagos_dbo_ProgramacionCuentasXPagarDetalle_ProgramacionId_DetalleId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProgramacionCuentasXPagarEntidad_dbo_ProgramacionCuentasXPagarTiposPagos_ProgramacionId_DetalleId_Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProveedoresBanco_dbo_Proveedores_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProveedoresContabilidad_dbo_Proveedores_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProveedoresSucursal_dbo_Proveedores_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAverias_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xEntradasDeMercancia_dbo_Proveedores_ProveedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ProveedoresSucursal_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TipoDeContribuyente_dbo_Regimen_RegimenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ResolucionDianAuditoria_dbo_ResolucionDian_ResolucionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_ResolucionDianAuditoria_dbo_Usuarios_UsuarioId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaRetenciones_dbo_Retenciones_RetencionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TipoDeContribuyenteDetalle_dbo_Retenciones_RetencionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Rutas_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Rutas_dbo_Vendedores_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Rutas_dbo_Zonas_ZonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_RutasClientes_dbo_Rutas_RutaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Rutas_RutaFacturaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Rutas_RutaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidaDeMercanciaCodigoInexitente_dbo_SalidasDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercancia_dbo_Vendedores_VendedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaCartera_dbo_SalidasDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaDescuento_dbo_SalidasDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaDetalle_dbo_SalidasDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaImpuestos_dbo_SalidasDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaProductoNoEncontrado_dbo_SalidasDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaRemision_dbo_SalidasDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaRetenciones_dbo_SalidasDeMercancia_NoDocumento" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaCombo_dbo_SalidasDeMercanciaDetalle_NoDocumento_Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaDetalle_dbo_Vendedores_VendedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaLote_dbo_SalidasDeMercanciaDetalle_NoDocumento_Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SalidasDeMercanciaSerial_dbo_SalidasDeMercanciaDetalle_NoDocumento_Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_PersonaServidores_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_SucursalParametros_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TablasServidores_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosPermisosSucursal_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedorComision_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresSucursal_dbo_Sucursal_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TarjetaPremioAjustes_dbo_TarjetaPremios_TarjetaPremioId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TesoreriaContabilidad_dbo_Tesoreria_NoDocumento_Id" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TrasladoLotes_dbo_TrasladosDetalle_TrasladoId_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_Traslados_dbo_Usuarios_ResponsableOrigenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TrasladosDetalle_dbo_Traslados_TrasladoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_TrasladoSeriales_dbo_TrasladosDetalle_TrasladoId_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosBodega_dbo_Usuarios_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosEquipos_dbo_Usuarios_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosMenu_dbo_Usuarios_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosPermisosSucursal_dbo_Usuarios_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosServidores_dbo_Usuarios_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTraslados_dbo_Usuarios_ResponsableOrigenId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosSubMenu_dbo_UsuariosMenu_PersonaId_MenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosPermisos_dbo_UsuariosSubMenu_PersonaId_MenuId_SubMenuId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_UsuariosPermisosBodegas_dbo_UsuariosPermisosSucursal_PersonaId_SucursalId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedorComisionDetalle_dbo_VendedorComision_ComisionId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresEmpresa_dbo_Vendedores_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresEquipos_dbo_Vendedores_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresMetas_dbo_Vendedores_VendedorId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresPortafolio_dbo_Vendedores_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresServidores_dbo_Vendedores_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresSucursal_dbo_Vendedores_PersonaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_VendedoresMetasItem_dbo_VendedoresMetas_VendedorId_MetaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAveriasCambio_dbo_xAverias_AveriaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAveriasDetalle_dbo_xAverias_AveriaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAveriasCambioDetalle_dbo_xAveriasCambio_AveriaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAveriasCambioLotes_dbo_xAveriasCambioDetalle_AveriaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xAveriasCambioSeriales_dbo_xAveriasCambioDetalle_AveriaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_XAveriasLotes_dbo_xAveriasDetalle_AveriaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_XAveriasSeriales_dbo_xAveriasDetalle_AveriaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xEntradasDeMercanciaDetalle_dbo_xEntradasDeMercancia_EntradaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xEntradasDeMercanciaSerial_dbo_xEntradasDeMercancia_EntradaId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xEntradasLotes_dbo_xEntradasDeMercanciaDetalle_EntradaId_Id_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTrasladoLotes_dbo_xTrasladosDetalle_TrasladoId_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTrasladosDetalle_dbo_xTraslados_TrasladoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.FK_dbo_xTrasladoSeriales_dbo_xTrasladosDetalle_TrasladoId_ProductoId" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.EquipoVerificador" ManuallyRouted="false" />
+        <AssociationConnector Association="BDPlusModel.EventosClienteClasificacion" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

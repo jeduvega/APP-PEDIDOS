@@ -1,0 +1,351 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:Messier16.Forms.Controls;assembly=Messier16.Forms.Controls"
+             xmlns:viewModel="clr-namespace:Pedidos.ViewModel"
+             xmlns:android="clr-namespace:Pedidos.CustomRenderers.Android;assembly=Pedidos"
+             xmlns:circleButton="clr-namespace:ButtonCircle.FormsPlugin.Abstractions;assembly=ButtonCircle.FormsPlugin.Abstractions"
+             x:Class="Pedidos.View.Login.LoginPage"
+             BackgroundImage="fondo_login.png">
+
+    <AbsoluteLayout 
+        x:Name="absoluteMainContainer" 
+        Padding="2">
+
+        <AbsoluteLayout 
+            x:Name="loginPageContainer"
+            AbsoluteLayout.LayoutFlags="All" 
+            AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+
+            <Image 
+                Source="ic_more_horiz_black_36dp" 
+                x:Name="imgMenu"
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds=".99, 0, .09, .06">
+                
+                <Image.GestureRecognizers>
+                    
+                    <TapGestureRecognizer 
+                        Tapped="TapGestureRecognizer_OnTapped"/>
+                </Image.GestureRecognizers>
+            </Image>
+
+            <Image 
+                Source="ic_settings_black_24dp" 
+                Opacity="0" 
+                x:Name="imgSettings" 
+                IsVisible="False"
+                AbsoluteLayout.LayoutFlags="All"
+                AbsoluteLayout.LayoutBounds=".98, 0, .06, .06">
+                
+                <Image.GestureRecognizers>
+                    
+                    <TapGestureRecognizer 
+                        Tapped="Configuracion_OnTapped"/>
+                </Image.GestureRecognizers>
+            </Image>
+
+            <Image 
+                Source="ic_cached_black_24dp" 
+                Opacity="0" 
+                x:Name="imgSync" 
+                IsVisible="False"
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds=".98, 0, .06, .06">
+                
+                <Image.GestureRecognizers>
+                    
+                    <TapGestureRecognizer 
+                        Tapped="Sync_OnTapped"/>
+                </Image.GestureRecognizers>
+            </Image>
+
+            <Image 
+                Source="xion_slogan_azul"
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds=".5, -.2, .65, .6"/>
+
+            <StackLayout 
+                x:Name="loginContainer"
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds=".5, .71, .65, .4">
+
+                <StackLayout>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="30"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="35"/>
+                            <RowDefinition Height="25"/>
+                        </Grid.RowDefinitions>
+
+                        <StackLayout 
+                            Grid.Column="0" 
+                            Grid.Row="0" 
+                            Padding="8, 0" 
+                            Grid.ColumnSpan="2">
+
+                            <Entry 
+                                Placeholder="Contraseña"
+                                TextColor="DimGray"
+                                IsPassword="True" 
+                                HorizontalTextAlignment="Center"  
+                                x:Name="txtPass" 
+                                FontSize="Medium" 
+                                FontAttributes="Bold"/>
+
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Column="0" 
+                            Grid.Row="1" 
+                            Grid.ColumnSpan="2"
+                            Padding="4" 
+                            Spacing="4" 
+                            Orientation="Horizontal">
+
+                            <controls:Checkbox 
+                                x:Name="recordarPass" 
+                                TickColor="White" 
+                                CheckboxBackgroundColor="OrangeRed"
+                                HorizontalOptions="Start"
+                                VerticalOptions="StartAndExpand"/>
+
+                            <Label 
+                                Text="Recordar contraseña" 
+                                TextColor="DimGray" 
+                                HorizontalOptions="Start" 
+                                VerticalOptions="CenterAndExpand"/>
+                        </StackLayout>
+
+                    </Grid>
+
+                </StackLayout>
+
+
+            </StackLayout>
+
+            <StackLayout 
+                x:Name="btnContainer"
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds="0, 1, 1, .25">
+
+                <circleButton:CircleButton
+                    Icon="ic_arrow_forward"
+                    TextColor="White"
+                    HeightRequest="48"
+                    WidthRequest="48"
+                    BorderThickness="0" 
+                    BorderColor="OrangeRed"
+                    BackgroundColor="OrangeRed" 
+                    Clicked="Button_OnClicked"
+                    HorizontalOptions="Center" 
+                    VerticalOptions="Center" 
+                    BorderRadius="30"/>
+            </StackLayout>
+            
+        </AbsoluteLayout>
+
+        <!--Modal del activity indicator-->
+        <StackLayout 
+            x:Name="loadingContainer" 
+            BackgroundColor="#60303030" 
+            IsVisible="False"
+            AbsoluteLayout.LayoutFlags="All" 
+            AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+
+            <AbsoluteLayout 
+                HorizontalOptions="FillAndExpand" 
+                VerticalOptions="FillAndExpand">
+                
+                <StackLayout 
+                    AbsoluteLayout.LayoutFlags="All" 
+                    AbsoluteLayout.LayoutBounds=".5, .5, .5, .15"
+                    BackgroundColor="White" Orientation="Horizontal" 
+                    Padding="10">
+                    
+                    <ActivityIndicator 
+                        IsRunning="False" 
+                        HorizontalOptions="Start" 
+                        x:Name="loading"/>
+                    
+                    <Label 
+                        Text="Autenticando..." 
+                        x:Name="textoEspera"
+                        HorizontalOptions="CenterAndExpand" 
+                        VerticalOptions="CenterAndExpand"/>
+                    
+                </StackLayout>
+                
+            </AbsoluteLayout>
+
+        </StackLayout>
+
+        <!--Modal custom activity indicator-->
+        <StackLayout 
+            x:Name="NewLoading" 
+            BackgroundColor="#60303030" 
+            IsVisible="False"
+            AbsoluteLayout.LayoutFlags="All" 
+            AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+            
+            <Grid
+                VerticalOptions="FillAndExpand"
+                HorizontalOptions="FillAndExpand">
+                
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="100"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="100"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="80"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <StackLayout
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    BackgroundColor="White">
+
+                    <Grid
+                        VerticalOptions="FillAndExpand"
+                        HorizontalOptions="FillAndExpand">
+                        
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackLayout
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            x:Name="NewLoadingContainer"
+                            BackgroundColor="SteelBlue"
+                            Spacing="8"
+                            HorizontalOptions="FillAndExpand">
+
+                            <StackLayout
+                                HorizontalOptions="CenterAndExpand"
+                                Orientation="Horizontal">
+
+                                <Label
+                                    Text="."
+                                    FontSize="Large"
+                                    FontAttributes="Bold"
+                                    x:Name="LoadingLabel"
+                                    VerticalOptions="CenterAndExpand"
+                                    HorizontalOptions="Center"
+                                    TextColor="White"/>
+
+                                <Label
+                                    Text="."
+                                    FontSize="Large"
+                                    FontAttributes="Bold"
+                                    x:Name="LoadingLabel1"
+                                    VerticalOptions="CenterAndExpand"
+                                    HorizontalOptions="Center"
+                                    TextColor="White"/>
+
+                                <Label
+                                    Text="."
+                                    FontSize="Large"
+                                    FontAttributes="Bold"
+                                    x:Name="LoadingLabel2"
+                                    VerticalOptions="CenterAndExpand"
+                                    HorizontalOptions="Center"
+                                    TextColor="White"/>
+                            </StackLayout>
+                            
+                        </StackLayout>
+                        
+                    </Grid>
+                    
+                </StackLayout>
+                
+            </Grid>
+
+            <StackLayout.GestureRecognizers>
+                
+                <TapGestureRecognizer 
+                    Tapped="TapGestureRecognizer_Tapped"/>
+            </StackLayout.GestureRecognizers>
+        </StackLayout>
+
+        <!--Modal de configuracion de Hosts-->
+        <StackLayout 
+            AbsoluteLayout.LayoutFlags="All" 
+            AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+            x:Name="configContainer" 
+            IsVisible="False" 
+            Opacity="0" 
+            BackgroundColor="#60303030">
+
+            <android:CustomRoundedFrame 
+                BackgroundColor="#ffffff"
+                VerticalOptions="CenterAndExpand"
+                HorizontalOptions="Center"
+                Padding="10"
+                CornerRadio="8">
+
+                <StackLayout 
+                    Spacing="6" 
+                    VerticalOptions="FillAndExpand"
+                    HorizontalOptions="FillAndExpand">
+
+                    <StackLayout 
+                        Spacing="4">
+
+                        <Label 
+                            Text="Host" 
+                            Style="{StaticResource subTitleText}"/>
+
+                        <Entry 
+                            x:Name="txtHostLocal" 
+                            Placeholder="Escriba aquí" 
+                            FontSize="Small"/>
+
+                    </StackLayout>
+
+                    <StackLayout 
+                        Orientation="Horizontal" 
+                        VerticalOptions="End">
+
+                        <Button 
+                            Text="Cerrar" 
+                            TextColor="{StaticResource close}" 
+                            x:Name="btnCancelar"
+                            BackgroundColor="Transparent" 
+                            Clicked="CancelarConfig_OnClicked"
+                            HorizontalOptions="EndAndExpand"/>
+
+                        <Button 
+                            Text="Guardar" 
+                            TextColor="{StaticResource accept}" 
+                            x:Name="btnGuardar"
+                            BackgroundColor="Transparent" 
+                            Clicked="GuardarConfig_OnClicked"
+                            HorizontalOptions="End"/>
+
+                    </StackLayout>
+
+                </StackLayout>
+
+            </android:CustomRoundedFrame>
+
+        </StackLayout>
+
+    </AbsoluteLayout>
+
+</ContentPage>

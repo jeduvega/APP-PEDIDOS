@@ -1,0 +1,305 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pedidos.View.Historico.FiltrarHistoricoPage"
+             Title="Filtrar Pedidos">
+
+    <ContentPage.ToolbarItems>
+
+        <ToolbarItem Text="Consultar"
+                 Order="Primary"
+                 Clicked="Filtrar_OnClicked"/>
+
+    </ContentPage.ToolbarItems>
+
+    <ContentPage.Content>
+
+        <AbsoluteLayout 
+            x:Name="mainContainer">
+
+            <StackLayout 
+                x:Name="seccionContainer"
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+
+                <StackLayout 
+                    x:Name="seccionFechas">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackLayout 
+                            Grid.Column="0" 
+                            Grid.Row="0" 
+                            Grid.ColumnSpan="2"  
+                            BackgroundColor="{StaticResource accent}">
+                            
+                            <Label 
+                                Text="Fechas" 
+                                HorizontalOptions="Center" 
+                                FontSize="24" 
+                                TextColor="White"/>
+                            
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Column="0" 
+                            Grid.Row="1">
+                            
+                            <Label 
+                                Text="Fecha Inicial"
+                                Style="{StaticResource subTitleText}" 
+                                HorizontalOptions="Center"/>
+
+                            <DatePicker 
+                                HorizontalOptions="FillAndExpand" 
+                                x:Name="fechaInicialPicker"/>
+                            
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Column="1" 
+                            Grid.Row="1">
+                            
+                            <Label 
+                                Text="Fecha Fin" 
+                                Style="{StaticResource subTitleText}"
+                                HorizontalOptions="Center"/>
+
+                            <DatePicker 
+                                HorizontalOptions="FillAndExpand" 
+                                x:Name="fechaFinPicker"/>
+                            
+                        </StackLayout>
+                    </Grid>
+
+                </StackLayout>
+
+                <StackLayout 
+                    x:Name="seccionRuta">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackLayout 
+                            Grid.Row="0" 
+                            Grid.Column="0" 
+                            Grid.ColumnSpan="3" 
+                            BackgroundColor="{StaticResource accent}">
+                            
+                            <Label 
+                                Text="Rutas" 
+                                HorizontalOptions="Center" 
+                                FontSize="24" 
+                                TextColor="White"/>
+                            
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Row="1" 
+                            Grid.Column="0" 
+                            Orientation="Horizontal"
+                            Padding="4, 0">
+                            
+                            <Label 
+                                Text="Ruta:" 
+                                Style="{StaticResource subTitleText}"
+                                HorizontalOptions="Center" 
+                                VerticalOptions="Center"/>
+                            
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Row="1" 
+                            Grid.Column="1" 
+                            Orientation="Horizontal"
+                            Padding="4, 0">
+                            
+                            <Picker 
+                                x:Name="rutaPicker" 
+                                HorizontalOptions="FillAndExpand"
+                                SelectedIndexChanged="RutaPicker_OnSelectedIndexChanged"/>
+                            
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Row="1" 
+                            Grid.Column="2" 
+                            Orientation="Horizontal"
+                            Padding="4, 0">
+                            
+                            <Image 
+                                Source="ic_highlight_off_black_24dp" 
+                                HorizontalOptions="Center"/>
+
+                            <StackLayout.GestureRecognizers>
+                                
+                                <TapGestureRecognizer 
+                                    Tapped="BorrarRutaSeleccionada_OnTapped"/>
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        
+                    </Grid>
+
+                </StackLayout>
+
+                <StackLayout 
+                    x:Name="seccionCliente">
+
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="60"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="40"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackLayout 
+                            Grid.Row="0" 
+                            Grid.Column="0" 
+                            Grid.ColumnSpan="3" 
+                            BackgroundColor="{StaticResource accent}">
+                            
+                            <Label 
+                                Text="Clientes" 
+                                HorizontalOptions="Center"
+                                FontSize="24" 
+                                TextColor="White"/>
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Row="1" 
+                            Grid.Column="0" 
+                            Orientation="Horizontal"
+                            Padding="4, 0">
+                            
+                            <Label 
+                                Text="Cliente:" 
+                                Style="{StaticResource subTitleText}"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center"/>
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Row="1" 
+                            Grid.Column="1" 
+                            Orientation="Horizontal"
+                            Padding="4, 0">
+                            
+                            <Picker 
+                                x:Name="clientePicker"
+                                HorizontalOptions="FillAndExpand"
+                                SelectedIndexChanged="ClientePicker_OnSelectedIndexChanged"/>
+
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Row="1" 
+                            Grid.Column="2" 
+                            Orientation="Horizontal"
+                            Padding="4, 0">
+                            
+                            <Image 
+                                Source="ic_highlight_off_black_24dp" 
+                                HorizontalOptions="Center"/>
+
+                            <StackLayout.GestureRecognizers>
+                                
+                                <TapGestureRecognizer 
+                                    Tapped="BorrarClienteSeleccionado_OnTapped"/>
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        
+                    </Grid>
+
+                </StackLayout>
+
+            </StackLayout>
+
+            <!--Informative Modal Layout-->
+            <ContentView 
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                AbsoluteLayout.LayoutFlags="All" 
+                x:Name="infoContainer"
+                IsVisible="False"
+                Opacity="0" 
+                BackgroundColor="#95c6de" 
+                Padding="0">
+
+                <AbsoluteLayout>
+
+                    <StackLayout 
+                        AbsoluteLayout.LayoutBounds=".955, .009, .08, .08" 
+                        AbsoluteLayout.LayoutFlags="All">
+
+                        <Label 
+                            Text="X" 
+                            FontSize="38" 
+                            TextColor="Red"
+                            x:Name="lblCerrarModal" 
+                            HorizontalOptions="End"/>
+
+
+                        <StackLayout.GestureRecognizers>
+                            <TapGestureRecognizer 
+                                Tapped="CerrarModal_OnTapped"/>
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+
+                    <Image 
+                        Source="help_dialogo_historico" 
+                        Opacity="0" 
+                        x:Name="imgDialogo"
+                        AbsoluteLayout.LayoutFlags="All" 
+                        AbsoluteLayout.LayoutBounds="1, .15, .65, .57"/>
+
+                    <Image 
+                        Source="help_half_informacion_general" 
+                        Opacity="0" 
+                        x:Name="imgInformacion"
+                        AbsoluteLayout.LayoutFlags="All" 
+                        AbsoluteLayout.LayoutBounds="0, 1, .5, .7"/>
+
+                </AbsoluteLayout>
+
+            </ContentView>
+
+            <StackLayout
+                x:Name="LoadingContainer"
+                IsVisible="False"
+                BackgroundColor="#C0808080"
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+
+                <ActivityIndicator
+                    x:Name="Loading"
+                    IsRunning="False"
+                    VerticalOptions="CenterAndExpand"/>
+            </StackLayout>
+
+        </AbsoluteLayout>
+
+    </ContentPage.Content>
+
+</ContentPage>

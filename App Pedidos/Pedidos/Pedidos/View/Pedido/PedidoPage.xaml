@@ -1,0 +1,723 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<PedidoPage:BasePage  xmlns:PedidoPage="clr-namespace:Pedidos.View" 
+                      xmlns="http://xamarin.com/schemas/2014/forms"
+                      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                      xmlns:android="clr-namespace:Pedidos.CustomRenderers.Android;assembly=Pedidos" 
+                      xmlns:circleButton="clr-namespace:ButtonCircle.FormsPlugin.Abstractions;assembly=ButtonCircle.FormsPlugin.Abstractions"
+                      x:Class="Pedidos.View.Pedido.PedidoPage"
+                      Title="Pedidos">
+
+    <PedidoPage:BasePage.Content>
+
+        <RelativeLayout
+            x:Name="mainRelativeContainer">
+
+            <StackLayout
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
+                x:Name="AbsoluteContainer">
+
+                <StackLayout
+                    HorizontalOptions="FillAndExpand"
+                    VerticalOptions="FillAndExpand"
+                    x:Name="pedidosContainer"
+                    Spacing="6">
+
+                    <Frame 
+                        BackgroundColor="White" 
+                        Padding="5" 
+                        VerticalOptions="Fill">
+
+                        <StackLayout 
+                            Spacing="8">
+
+                            <StackLayout 
+                                Spacing="1" 
+                                Orientation="Horizontal"
+                                x:Name="RouteInfoContainer">
+
+                                <StackLayout 
+                                    Spacing="1" 
+                                    HorizontalOptions="FillAndExpand">
+                                    
+                                    <Label 
+                                        Text="Información de la ruta actual" 
+                                        TextColor="Black" 
+                                        FontSize="Medium"
+                                        HorizontalOptions="StartAndExpand"/>
+
+                                    <DatePicker 
+                                        Format="D"
+                                        DateSelected ="FechaPedido_DateSelected"
+                                        HorizontalOptions="FillAndExpand" 
+                                        x:Name="fechaPedido"/>
+                                    
+
+                                    <StackLayout
+                                        HorizontalOptions="FillAndExpand"
+                                        Spacing="2"
+                                        Orientation="Horizontal">
+
+                                        <Label 
+                                            Text="Completado " 
+                                            TextColor="Black" 
+                                            FontSize="Small"
+                                            HorizontalOptions="Start"
+                                            VerticalOptions="CenterAndExpand"/>
+
+                                        <StackLayout
+                                            HorizontalOptions="FillAndExpand"
+                                            Spacing="6"
+                                            Orientation="Horizontal">
+
+                                            <ProgressBar
+                                                x:Name="CompletionPercent"
+                                                HorizontalOptions="FillAndExpand"
+                                                HeightRequest="20"/>
+
+                                            <Label 
+                                                Text="0%" 
+                                                x:Name="LblCompletionPercent"
+                                                TextColor="Black"
+                                                FontSize="Small"
+                                                HorizontalOptions="End"
+                                                VerticalOptions="Center"/>
+                                        </StackLayout>
+
+                                    </StackLayout>
+                                </StackLayout>
+
+                                <StackLayout 
+                                    HorizontalOptions="End">
+
+                                    <Image 
+                                        Source="arrow_down_blue" 
+                                        HorizontalOptions="CenterAndExpand"
+                                        x:Name="rotarImg" 
+                                        WidthRequest="20" 
+                                        HeightRequest="20" 
+                                        VerticalOptions="CenterAndExpand"/>
+                                </StackLayout>
+
+                                <StackLayout.GestureRecognizers>
+
+                                    <TapGestureRecognizer 
+                                        Tapped="InfoRuta_OnTapped"/>
+                                </StackLayout.GestureRecognizers>
+                            </StackLayout>
+
+                            <StackLayout 
+                                x:Name="infoRutaContainer" 
+                                Spacing="8" 
+                                Padding="5" 
+                                IsVisible="False">
+
+                                <Grid 
+                                    RowSpacing="2" 
+                                    ColumnSpacing="2">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="40"/>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="40"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="35"/>
+                                        <RowDefinition Height="35"/>
+                                        <RowDefinition Height="35"/>
+                                    </Grid.RowDefinitions>
+
+                                    <!--Primera Fila-->
+
+                                    <Image 
+                                        Source="calendar_blue" 
+                                        Grid.Row="0" 
+                                        Grid.Column="0" 
+                                        HorizontalOptions="StartAndExpand"/>
+
+                                    <Label 
+                                        Text="No set" 
+                                        TextColor="Black" 
+                                        FontSize="Medium" 
+                                        x:Name="lblDia"
+                                        Grid.Row="0" 
+                                        Grid.Column="1"  
+                                        VerticalOptions="Center" />
+
+                                    <Image 
+                                        Source="globe_blue" 
+                                        Grid.Row="0" 
+                                        Grid.Column="2" 
+                                        HorizontalOptions="StartAndExpand"/>
+
+                                    <Label 
+                                        Text="No set" 
+                                        TextColor="Black" 
+                                        FontSize="Medium" 
+                                        x:Name="lblZona"
+                                        Grid.Row="0" 
+                                        Grid.Column="3" 
+                                        VerticalOptions="Center"/>
+
+                                    <!--Segunda Fila-->
+                                    <Image 
+                                        Source="route_blue" 
+                                        Grid.Row="1" 
+                                        Grid.Column="0" 
+                                        HorizontalOptions="StartAndExpand"/>
+
+                                    <Label 
+                                        Text="No set" 
+                                        TextColor="Black" 
+                                        FontSize="Medium" 
+                                        x:Name="lblRuta"
+                                        Grid.Row="1" 
+                                        Grid.Column="1" 
+                                        VerticalOptions="Center"/>
+
+                                    <Image 
+                                        Source="client_blue" 
+                                        Grid.Row="1" 
+                                        Grid.Column="2" 
+                                        HorizontalOptions="StartAndExpand"/>
+
+                                    <Label 
+                                        Text="No set" 
+                                        TextColor="Black" 
+                                        FontSize="Medium" 
+                                        x:Name="lblCliente"
+                                        Grid.Row="1" 
+                                        Grid.Column="3" 
+                                        VerticalOptions="Center">
+
+                                        <Label.GestureRecognizers>
+
+                                            <TapGestureRecognizer 
+                                                Tapped="TotalClientes_OnTapped"/>
+                                        </Label.GestureRecognizers>
+                                    </Label>
+
+                                    <!--Tercera Fila-->
+                                    <Image 
+                                        Source="checkbox_blue" 
+                                        Grid.Row="2" 
+                                        Grid.Column="0" 
+                                        HorizontalOptions="StartAndExpand"/>
+
+                                    <Label 
+                                        Text="No set" 
+                                        TextColor="Black" 
+                                        FontSize="Medium" 
+                                        x:Name="lblCVisitados"
+                                        Grid.Row="2"
+                                        Grid.Column="1" 
+                                        VerticalOptions="Center">
+
+                                        <Label.GestureRecognizers>
+
+                                            <TapGestureRecognizer 
+                                                Tapped="ClientesVisitados_OnTapped"/>
+                                        </Label.GestureRecognizers>
+                                    </Label>
+
+                                    <Image 
+                                        Source="clock_blue"
+                                        Grid.Row="2" 
+                                        Grid.Column="2" 
+                                        HorizontalOptions="StartAndExpand"/>
+
+                                    <Label 
+                                        Text="No set" 
+                                        TextColor="Black" 
+                                        FontSize="Medium" 
+                                        x:Name="lblCPendientes"
+                                        Grid.Row="2" 
+                                        Grid.Column="3" 
+                                        VerticalOptions="Center">
+
+                                        <Label.GestureRecognizers>
+
+                                            <TapGestureRecognizer 
+                                                Tapped="ClientesPendientes_OnTapped"/>
+                                        </Label.GestureRecognizers>
+                                    </Label>
+
+                                </Grid>
+                            </StackLayout>
+
+                        </StackLayout>
+                    </Frame>
+
+                    <StackLayout 
+                        Padding="2" 
+                        Spacing="2"
+                        VerticalOptions="FillAndExpand">                        
+
+                        <android:CustomSearchBar  
+                            VerticalOptions="Start"
+                            x:Name="MainSearchBar" 
+                            HeightRequest="35" 
+                            FontSize="Medium" 
+                            Placeholder="Buscar..."
+                            TextChanged="SearchBar_OnTextChanged"
+                            PlaceholderColor="#001850"
+                            CancelButtonColor="Red"
+                        />                        
+
+                        <StackLayout 
+                            x:Name="msgContainer" 
+                            VerticalOptions="FillAndExpand" >
+
+                            <Label 
+                                x:Name="lblResultados" 
+                                HorizontalOptions="Center"
+                                VerticalOptions="CenterAndExpand"
+                                TextColor="Black" 
+                                FontSize="Small" 
+                                Text="No hay pedidos para mostrar."
+                                IsVisible="False"/>
+
+                            <android:InfiniteListView 
+                                HasUnevenRows="True"
+                                x:Name="PedidoInfiniteList" 
+                                ItemSelected="ListView_OnItemSelected"
+                                VerticalOptions="FillAndExpand">
+
+                                <android:InfiniteListView.Header>
+                                    <StackLayout>
+                                        <Label
+                                            Text="Pedidos del día"
+                                            HorizontalTextAlignment="Center"
+                                            FontSize="Medium"
+                                            TextColor="{StaticResource primaryColor}"/>
+
+                                        <StackLayout 
+                                        Padding="4"
+                                        VerticalOptions="End"
+                                        BackgroundColor="{StaticResource primaryColor}" >
+
+                                            <Grid 
+                                            ColumnSpacing="3">
+
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="70"/>
+                                                    <ColumnDefinition Width="30"/>
+                                                    <ColumnDefinition Width="150"/>
+                                                    <ColumnDefinition/>
+                                                </Grid.ColumnDefinitions>
+
+                                                <StackLayout
+                                                    Grid.Column="0" 
+                                                    Grid.ColumnSpan="2"
+                                                    Grid.Row="0"
+                                                    Spacing="1"
+                                                    Orientation="Horizontal">
+
+                                                    <Label 
+                                                    Text="Pedidos: " 
+                                                    x:Name="lblPedido"
+                                                    HorizontalOptions="Start"
+                                                    TextColor="White"
+                                                    FontSize="Small"/>
+
+                                                    <Label 
+                                                    Text="0" 
+                                                    x:Name="lblPedidoQty"
+                                                    HorizontalOptions="StartAndExpand"
+                                                    TextColor="White"
+                                                    FontSize="Small"/>
+
+                                                </StackLayout>
+
+                                                <StackLayout
+                                                    Grid.Column="2" 
+                                                    Grid.ColumnSpan="2"
+                                                    Grid.Row="0"
+                                                    Orientation="Horizontal">
+
+                                                    <Label 
+                                                    Text="Total:" 
+                                                    x:Name="lblTotalPedido"
+                                                    HorizontalOptions="Start"
+                                                    TextColor="White"
+                                                    FontSize="Small"/>
+
+                                                    <Label 
+                                                    Text="0" 
+                                                    x:Name="lblPedidoTotal"
+                                                    HorizontalOptions="StartAndExpand"
+                                                    TextColor="White"
+                                                    FontSize="Small"/>
+
+                                                </StackLayout>
+
+                                            </Grid>
+
+                                        </StackLayout>
+                                    </StackLayout>
+                                </android:InfiniteListView.Header>
+                            </android:InfiniteListView>
+                        </StackLayout>
+
+                    </StackLayout>
+
+                </StackLayout>
+
+            </StackLayout>
+
+            <circleButton:CircleButton
+                    x:Name="fabNuevoPedido"
+                    RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1, Constant=-75}"
+                    RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-75}" 
+                    Icon="ic_arrow_forward"
+                    Clicked="NuevoPedido_OnClicked"
+                    TextColor="White"
+                    HeightRequest="48"
+                    WidthRequest="48"
+                    BorderThickness="0" 
+                    BorderColor="OrangeRed"
+                    BackgroundColor="OrangeRed" 
+                    BorderRadius="30"/>
+
+            <!--Contenedor para las listas de los clientes-->
+            <Grid
+                x:Name="ClienteListContainer"
+                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
+                RelativeLayout.WidthConstraint ="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor= 1}"
+                RelativeLayout.HeightConstraint ="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor= 1}"
+                BackgroundColor="#C0808080"
+                IsVisible="False">
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="8*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="8*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <!--modal para los clientes diarios-->
+                <Frame 
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    BackgroundColor="White"
+                    Padding="0"
+                    Opacity="0"
+                    x:Name="clientesDiariosContainer" 
+                    IsVisible="False">
+                  
+                  <Grid>                    
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                 
+                    <StackLayout 
+                            x:Name="listaClientesDiariosContainer" 
+                            Padding="0" 
+                            VerticalOptions="FillAndExpand">
+
+                        <StackLayout 
+                            Padding="4" 
+                            BackgroundColor="{StaticResource primaryColor}">
+
+                            <Label 
+                                Text="Ruta Diaria" 
+                                TextColor="White"
+                                HorizontalOptions="Center" 
+                                FontSize="Medium"/>
+                        </StackLayout>
+
+                        <StackLayout  
+                            IsVisible="False" 
+                            HorizontalOptions="CenterAndExpand" 
+                            VerticalOptions="CenterAndExpand"
+                            x:Name="lblResultCDiariosContainer">
+
+                            <Label 
+                                x:Name="lblResultadosBusquedaClientesDiarios" 
+                                HorizontalOptions="Center"
+                                TextColor="Black" 
+                                FontSize="Small" 
+                                Text="No hay clientes en esta ruta."/>
+                        </StackLayout>
+
+                        <android:InfiniteListView 
+                                HasUnevenRows="True"
+                                ItemSelected="ClientesDiariosLV_OnItemSelected"
+                                x:Name="listaClientesDiarios"/>
+
+                        <android:FlatButton
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="End"
+                            Text="Cerrar"
+                            TextColor="{StaticResource close}"
+                            BackgroundColor="Transparent"
+                            Clicked="CerrarModalClientesDiarios_OnClicked"/>
+
+                    </StackLayout>
+                  
+                    <StackLayout 
+                      Grid.Column ="0"
+                      Grid.Row ="0"
+                      x:Name="TotalClientesLoadingContainer" 
+                      IsVisible="False"
+                      Padding="0">
+                      
+                      <ActivityIndicator
+                        x:Name="TotalClientesLoading"
+                        IsRunning="False"
+                        VerticalOptions="CenterAndExpand"/>
+
+                    </StackLayout>  
+                  </Grid>
+
+
+                </Frame>
+
+                <!--modal para los clientes pendientes-->
+                <Frame 
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    BackgroundColor="White" 
+                    Padding="0"
+                    Opacity="0"
+                    x:Name="clientesPendientesContainer" 
+                    IsVisible="False">
+
+                  <Grid>                    
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                  <StackLayout 
+                    Grid.Column ="0"
+                    Grid.Row ="0"
+                        x:Name="listaClientesPendientesContainer" 
+                        Padding="0" 
+                        VerticalOptions="FillAndExpand">
+
+                        <StackLayout 
+                            Padding="4" 
+                            BackgroundColor="{StaticResource primaryColor}">
+
+                            <Label 
+                                Text="Pendientes por Visitar" 
+                                TextColor="White"
+                                HorizontalOptions="Center" 
+                                FontSize="Medium"/>
+                        </StackLayout>
+
+                        <StackLayout  
+                                IsVisible="False" 
+                                HorizontalOptions="CenterAndExpand" 
+                                VerticalOptions="CenterAndExpand"
+                                x:Name="lblResultCPendientesContainer">
+
+                            <Label 
+                                x:Name="lblResultadosBusquedaClientesPendientes" 
+                                HorizontalOptions="Center"
+                                TextColor="Black" 
+                                FontSize="Small" 
+                                Text="No hay clientes pendientes por visitar."/>
+                        </StackLayout>
+
+                        <android:InfiniteListView 
+                                HasUnevenRows="True"
+                                ItemSelected="ClientesPendientesLV_OnItemSelected"
+                                x:Name="listaClientesPendientes"/>
+
+                        <android:FlatButton
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="End"
+                            Text="Cerrar"
+                            TextColor="{StaticResource close}"
+                            BackgroundColor="Transparent"
+                            Clicked="CerrarModalClientesPendientes_OnClicked"/>
+
+                    </StackLayout>
+                  
+                    <StackLayout 
+                      Grid.Column ="0"
+                      Grid.Row ="0"
+                      x:Name="PendientesLoadingContainer" 
+                      IsVisible="False"
+                        BackgroundColor="#C0808080"
+                      Padding="0">
+                      
+                      <ActivityIndicator
+                        x:Name="PendienteLoading"
+                        IsRunning="False"
+                        VerticalOptions="CenterAndExpand"/>
+
+                    </StackLayout>  
+                  </Grid>                    
+
+                </Frame>
+
+                <!--modal para los clientes visitados-->
+                <Frame 
+                    Grid.Row="1"
+                    Grid.Column="1"
+                    BackgroundColor="White" 
+                    Padding="0"  
+                    Opacity="0"
+                    x:Name="clientesVisitadosContainer" 
+                    IsVisible="False">
+
+                  <Grid>
+                    <Grid.RowDefinitions>
+                      <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                     <StackLayout 
+                          x:Name="listaClientesVisitadosContainer" 
+                          Padding="0" 
+                          VerticalOptions="FillAndExpand">
+
+                          <StackLayout 
+                              Padding="4" 
+                              BackgroundColor="{StaticResource primaryColor}">
+
+                              <Label 
+                                  Text="Clientes Visitados" 
+                                  TextColor="White"
+                                  HorizontalOptions="Center" 
+                                  FontSize="Medium"/>
+                          </StackLayout>
+
+                          <StackLayout  
+                              IsVisible="False" 
+                              HorizontalOptions="CenterAndExpand" 
+                              VerticalOptions="CenterAndExpand"
+                              x:Name="lblResultCVisitadosContainer">
+
+                              <Label 
+                                  x:Name="lblResultadosBusquedaClientesVisitados" 
+                                  HorizontalOptions="Center"
+                                  TextColor="Black" 
+                                  FontSize="Small" 
+                                  Text="No se han visitado clientes."/>
+                          </StackLayout>
+
+                          <android:InfiniteListView
+                                  HasUnevenRows="True"
+                                  ItemSelected="ClientesVisitadosLV_OnItemSelected"
+                                  x:Name="listaClientesVisitados"/>
+
+                          <android:FlatButton
+                              HorizontalOptions="FillAndExpand"
+                              VerticalOptions="End"
+                              Text="Cerrar"
+                              TextColor="{StaticResource close}"
+                              BackgroundColor="Transparent"
+                              Clicked="CerrarModalClientesVisitados_OnClicked"/>
+
+                    </StackLayout>
+                  
+                    <StackLayout 
+                        Grid.Column ="0"
+                        Grid.Row ="0"
+                        x:Name="VisitadosLoadingContainer" 
+                        IsVisible="False"
+                        Padding="0">
+                      
+                        <ActivityIndicator
+                          x:Name="VisitadosLoading"
+                          IsRunning="False"
+                          VerticalOptions="CenterAndExpand"/>
+
+                      </StackLayout> 
+                  </Grid>
+
+                   
+
+                </Frame>
+            </Grid>
+
+            <!--Informative Modal Layout-->
+            <StackLayout 
+                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0, Constant = 0}"
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0, Constant = 0}"
+                RelativeLayout.WidthConstraint ="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor= 1, Constant=0}"
+                RelativeLayout.HeightConstraint ="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor= 1, Constant=0}"
+                x:Name="infoContainer"
+                IsVisible="False"
+                Opacity="0" 
+                BackgroundColor="#95c6de" 
+                Padding="0">
+
+                <AbsoluteLayout>
+
+                    <StackLayout 
+                        AbsoluteLayout.LayoutBounds=".955, .009, .05, .05" 
+                        AbsoluteLayout.LayoutFlags="All">
+
+                        <Label 
+                            Text="X" 
+                            FontSize="Large" 
+                            TextColor="Red"
+                            x:Name="lblCerrarModal" 
+                            HorizontalOptions="End"/>
+
+                        <StackLayout.GestureRecognizers>
+
+                            <TapGestureRecognizer 
+                                Tapped="CerrarModal_OnTapped"/>
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+
+                    <!--<Image 
+                        Source="help_dialogo_pedidos" 
+                        Opacity="0" x:Name="imgDialogo"
+                        AbsoluteLayout.LayoutFlags="All"
+                        AbsoluteLayout.LayoutBounds="1, .15, .65, .57"/>
+
+                    <Image 
+                        Source="help_half_informacion_general" 
+                        Opacity="0" x:Name="imgInformacion"
+                        AbsoluteLayout.LayoutFlags="All" 
+                        AbsoluteLayout.LayoutBounds="0, 1, .5, .7"/>-->
+
+                </AbsoluteLayout>
+
+            </StackLayout>
+
+            <!--Activity Indicator-->
+            <StackLayout
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}"
+                x:Name="LoadingContainer"
+                IsVisible="False"
+                BackgroundColor="#C0808080">
+                
+                <ActivityIndicator
+                    x:Name="Loading"
+                    IsRunning="False"
+                    VerticalOptions="CenterAndExpand"/>
+            </StackLayout>
+
+        </RelativeLayout>
+
+    </PedidoPage:BasePage.Content>
+
+</PedidoPage:BasePage>

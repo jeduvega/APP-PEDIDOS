@@ -1,0 +1,61 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pedidos.View.Splash.SplashPage">
+    <StackLayout >
+        <!--
+    BackgroundColor="#003d59"
+    <Image Source="icon5"
+           HorizontalOptions="Center"
+           VerticalOptions="CenterAndExpand"
+           MinimumWidthRequest="250"
+           MinimumHeightRequest="100"
+           x:Name="splashImage">
+      <Image.TranslationY>
+        <OnPlatform x:TypeArguments="x:Double"
+                      iOS="0"
+                      Android="-12"/>
+      </Image.TranslationY>
+    </Image>
+    -->
+
+        <Image x:Name="splashImage"
+           Source="apl_infinito_final"
+           WidthRequest="200"
+           HeightRequest="200"
+           Opacity="1"
+           HorizontalOptions="CenterAndExpand"
+           VerticalOptions="CenterAndExpand"/>
+
+        <!--<AbsoluteLayout x:Name="AbsoluteLayout"
+                      HorizontalOptions="CenterAndExpand"
+                        VerticalOptions="FillAndExpand">
+
+            <Image x:Name="splashImage"
+           Source="apl_infinito_final"
+           WidthRequest="200"
+           HeightRequest="200"
+             AbsoluteLayout.LayoutBounds=".5, .5, 180, 180"
+             AbsoluteLayout.LayoutFlags="PositionProportional"
+             Opacity="1"/>
+
+            <Image x:Name="splashImage2"
+           Source="apl_infinito_final_gris"
+           HorizontalOptions="Center"
+             VerticalOptions="CenterAndExpand"
+           WidthRequest="200"
+           HeightRequest="200"
+             AbsoluteLayout.LayoutBounds="0, 160, 180, 180"
+             Opacity="0"/>
+      <Image x:Name="splashImage2"
+           Source="apl_letras_final"
+           HorizontalOptions="Center"
+             VerticalOptions="CenterAndExpand"
+           WidthRequest="350"
+           HeightRequest="180"
+             AbsoluteLayout.LayoutBounds="0, 210, 200, 200"
+             Opacity="0"/>
+
+        </AbsoluteLayout>-->
+    </StackLayout>
+</ContentPage>

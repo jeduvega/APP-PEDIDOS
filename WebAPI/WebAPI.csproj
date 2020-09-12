@@ -1,0 +1,1630 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="14.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props" Condition="Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{6EEFAD05-CBE2-4889-A9CF-4E9B01ED0A28}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>WebAPI</RootNamespace>
+    <AssemblyName>WebAPI</AssemblyName>
+    <TargetFrameworkVersion>v4.5.2</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <Use64BitIISExpress>
+    </Use64BitIISExpress>
+    <WebGreaseLibPath>..\packages\WebGrease.1.5.2\lib</WebGreaseLibPath>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.4.1.9004, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\packages\Antlr.3.4.1.9004\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Charlotte">
+      <HintPath>..\..\..\Desktop\Respaldo equipo Franklin(31-07-2018)\Proyectos\Referencias\API\Charlotte.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.3\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="GnatMQ.Net">
+      <HintPath>..\..\..\Desktop\Respaldo equipo Franklin(31-07-2018)\Proyectos\Referencias\API\GnatMQ.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="M2Mqtt">
+      <HintPath>..\..\..\Desktop\Respaldo equipo Franklin(31-07-2018)\Proyectos\Referencias\API\M2Mqtt.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Agent.Intercept, Version=1.2.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.1.2.1\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.0.0\lib\net45\Microsoft.AI.DependencyCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.0.0\lib\net45\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.0.0\lib\net45\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.2.0.0\lib\net45\Microsoft.AI.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.2.0.0\lib\net45\Microsoft.AI.WindowsServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.2.0.0\lib\net45\Microsoft.ApplicationInsights.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.1\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.1\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Owin, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Owin.2.2.1\lib\net45\Microsoft.AspNet.Identity.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Owin, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.3.0.1\lib\net45\Microsoft.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Host.SystemWeb, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Host.SystemWeb.3.0.1\lib\net45\Microsoft.Owin.Host.SystemWeb.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.3.0.1\lib\net45\Microsoft.Owin.Security.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Cookies, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Cookies.3.0.1\lib\net45\Microsoft.Owin.Security.Cookies.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Facebook, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Facebook.3.0.1\lib\net45\Microsoft.Owin.Security.Facebook.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Google, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Google.3.0.1\lib\net45\Microsoft.Owin.Security.Google.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.MicrosoftAccount, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.MicrosoftAccount.3.0.1\lib\net45\Microsoft.Owin.Security.MicrosoftAccount.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.OAuth, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Owin.Security.Twitter, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Owin.Security.Twitter.3.0.1\lib\net45\Microsoft.Owin.Security.Twitter.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="MoreLinq">
+      <HintPath>..\..\..\..\..\APL\Proyectos Visual Team\Web\APLWebPlus\packages\morelinq.2.10.0\lib\net40\MoreLinq.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.6.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="Owin, Version=1.0.0.0, Culture=neutral, PublicKeyToken=f0ebd12fd5e55cc5, processorArchitecture=MSIL">
+      <HintPath>..\packages\Owin.1.0\lib\net40\Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Transactions" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Core.5.2.3\lib\net45\System.Web.Http.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.Owin, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.Owin.5.2.3\lib\net45\System.Web.Http.Owin.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Http.WebHost, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebApi.WebHost.5.2.3\lib\net45\System.Web.Http.WebHost.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.2.3\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Optimization, Version=1.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.2.3\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.2.3\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Runtime.Serialization" />
+    <Reference Include="System.Net.Http">
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="WebGrease, Version=1.5.2.14234, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebGrease.1.5.2\lib\WebGrease.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\IdentityConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="App_Start\Startup.Auth.cs" />
+    <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Areas\HelpPage\ApiDescriptionExtensions.cs" />
+    <Compile Include="Areas\HelpPage\App_Start\HelpPageConfig.cs" />
+    <Compile Include="Areas\HelpPage\Controllers\HelpController.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageAreaRegistration.cs" />
+    <Compile Include="Areas\HelpPage\HelpPageConfigurationExtensions.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\CollectionModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ComplexTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\DictionaryModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\EnumTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\EnumValueDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\IModelDocumentationProvider.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\KeyValuePairModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelDescriptionGenerator.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelNameAttribute.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ModelNameHelper.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ParameterAnnotation.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\ParameterDescription.cs" />
+    <Compile Include="Areas\HelpPage\ModelDescriptions\SimpleTypeModelDescription.cs" />
+    <Compile Include="Areas\HelpPage\Models\HelpPageApiModel.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\HelpPageSampleKey.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ImageSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\InvalidSample.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\ObjectGenerator.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\SampleDirection.cs" />
+    <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
+    <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
+    <Compile Include="BaseDeDatos\Context\Abono.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Actividade.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AjustePunto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Arp.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ArqueoCaja.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ArqueoCajasDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ArqueoSeccionCierre.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ArqueoSeccionCierreDato.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ArqueoSeccione.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AsociadoProductoEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AsociadoProductoServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaBasico.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaEvento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaEventosTraza.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaGeneral.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaGeneralPermiso.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaPermiso.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaPersona.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaPersonasTraza.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaProducto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AuditoriaProductosTraza.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Averia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AveriasCambio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AveriasCambioDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AveriasCambioLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AveriasCambioSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AveriasDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AveriasLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\AveriasSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Balanza.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Barrio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\BDPlusEntities.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BDPlusEntities.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\BDPlusEntities.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\BDPlusEntities.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>BDPlusEntities.edmx</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\BitDato.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\BitParada.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\BitSegundo.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Bodega.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Bono.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\BonoKardex.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CajaDeCompensacion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CambioDeMercancia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CambioDeMercanciaDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CanalDePrecio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CanalDePreciosEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CanalDePreciosExcluir.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CanalDePreciosServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CanalDePreciosSucursal.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Cargo.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CargueDeMercancia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CargueDeMercanciaFactura.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CargueDeMercanciaPendiente.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CasaComercial.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CentroDeCosto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Ciudad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Cliente.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteCaracteristicaSucursal.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteCategoria.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteClasificacion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteEmpresaClasificacion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteFrecuencia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteFrecuenciaFalla.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteFrecuenciaHistorial.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteFrecuenciaHistorialConsolidado.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteFrecuenciaMovimiento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClientesCortePunto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClientesEmpresa.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClientesEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClientesNuevo.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClientesPuntoKardex.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClientesServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClientesVisitado.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ClienteTipo.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Color.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Concepto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ConceptosContabilidad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Conductor.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ConsolidadoMovimiento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ConsolidadoTiposDePago.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Conversione.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ConversionesEntrada.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ConversionesSalida.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CreditosBancario.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CreditosBancariosAbono.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CreditosBancariosCuota.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Cuenta.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CuentasAuxiliar.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CuentasClase.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CuentasGrupo.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CuentasSubAuxiliar.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\CuentasSubCuenta.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Departamento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\DevolucionEntradaDeMercancia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\DevolucionEntradaDeMercanciaDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\DevolucionEntradaDeMercanciaLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\DevolucionEntradaDeMercanciaRetencione.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\DevolucionEntradaDeMercanciaSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Empleado.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Empresa.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EmpresasContabilidad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EmpresasParametro.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EmpresasPlanDeCuenta.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EnSa.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EnSaDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EnSaLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EnSaSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Entidade.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EntidadesContabilidad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EntradaSalidaDinero.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EntradasDeMercancia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EntradasDeMercanciaDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EntradasDeMercanciaLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EntradasDeMercanciaRetencione.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EntradasDeMercanciaSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EntradasDeMercanciaTotale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Ep.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Equipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EquiposSeccion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EquipoVerificadorConfig.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EstadisticaCompra.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EstadisticaMovimiento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EstadisticaMovimientosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EstadisticaMovimientosMes.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EstadoCivil.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EstadoGpsVendedor.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Estrato.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Evento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosBodega.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosClienteFrecuencia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosDescuento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosDescuentoDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosEquiposDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosFinalizado.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosGrupos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosGruposDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosObsequio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosPunto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosPuntosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosRegalo.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosServidoresDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventosTiposDePago.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\EventoTiposDeCliente.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Familia1.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Familia2.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Familia3.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Familia4.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Familia5.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\FondoDeCesantia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\FondoDePension.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Gasto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\GastosConcepto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\GastosDescargue.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\GastosDistribucion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\GrupoContable.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\GrupoContableDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Idioma.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\IngresosEgreso.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\IngresosEgresosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Inventario.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\InventarioAuditoria.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\InventarioDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\InventarioLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\InventarioMovimiento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\InventarioMovimientoAuditoria.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\InventarioMovimientoDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\InventarioMovimientoLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\InventarioMovimientoSerial.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\InventarioSerial.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Iva.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ListaDePrecio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ListaDePreciosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ListaDePreciosEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ListaDePreciosEquiposDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ListaDePreciosServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ListaDePreciosServidoresDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\LocalizacionVendedor.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\LocalizacionVendedorActual.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Marca.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Meta.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\MetasItem.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Motivo.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\MotivosContabilidad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\MotivosValor.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\MotivosValorContabilidad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\MotivosValorParametrizacion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\MovimientoContable.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\MovimientoContableAcumuladoDiario.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\MovimientoContableAcumuladoMe.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\MovimientosxProcesar.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\NotaContable.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\NotaContableConcepto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\NotaContableDescargue.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OpcionesCategoriaPermiso.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OpcionesMenu.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OpcionesPermiso.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OpcionesSubMenu.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OrdenDePedido.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OrdenDePedidoDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OrdenDePedidoRetencion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OrdenDeProduccionDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OrdenDeProduccionIngrediente.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\OrdenDeProducion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Pai.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ParametrizarCaja.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Paridad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PerfilDeImpresion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Perfile.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PerfilesMenu.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PerfilesSubMenu.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PerfilPermiso.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PeridoContableHistorial.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Persona.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonaAsociado.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonaAsociadosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagar.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagarAbono.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagarAjuste.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagarCorte.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagarDescuento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagarKardex.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagarKardexPersona.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagarRetencion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagarRetencionDevolucion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentasXPagarVencimiento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrar.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarAbono.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarAbonoDevolucion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarAjuste.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarCorte.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarCuota.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarDescuento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarKardex.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarKardexPersona.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarRetencion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasCuentaXCobrarRetencionDevolucion.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasEmpresa.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PersonasSucursale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PlanDeCuenta.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\PremioPunto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Producto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosAlterno.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosAsociado.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosAsociadosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosAveriasProveedor.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosBodega.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosCaracteristica.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosCaracteristicasSucursal.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosComisione.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosConjunto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosConjuntosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosConjuntosPrecio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosCorteExistencia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosCorteIva.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosCortePrecio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosGrupoContable.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosKardex.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosKardexLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosKardexSerial.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosNoPermitido.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosNoPermitidosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosNoPermitidosEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosNoPermitidosServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosNoPermitidosSucursal.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosPareto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosPrecio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosProveedoresCosto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosPunto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosRotacionFecha.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosRotacionUnidade.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosRotacionValor.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosStock.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosUltimaCompra.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosUltimaVenta.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosUltimoPrecioVenta.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProductosUnidadDeMedida.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Profesione.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProgramacionCuentasXPagar.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProgramacionCuentasXPagarDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProgramacionCuentasXPagarEntidad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProgramacionCuentasXPagarTiposPago.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Proveedore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProveedoresBanco.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProveedoresContabilidad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ProveedoresSucursal.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Regiman.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ResolucionDian.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ResolucionDianAuditoria.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Retencione.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\RetencionesContabilidad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Ruta.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\RutasCliente.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SaldosIniciale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidaDeMercanciaAuditoria.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidaDeMercanciaCodigoInexitente.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercancia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaCartera.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaCombo.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaDescuento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaImpuesto.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaProductoNoEncontrado.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaRemision.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaRetencione.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SalidasDeMercanciaSerial.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ServidorModels\BarrioMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\CanalMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ClientesNuevosDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\EmpresaDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\EnSas\CambioDeMercanciaDetalleMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\EnSas\CambioDeMercanciaMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\CategoriaCanal.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\EstadoInventario.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\GoalType.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\TipoCambio.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\TipoDeOrden.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\TipoInventario.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\FacturaTipoPago.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\InventarioDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\InventarioDetalleDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Metas\InfoMeta.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductoMovilResumido.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductosCombo.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductosSinExistencia.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\CiudadMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ClienteMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ClientesRutasMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ClientesVisitadosMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Combos\AppCombos.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Combos\ContribuyenteMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Combos\EstadoCivilMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Combos\RegimenMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Combos\TipoDocumentoMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Datos_cliente\ClienteData.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\DepartamentoMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\DescargaCambios\TablasCambios.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\DiaDeLaSemana.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\DiasDeSemana.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\Categorias.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\Estado.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\TipoActualizacion.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\TipoCanal.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Enums\TipoTabla.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\EventoDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\EventosDetalleDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ExcluirCanalMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\GlobalInfo.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\GpsVendedor.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\IvaDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ListaPreciosDetalleMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ListaPreciosMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Metas\ItemsMetaMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Metas\MetaMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\Metas\MetasDiariasMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\MotivoMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\PaisMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ParametrizarCajaMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ParametrizarMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ParamsEmpresa.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\PedidoComboDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\PedidoDetalleMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\PedidoMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\PedidosYVisitadosSinPedidos.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\PersonaMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\PortafolioVendedor.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductoConjuntoDetalleDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductoConjuntoDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductoConjuntoPreciosDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductoEspecial.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductoMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductoAlternoMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ProductosPrecioDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ResolucionDianDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\RutaMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\RutaSeguimiento.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\SucursalMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\SuggestedProducts.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\UbicacionGeograficaDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\UltimaPosicionDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\UsuarioMovil.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\VariablesDelEquipo.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\VendedorDb.cs" />
+    <Compile Include="BaseDeDatos\Context\ServidorModels\ZonaDb.cs" />
+    <Compile Include="BaseDeDatos\Context\Sucursal.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\SucursalParametro.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TablasEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TablasServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Talla.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TarjetaPremio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TarjetaPremioAjuste.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Tesoreria.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TesoreriaContabilidad.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TipoDeContribuyente.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TipoDeContribuyenteDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TipoDeDocumento.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Traslado.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TrasladoLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TrasladosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\TrasladoSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\UnidadesDeMedida.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Usuario.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\UsuariosEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\UsuariosMenu.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\UsuariosPermiso.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\UsuariosPermisosBodega.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\UsuariosPermisosSucursal.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\UsuariosServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\UsuariosSubMenu.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\ValoresPermitido.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\VendedorComision.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\VendedorComisionDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Vendedore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\VendedoresEmpresa.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\VendedoresEquipos.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\VendedoresMeta.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\VendedoresMetasItem.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\VendedoresPortafolio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\VendedoresServidore.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\VendedoresSucursal.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xAveria.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xAveriasCambio.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xAveriasCambioDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xAveriasCambioLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xAveriasCambioSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xAveriasDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xAveriasLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xAveriasSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xEntradasDeMercancia.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xEntradasDeMercanciaDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xEntradasDeMercanciaLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xEntradasDeMercanciaSerial.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xTraslado.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xTrasladoLote.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xTrasladosDetalle.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\xTrasladoSeriale.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Context\Zona.cs">
+      <DependentUpon>BDPlusEntities.tt</DependentUpon>
+    </Compile>
+    <Compile Include="BaseDeDatos\Tools\CustomExtensions.cs" />
+    <Compile Include="BaseDeDatos\Tools\DataTools.cs" />
+    <Compile Include="BaseDeDatos\Tools\EntityConverter.cs" />
+    <Compile Include="BaseDeDatos\WebServices\CanalWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\ClientesVisitadosWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\ClienteWebService.cs" />
+    <Compile Include="BaseDeDatos\Tools\BusinessLogicException.cs" />
+    <Compile Include="BaseDeDatos\Tools\EnumTools.cs" />
+    <Compile Include="BaseDeDatos\Tools\Herramientas.cs" />
+    <Compile Include="BaseDeDatos\Tools\Log.cs" />
+    <Compile Include="BaseDeDatos\Tools\SessionHelpers.cs" />
+    <Compile Include="BaseDeDatos\WebServices\ComboWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\DbService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\DownloadWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\CambioDeMercanciaWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\EmpresaWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\EventosWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\FacturaWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\GeneralInfoWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\InicioSesionWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\InventarioWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\ListaPreciosWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\MetasDiariasWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\MotivoWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\ParametrizarEquipoWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\PedidoDetalleWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\PedidoWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\PortafolioVendedorWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\ProductosComboWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\ProductosWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\RemisionWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\RutaClientesWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\RutaWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\SyncWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\UbicacionWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\UserWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\VendedorWebService.cs" />
+    <Compile Include="BaseDeDatos\WebServices\WebServiceFactory.cs" />
+    <Compile Include="BaseDeDatos\WebServices\ZonaWebService.cs" />
+    <Compile Include="Controllers\AccountController.cs" />
+    <Compile Include="Controllers\ClienteController.cs" />
+    <Compile Include="Controllers\ClientesRutaController.cs" />
+    <Compile Include="Controllers\ClientesVisitadoController.cs" />
+    <Compile Include="Controllers\ComboController.cs" />
+    <Compile Include="Controllers\CambioDeMercanciaController.cs" />
+    <Compile Include="Controllers\EmpresaController.cs" />
+    <Compile Include="Controllers\FacturaController.cs" />
+    <Compile Include="Controllers\GeneralInfoController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\InventarioController.cs" />
+    <Compile Include="Controllers\MetasDiariasController.cs" />
+    <Compile Include="Controllers\MotivoController.cs" />
+    <Compile Include="Controllers\ParametrizarEquipoController.cs" />
+    <Compile Include="Controllers\PedidoController.cs" />
+    <Compile Include="Controllers\ProductoController.cs" />
+    <Compile Include="Controllers\ProductosComboController.cs" />
+    <Compile Include="Controllers\RemisionController.cs" />
+    <Compile Include="Controllers\RutasClientesController.cs" />
+    <Compile Include="Controllers\RutasController.cs" />
+    <Compile Include="Controllers\SyncController.cs" />
+    <Compile Include="Controllers\UbicacionGeograficaController.cs" />
+    <Compile Include="Controllers\UsuarioController.cs" />
+    <Compile Include="Controllers\ValuesController.cs" />
+    <Compile Include="Controllers\VendedorController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\AccountBindingModels.cs" />
+    <Compile Include="Models\AccountViewModels.cs" />
+    <Compile Include="Models\IdentityModels.cs" />
+    <Compile Include="ModuloDeSuscripcion.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Providers\ApplicationOAuthProvider.cs" />
+    <Compile Include="Results\ChallengeResult.cs" />
+    <Compile Include="ServerLog.cs" />
+    <Compile Include="Startup.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\HelpPage\HelpPage.css" />
+    <Content Include="BaseDeDatos\Context\BDPlusEntities.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BDPlusEntities.edmx</DependentUpon>
+      <LastGenOutput>BDPlusEntities.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="BaseDeDatos\Context\BDPlusEntities.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>BDPlusEntities.edmx</DependentUpon>
+      <LastGenOutput>BDPlusEntities.cs</LastGenOutput>
+    </Content>
+    <Content Include="Content\bootstrap-theme.css" />
+    <Content Include="Content\bootstrap-theme.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="favicon.ico" />
+    <Content Include="fonts\glyphicons-halflings-regular.svg" />
+    <Content Include="Global.asax" />
+    <Content Include="Scripts\ai.0.22.9-build00167.js" />
+    <Content Include="Scripts\ai.0.22.9-build00167.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="ApplicationInsights.config">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ClassDiagram1.cd" />
+    <EntityDeploy Include="BaseDeDatos\Context\BDPlusEntities.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>BDPlusEntities.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <Content Include="BaseDeDatos\Context\BDPlusEntities.edmx.diagram">
+      <DependentUpon>BDPlusEntities.edmx</DependentUpon>
+    </Content>
+    <Content Include="fonts\glyphicons-halflings-regular.woff" />
+    <Content Include="fonts\glyphicons-halflings-regular.ttf" />
+    <Content Include="fonts\glyphicons-halflings-regular.eot" />
+    <Content Include="Areas\HelpPage\Views\Web.config" />
+    <Content Include="Areas\HelpPage\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\ResourceModel.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Index.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\TextSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\SimpleTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Samples.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\Parameters.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ModelDescriptionLink.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\KeyValuePairModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\InvalidSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ImageSample.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\HelpPageApiModel.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\EnumTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\DictionaryModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ComplexTypeModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\CollectionModelDescription.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\DisplayTemplates\ApiGroup.cshtml" />
+    <Content Include="Areas\HelpPage\Views\Help\Api.cshtml" />
+    <None Include="packages.config" />
+    <None Include="Properties\PublishProfiles\APP PLUS.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Scripts\jquery-1.10.2.intellisense.js" />
+    <Content Include="Scripts\jquery-1.10.2.js" />
+    <Content Include="Scripts\jquery-1.10.2.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\modernizr-2.6.2.js" />
+    <Content Include="Scripts\respond.js" />
+    <Content Include="Scripts\respond.min.js" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Areas\HelpPage\Views\_ViewStart.cshtml" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Scripts\_references.js" />
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Scripts\jquery-1.10.2.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+    <Folder Include="Download\" />
+    <Folder Include="MobileDb\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Project_Readme.html" />
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>28663</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:3125/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.Net.Compilers.1.0.0\build\Microsoft.Net.Compilers.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.1.0.0\build\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+  </Target>
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

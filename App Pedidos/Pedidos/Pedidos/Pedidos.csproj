@@ -1,0 +1,743 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <MinimumVisualStudioVersion>10.0</MinimumVisualStudioVersion>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{F6235328-A7FA-487D-BA0C-939F0D1D0079}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Pedidos</RootNamespace>
+    <AssemblyName>Pedidos</AssemblyName>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkVersion>v4.5</TargetFrameworkVersion>
+    <TargetFrameworkProfile>Profile78</TargetFrameworkProfile>
+    <ProjectTypeGuids>{786C830F-07A1-408B-BD7F-6EE04809D6DB};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="App.cs" />
+    <Compile Include="ClasePlantilla.cs" />
+    <Compile Include="CustomRenderers\Android\CustomEntry.cs" />
+    <Compile Include="CustomRenderers\Android\CustomImageCell.cs" />
+    <Compile Include="CustomRenderers\Android\CustomRoundedFrame.cs" />
+    <Compile Include="CustomRenderers\Android\CustomSearchBar.cs" />
+    <Compile Include="CustomRenderers\Android\FlatButton.cs" />
+    <Compile Include="CustomRenderers\Android\InfiniteListView.cs" />
+    <Compile Include="CustomRenderers\CircularProgressBar.cs" />
+    <Compile Include="Helpers\Animaciones\AnimacionesCliente.cs" />
+    <Compile Include="Helpers\Animaciones\AnimacionesGenerales.cs" />
+    <Compile Include="Helpers\Animaciones\AnimacionesLogin.cs" />
+    <Compile Include="Helpers\Animaciones\AnimacionesMeta.cs" />
+    <Compile Include="Helpers\Animaciones\AnimacionesPedido.cs" />
+    <Compile Include="Helpers\Animaciones\AnimacionesRuta.cs" />
+    <Compile Include="Helpers\Animaciones\AnimacionesSplash.cs" />
+    <Compile Include="Helpers\CheckConnection\InternetConnection.cs" />
+    <Compile Include="Helpers\CustomExceptions\EmptyListException.cs" />
+    <Compile Include="Helpers\CustomMethodsExtensions\UtilityExtensions.cs" />
+    <Compile Include="Helpers\Herramientas\FileManager.cs" />
+    <Compile Include="Helpers\Herramientas\Formateador.cs" />
+    <Compile Include="Helpers\Herramientas\SeguimientoDeErrores.cs" />
+    <Compile Include="Helpers\Herramientas\Seguridad.cs" />
+    <Compile Include="Helpers\Herramientas\SystemFolderManagement.cs" />
+    <Compile Include="Helpers\InformacionGeneral\GeneralInfo.cs" />
+    <Compile Include="Helpers\Validaciones\CheckLocalData.cs" />
+    <Compile Include="Helpers\Validaciones\FieldValidation.cs" />
+    <Compile Include="Interface\Android\IAndroidLog.cs" />
+    <Compile Include="Interface\Android\IAndroidMqttClient.cs" />
+    <Compile Include="Interface\Android\IAndroidServices.cs" />
+    <Compile Include="Interface\Android\IAndroidToast.cs" />
+    <Compile Include="Interface\Android\IConfig.cs" />
+    <Compile Include="Interface\Android\IDownloadFile.cs" />
+    <Compile Include="Interface\Android\IFileCopy.cs" />
+    <Compile Include="Interface\Android\IGeolocation.cs" />
+    <Compile Include="Interface\Android\IMetodosAndroid.cs" />
+    <Compile Include="Interface\Android\ISecurity.cs" />
+    <Compile Include="Interface\Portable\Clientes\IClientes.cs" />
+    <Compile Include="Interface\Portable\Clientes\IDatosCliente.cs" />
+    <Compile Include="Interface\Portable\Conexion\IConnectionClientesVisitados.cs" />
+    <Compile Include="Interface\Portable\Conexion\IConnectionCombos.cs" />
+    <Compile Include="Interface\Portable\Conexion\IConnectionMotivo.cs" />
+    <Compile Include="Interface\Portable\Conexion\IConnectionPedido.cs" />
+    <Compile Include="Interface\Portable\Conexion\IConnectionPreciosCombo.cs" />
+    <Compile Include="Interface\Portable\Conexion\IConnectionProductos.cs" />
+    <Compile Include="Interface\Portable\Conexion\IConnectionProductosCombo.cs" />
+    <Compile Include="Interface\Portable\Conexion\IConnectionRutas.cs" />
+    <Compile Include="Interface\Portable\Conexion\IConnectionRutasClientes.cs" />
+    <Compile Include="Interface\Portable\Conexion\Pedidos\IPedidos.cs" />
+    <Compile Include="Interface\Portable\Conexion\Clientes\IConnectionCliente.cs" />
+    <Compile Include="Interface\Portable\IMasterNavigation.cs" />
+    <Compile Include="Interface\Portable\ISQLite.cs" />
+    <Compile Include="Interface\Portable\Parametrizar\IMensajeDeEspera.cs" />
+    <Compile Include="Interface\Portable\Pedidos\IPedido.cs" />
+    <Compile Include="Interface\Ruta\IActualizarDatosRuta.cs" />
+    <Compile Include="LocalServices\ClientesVisitadosLocalService.cs" />
+    <Compile Include="LocalServices\ComboLocalService.cs" />
+    <Compile Include="LocalServices\GlobalInfoLocalService.cs" />
+    <Compile Include="LocalServices\LastLocationLocalService.cs" />
+    <Compile Include="LocalServices\MotivoLocalService.cs" />
+    <Compile Include="LocalServices\ParametrizarCajaLocalService.cs" />
+    <Compile Include="LocalServices\ParametrizarLocalService.cs" />
+    <Compile Include="LocalServices\ParametrosSucursalLocalService.cs" />
+    <Compile Include="LocalServices\PedidoDetalleLocalService.cs" />
+    <Compile Include="LocalServices\PedidoLocalService.cs" />
+    <Compile Include="LocalServices\ProductosComboLocalService.cs" />
+    <Compile Include="LocalServices\ProductosLocalService.cs" />
+    <Compile Include="LocalServices\RegistrosParaServidorLocalService.cs" />
+    <Compile Include="LocalServices\RutaClientesLocalService.cs" />
+    <Compile Include="LocalServices\RutasLocalService.cs" />
+    <Compile Include="LocalServices\SyncDbService.cs" />
+    <Compile Include="LocalServices\TestService.cs" />
+    <Compile Include="LocalServices\UsuarioLocalService.cs" />
+    <Compile Include="LocalServices\VendedorLocalService.cs" />
+    <Compile Include="LocalServices\ZClienteLocalService.cs" />
+    <Compile Include="LocalServices\ZPedidoCombosService.cs" />
+    <Compile Include="LocalServices\ZPedidoDetalleLocalService.cs" />
+    <Compile Include="LocalServices\ZPedidoLocalService.cs" />
+    <Compile Include="Model\AppModels\BarrioMovil.cs" />
+    <Compile Include="Model\AppModels\CanalMovil.cs" />
+    <Compile Include="Model\AppModels\CantidadProductos.cs" />
+    <Compile Include="Model\AppModels\ChangesNotification.cs" />
+    <Compile Include="Model\AppModels\CiudadMovil.cs" />
+    <Compile Include="Model\AppModels\ClienteMovil.cs" />
+    <Compile Include="Model\AppModels\ClientesCambios.cs" />
+    <Compile Include="Model\AppModels\ClientesNuevosMovil.cs" />
+    <Compile Include="Model\AppModels\ClientesRutasMovil.cs" />
+    <Compile Include="Model\AppModels\ClientesVisitadosMovil.cs" />
+    <Compile Include="Model\AppModels\Combos\AppCombos.cs" />
+    <Compile Include="Model\AppModels\ContribuyenteMovil.cs" />
+    <Compile Include="Model\AppModels\Datos_cliente\ClienteData.cs" />
+    <Compile Include="Model\AppModels\DepartamentoMovil.cs" />
+    <Compile Include="Model\AppModels\DiasDeSemana.cs" />
+    <Compile Include="Model\AppModels\Enums\CategoriaCanal.cs" />
+    <Compile Include="Model\AppModels\Enums\CategoriasMovil.cs" />
+    <Compile Include="Model\AppModels\Enums\DiaDeLaSemana.cs" />
+    <Compile Include="Model\AppModels\Enums\Estado.cs" />
+    <Compile Include="Model\AppModels\Enums\EstadoCivil.cs" />
+    <Compile Include="Model\AppModels\Enums\Generos.cs" />
+    <Compile Include="Model\AppModels\Enums\GoalType.cs" />
+    <Compile Include="Model\AppModels\Enums\LongitudMaxima.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoAgregado.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoCanal.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoConsulta.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoDeOrden.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoDocumento.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoJornada.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoPersona.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoSesion.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoSubida.cs" />
+    <Compile Include="Model\AppModels\Enums\TipoTabla.cs" />
+    <Compile Include="Model\AppModels\ExcluirCanalMovil.cs" />
+    <Compile Include="Model\AppModels\ExistenciasProductos\ExistenciaProducto.cs" />
+    <Compile Include="Model\AppModels\GenerarBd\VariablesDelEquipo.cs" />
+    <Compile Include="Model\AppModels\GlobalInfo.cs" />
+    <Compile Include="Model\AppModels\ListaPreciosMovil.cs" />
+    <Compile Include="Model\AppModels\ListaPreciosDetalleMovil.cs" />
+    <Compile Include="Model\AppModels\InicioSesion.cs" />
+    <Compile Include="Model\AppModels\Metas\ItemsMetaMovil.cs" />
+    <Compile Include="Model\AppModels\Metas\MetaMovil.cs" />
+    <Compile Include="Model\AppModels\Metas\MetasDiariasMovil.cs" />
+    <Compile Include="Model\AppModels\Metas\PorcentajeMeta.cs" />
+    <Compile Include="Model\AppModels\MotivoMovil.cs" />
+    <Compile Include="Model\AppModels\PaisMovil.cs" />
+    <Compile Include="Model\AppModels\ParametrizarCajaMovil.cs" />
+    <Compile Include="Model\AppModels\ParametrizarMovil.cs" />
+    <Compile Include="Model\AppModels\PedidoDetalleMovil.cs" />
+    <Compile Include="Model\AppModels\PedidoMovil.cs" />
+    <Compile Include="Model\AppModels\PedidosYVisitadosSinPedidos.cs" />
+    <Compile Include="Model\AppModels\PersonaMovil.cs" />
+    <Compile Include="Model\AppModels\PortafolioVendedor.cs" />
+    <Compile Include="Model\AppModels\ProductoAlternoMovil.cs" />
+    <Compile Include="Model\AppModels\ProductoConjuntoDetalleMovil.cs" />
+    <Compile Include="Model\AppModels\ProductoConjuntoMovil.cs" />
+    <Compile Include="Model\AppModels\ProductoConjuntoPreciosMovil.cs" />
+    <Compile Include="Model\AppModels\ProductoEspecial.cs" />
+    <Compile Include="Model\AppModels\ProductoMovil.cs" />
+    <Compile Include="Model\AppModels\ProductosCambios.cs" />
+    <Compile Include="Model\AppModels\ProductosSinExistencia.cs" />
+    <Compile Include="Model\AppModels\RegimenMovil.cs" />
+    <Compile Include="Model\AppModels\RutaMovil.cs" />
+    <Compile Include="Model\AppModels\RutaSeguimiento.cs" />
+    <Compile Include="Model\AppModels\SalidaMercanciaCombo\PedidoComboMovil.cs" />
+    <Compile Include="Model\AppModels\SuggestedProducts.cs" />
+    <Compile Include="Model\AppModels\TablasCambios.cs" />
+    <Compile Include="Model\AppModels\TipoDocumentoMovil.cs" />
+    <Compile Include="Model\AppModels\UltimaPosicionMovil.cs" />
+    <Compile Include="Model\AppModels\UsuarioApp.cs" />
+    <Compile Include="Model\AppModels\UsuarioMovil.cs" />
+    <Compile Include="Model\AppModels\VendedorMovil.cs" />
+    <Compile Include="Model\AppModels\ViewModelBase.cs" />
+    <Compile Include="Model\DBMovil\BarrioDb.cs" />
+    <Compile Include="Model\DBMovil\CanalDb.cs" />
+    <Compile Include="Model\DBMovil\CiudadDb.cs" />
+    <Compile Include="Model\DBMovil\ClienteDb.cs" />
+    <Compile Include="Model\DBMovil\ClientesNuevosDb.cs" />
+    <Compile Include="Model\DBMovil\ClientesRutasDb.cs" />
+    <Compile Include="Model\DBMovil\ClientesVisitadosDb.cs" />
+    <Compile Include="Model\DBMovil\DepartamentoDb.cs" />
+    <Compile Include="Model\DBMovil\EventoDb.cs" />
+    <Compile Include="Model\DBMovil\EventoDetalleDb.cs" />
+    <Compile Include="Model\DBMovil\ExcluirCanalDb.cs" />
+    <Compile Include="Model\DBMovil\GlobalInfoDb.cs" />
+    <Compile Include="Model\DBMovil\InformacionDelServicio.cs" />
+    <Compile Include="Model\DBMovil\InformacionVendedorGps\GpsVendedor.cs" />
+    <Compile Include="Model\DBMovil\IvaDb.cs" />
+    <Compile Include="Model\DBMovil\ListaPreciosDb.cs" />
+    <Compile Include="Model\DBMovil\ListaPreciosDetalleDb.cs" />
+    <Compile Include="Model\DBMovil\MotivoDb.cs" />
+    <Compile Include="Model\DBMovil\PaisDb.cs" />
+    <Compile Include="Model\DBMovil\ParametrizarCajaDb.cs" />
+    <Compile Include="Model\DBMovil\ParametrizarDb.cs" />
+    <Compile Include="Model\DBMovil\ParametrosSucursal.cs" />
+    <Compile Include="Model\DBMovil\PedidoComboDb.cs" />
+    <Compile Include="Model\DBMovil\PedidoDb.cs" />
+    <Compile Include="Model\DBMovil\PedidoDetalleDb.cs" />
+    <Compile Include="Model\DBMovil\PortafolioVendedorDb.cs" />
+    <Compile Include="Model\DBMovil\ProductoAlternoDb.cs" />
+    <Compile Include="Model\DBMovil\ProductoConjuntoDb.cs" />
+    <Compile Include="Model\DBMovil\ProductoConjuntoDetalleDb.cs" />
+    <Compile Include="Model\DBMovil\ProductoConjuntoPreciosDb.cs" />
+    <Compile Include="Model\DBMovil\ProductoDb.cs" />
+    <Compile Include="Model\DBMovil\ProductosBodegaDb.cs" />
+    <Compile Include="Model\DBMovil\ProductosPrecioDb.cs" />
+    <Compile Include="Model\DBMovil\Prueba\TestModel.cs" />
+    <Compile Include="Model\DBMovil\RegimenDb.cs" />
+    <Compile Include="Model\DBMovil\RegistrosParaServidor.cs" />
+    <Compile Include="Model\DBMovil\RutaDb.cs" />
+    <Compile Include="Model\DBMovil\ServicioAndroid\UbicacionGeograficaDb.cs" />
+    <Compile Include="Model\DBMovil\Temporal\ZClienteDb.cs" />
+    <Compile Include="Model\DBMovil\Temporal\ZPedidoDb.cs" />
+    <Compile Include="Model\DBMovil\Temporal\ZPedidoDetalleDb.cs" />
+    <Compile Include="Model\DBMovil\Temporal\ZPedidoComboDb.cs" />
+    <Compile Include="Model\DBMovil\TipoContribuyenteDb.cs" />
+    <Compile Include="Model\DBMovil\TipoDb.cs" />
+    <Compile Include="Model\DBMovil\TipoDocumentoDb.cs" />
+    <Compile Include="Model\DBMovil\UltimaPosicionDb.cs" />
+    <Compile Include="Model\DBMovil\UsuarioDb.cs" />
+    <Compile Include="Model\DBMovil\VendedorDb.cs" />
+    <Compile Include="Model\DBMovil\ZonaDb.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="LocalServices\ClienteLocalService.cs" />
+    <Compile Include="LocalServices\LoginService.cs" />
+    <Compile Include="Services\ClienteService.cs" />
+    <Compile Include="Services\ClientesRutaService.cs" />
+    <Compile Include="Services\ClientesVisitadosService.cs" />
+    <Compile Include="Services\ComboService.cs" />
+    <Compile Include="Services\MotivoService.cs" />
+    <Compile Include="Services\PedidoService.cs" />
+    <Compile Include="Services\ProductosComboService.cs" />
+    <Compile Include="Services\ProductosService.cs" />
+    <Compile Include="Services\RutasService.cs" />
+    <Compile Include="Services\ServiceCenter.cs" />
+    <Compile Include="Services\Servicios.cs" />
+    <Compile Include="ServidorServices\ClienteServidorService.cs" />
+    <Compile Include="ServidorServices\ClienteSucursalServidorService.cs" />
+    <Compile Include="ServidorServices\ClientesVisitadosServidorService.cs" />
+    <Compile Include="ServidorServices\ComboServidorService.cs" />
+    <Compile Include="ServidorServices\LastLocationServidorService.cs" />
+    <Compile Include="ServidorServices\LoginServidorService.cs" />
+    <Compile Include="ServidorServices\MetasDiariasServidorService.cs" />
+    <Compile Include="ServidorServices\MotivoServidorService.cs" />
+    <Compile Include="ServidorServices\ParametrizarCajaServidorService.cs" />
+    <Compile Include="ServidorServices\PedidoDetalleServidorService.cs" />
+    <Compile Include="ServidorServices\PedidoServidorService.cs" />
+    <Compile Include="ServidorServices\ProductoComboServidorService.cs" />
+    <Compile Include="ServidorServices\ProductoServidorService.cs" />
+    <Compile Include="ServidorServices\RutaClientesServidorService.cs" />
+    <Compile Include="ServidorServices\RutasServidorService.cs" />
+    <Compile Include="ServidorServices\SyncServidorService.cs" />
+    <Compile Include="ServidorServices\UsuarioService.cs" />
+    <Compile Include="ServidorServices\VendedorServidorService.cs" />
+    <Compile Include="Sqlite\DataAccess.cs" />
+    <Compile Include="Sqlite\DataAccessMod.cs" />
+    <Compile Include="Sqlite\LocationDataAccess.cs" />
+    <Compile Include="Sqlite\UnitOfWorkGlobal.cs" />
+    <Compile Include="Sqlite\UnitOfWork.cs" />
+    <Compile Include="Tools\AppHelper.cs" />
+    <Compile Include="Tools\BrokerConstants.cs" />
+    <Compile Include="Tools\ComandosGlobales\DelegateCommand.cs" />
+    <Compile Include="Tools\ComandosGlobales\DelegateCommandAsync.cs" />
+    <Compile Include="Tools\EntityConverterMovil.cs" />
+    <Compile Include="Tools\GlobalVar.cs" />
+    <Compile Include="Tools\HttpService.cs" />
+    <Compile Include="Tools\ParamsEmpresa.cs" />
+    <Compile Include="Tools\Tools.cs" />
+    <Compile Include="ViewModel\Clientes\ClientesExtraRutaPageViewModel.cs" />
+    <Compile Include="ViewModel\Clientes\ClientesPageViewModel.cs" />
+    <Compile Include="ViewModel\Clientes\ClientesVisitadosPageViewModel.cs" />
+    <Compile Include="ViewModel\ConfigurarHostPageViewModel.cs" />
+    <Compile Include="ViewModel\LoadingPageViewModel.cs" />
+    <Compile Include="ViewModel\LoginPageViewModel.cs" />
+    <Compile Include="ViewModel\Metas\MetaDiariaPageViewModel.cs" />
+    <Compile Include="ViewModel\Pedido\HistoricoPageViewModel.cs" />
+    <Compile Include="ViewModel\Pedido\PedidoPageViewModel.cs" />
+    <Compile Include="ViewModel\Productos\ProductosPageViewModel.cs" />
+    <Compile Include="ViewModel\Rutas\RutaPageViewModel.cs" />
+    <Compile Include="ViewModel\Vendedor\InformacionPersonaPageViewModel.cs" />
+    <Compile Include="View\BasePage.cs" />
+    <Compile Include="View\Cliente\ClienteRutaTabPage.xaml.cs">
+      <DependentUpon>ClienteRutaTabPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Cliente\ClientesExtraRutaPage.xaml.cs">
+      <DependentUpon>ClientesExtraRutaPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Cliente\ClientesNuevosPage.xaml.cs">
+      <DependentUpon>ClientesNuevosPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Cliente\ClientesPage.xaml.cs">
+      <DependentUpon>ClientesPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Cliente\ClientesRutaDiariaPage.xaml.cs">
+      <DependentUpon>ClientesRutaDiariaPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Cliente\ClientesTabPage.xaml.cs">
+      <DependentUpon>ClientesTabPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Cliente\ClientesVisitadosPage.xaml.cs">
+      <DependentUpon>ClientesVisitadosPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Cliente\DatosOpcionalesPage.xaml.cs">
+      <DependentUpon>DatosOpcionalesPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Cliente\InfoClientePage.xaml.cs">
+      <DependentUpon>InfoClientePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Cliente\NuevoClientePage.xaml.cs">
+      <DependentUpon>NuevoClientePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Configuracion\ParametrizarPage.xaml.cs">
+      <DependentUpon>ParametrizarPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\CustomCellsTemplate\Cliente\ClienteDiarioListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Cliente\ClienteListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\InformacionVendedor\InfoVendedorCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Metas\ItemsMetaListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Metas\MetasDiariasListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\NoStockListTemplateSelector.cs" />
+    <Compile Include="View\CustomCellsTemplate\PedidoDetalleHeaderCellTemplate.cs" />
+    <Compile Include="View\CustomCellsTemplate\Pedidos\PedidoDetalleListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Pedidos\PedidoHistoricoListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Pedidos\PedidoListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Productos\ProductosListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Productos\ProductoSinExistenciaConComboListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Productos\ProductoSinExistenciaSinComboListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Productos\SuggestedProductsListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\Rutas\RutaListCell.cs" />
+    <Compile Include="View\CustomCellsTemplate\TestListCell.cs" />
+    <Compile Include="View\Historico\FiltrarHistoricoPage.xaml.cs">
+      <DependentUpon>FiltrarHistoricoPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Historico\HistoricoPage.xaml.cs">
+      <DependentUpon>HistoricoPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Historico\HistoricoTabPage.xaml.cs">
+      <DependentUpon>HistoricoTabPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\InformacionPersonal\InformacionPersonalPage.xaml.cs">
+      <DependentUpon>InformacionPersonalPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Login\LoadingPage.xaml.cs">
+      <DependentUpon>LoadingPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Login\LoginPage.xaml.cs">
+      <DependentUpon>LoginPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MasterPage\MainMenuPage.cs" />
+    <Compile Include="View\MasterPage\MenuCell.cs" />
+    <Compile Include="View\MasterPage\MenuItem.cs" />
+    <Compile Include="View\MasterPage\MenuListData.cs" />
+    <Compile Include="View\MasterPage\MenuListView.cs" />
+    <Compile Include="View\MasterPage\MenuPage.cs" />
+    <Compile Include="View\MetaDiaria\MetaDetallePage.xaml.cs">
+      <DependentUpon>MetaDetallePage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MetaDiaria\MetaDiariaPage.xaml.cs">
+      <DependentUpon>MetaDiariaPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\MetaDiaria\MetaDiariaTabPage.xaml.cs">
+      <DependentUpon>MetaDiariaTabPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Pedido\NuevoPedidoPage.xaml.cs">
+      <DependentUpon>NuevoPedidoPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Pedido\PedidoDetalladoPage.xaml.cs">
+      <DependentUpon>PedidoDetalladoPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Pedido\PedidoPage.xaml.cs">
+      <DependentUpon>PedidoPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Pedido\PedidosTabPage.xaml.cs">
+      <DependentUpon>PedidosTabPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Pedido\TestPage.xaml.cs">
+      <DependentUpon>TestPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Producto\ProductosPage.xaml.cs">
+      <DependentUpon>ProductosPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Ruta\RutaDetalladaPage.xaml.cs">
+      <DependentUpon>RutaDetalladaPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Ruta\RutaPage.xaml.cs">
+      <DependentUpon>RutaPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\Splash\SplashPage.xaml.cs">
+      <DependentUpon>SplashPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="View\TestPage.xaml.cs">
+      <DependentUpon>TestPage.xaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Antlr3.Runtime, Version=3.5.0.2, Culture=neutral, PublicKeyToken=eb42632606e9261f, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="ButtonCircle.FormsPlugin.Abstractions, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Plugins.Forms.ButtonCircle.1.2.53\lib\portable-net45+wp80+win8+wpa81\ButtonCircle.FormsPlugin.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="M2Mqtt.Net">
+      <HintPath>..\..\..\..\Pedidos con Rompefilas\App Pedidos\Pedidos\Pedidos\bin\Debug\M2Mqtt.Net.dll</HintPath>
+    </Reference>
+    <Reference Include="Messier16.Forms.Controls, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Messier16.Forms.Controls.1.1.0\lib\portable-net45+wp8+win8+wpa81+MonoAndroid10+MonoTouch10+Xamarin.iOS10+UAP10\Messier16.Forms.Controls.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.ServiceLocation, Version=1.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\CommonServiceLocator.1.3\lib\portable-net4+sl5+netcore45+wpa81+wp8\Microsoft.Practices.ServiceLocation.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.Practices.Unity, Version=4.0.0.0, Culture=neutral, PublicKeyToken=6d32ff45e0ccc69f, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Unity.4.0.1\lib\portable-net45+wp80+win8+wpa81+MonoAndroid10+MonoTouch10\Microsoft.Practices.Unity.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Mono.Android">
+      <HintPath>..\..\..\..\..\Desktop\Respaldo equipo Franklin(31-07-2018)\Proyectos\Referencias\Portable\Mono.Android.dll</HintPath>
+    </Reference>
+    <Reference Include="MQTTPCL">
+      <HintPath>..\..\..\..\Pedidos con Rompefilas\App Pedidos\Pedidos\Pedidos\bin\Debug\MQTTPCL.dll</HintPath>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Newtonsoft.Json.10.0.3\lib\portable-net45+win8+wp8+wpa81\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="PCLStorage, Version=1.0.2.0, Culture=neutral, PublicKeyToken=286fe515a2c35b64, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\PCLStorage.1.0.2\lib\portable-net45+wp8+wpa81+win8+monoandroid+monotouch+Xamarin.iOS+Xamarin.Mac\PCLStorage.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="PCLStorage.Abstractions, Version=1.0.2.0, Culture=neutral, PublicKeyToken=286fe515a2c35b64, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\PCLStorage.1.0.2\lib\portable-net45+wp8+wpa81+win8+monoandroid+monotouch+Xamarin.iOS+Xamarin.Mac\PCLStorage.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Plugin.Connectivity, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Xam.Plugin.Connectivity.3.0.3\lib\netstandard1.0\Plugin.Connectivity.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Plugin.Connectivity.Abstractions, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Xam.Plugin.Connectivity.3.0.3\lib\netstandard1.0\Plugin.Connectivity.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Plugin.DeviceInfo, Version=3.0.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Xam.Plugin.DeviceInfo.3.0.2\lib\netstandard1.0\Plugin.DeviceInfo.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Plugin.DeviceInfo.Abstractions, Version=3.0.2.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Xam.Plugin.DeviceInfo.3.0.2\lib\netstandard1.0\Plugin.DeviceInfo.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Plugin.Geolocator, Version=4.1.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Xam.Plugin.Geolocator.4.1.3\lib\netstandard1.0\Plugin.Geolocator.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Plugin.Geolocator.Abstractions, Version=4.1.3.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Xam.Plugin.Geolocator.4.1.3\lib\netstandard1.0\Plugin.Geolocator.Abstractions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Prism, Version=6.3.0.0, Culture=neutral, PublicKeyToken=40ee6c3a2184dc59, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Prism.Core.6.3.0\lib\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+MonoTouch10+Xamarin.iOS10\Prism.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Prism.Forms, Version=6.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Prism.Forms.6.3.0\lib\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+MonoTouch10+Xamarin.iOS10\Prism.Forms.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Prism.Unity.Forms, Version=6.3.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Prism.Unity.Forms.6.3.0\lib\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+MonoTouch10+Xamarin.iOS10\Prism.Unity.Forms.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="SQLite-net, Version=1.5.231.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\sqlite-net-pcl.1.5.231\lib\portable-net45+netcore45+wpa81+wp8+MonoAndroid10+MonoTouch10+Xamarin.iOS10\SQLite-net.dll</HintPath>
+    </Reference>
+    <Reference Include="SQLitePCLRaw.batteries_green, Version=1.1.11.121, Culture=neutral, PublicKeyToken=a84b7dcfb1391f7f, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\SQLitePCLRaw.bundle_green.1.1.11\lib\portable-net45+netcore45+wpa81+wp8+MonoAndroid10+MonoTouch10+Xamarin.iOS10\SQLitePCLRaw.batteries_green.dll</HintPath>
+    </Reference>
+    <Reference Include="SQLitePCLRaw.batteries_v2, Version=1.1.11.121, Culture=neutral, PublicKeyToken=8226ea5df37bcae9, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\SQLitePCLRaw.bundle_green.1.1.11\lib\portable-net45+netcore45+wpa81+wp8+MonoAndroid10+MonoTouch10+Xamarin.iOS10\SQLitePCLRaw.batteries_v2.dll</HintPath>
+    </Reference>
+    <Reference Include="SQLitePCLRaw.core, Version=1.1.11.121, Culture=neutral, PublicKeyToken=1488e028ca7ab535, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\SQLitePCLRaw.core.1.1.11\lib\portable-net45+netcore45+wpa81+wp8+MonoAndroid10+MonoTouch10+Xamarin.iOS10\SQLitePCLRaw.core.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http, Version=1.5.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Microsoft.Net.Http.2.2.29\lib\portable-net40+sl4+win8+wp71+wpa81\System.Net.Http.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Extensions, Version=1.5.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Microsoft.Net.Http.2.2.29\lib\portable-net40+sl4+win8+wp71+wpa81\System.Net.Http.Extensions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Primitives, Version=1.5.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Microsoft.Net.Http.2.2.29\lib\portable-net40+sl4+win8+wp71+wpa81\System.Net.Http.Primitives.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Transactions">
+      <HintPath>..\..\..\..\..\..\..\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.5.2\System.Transactions.dll</HintPath>
+    </Reference>
+    <Reference Include="Xamarin.Forms.Core, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Xamarin.Forms.2.3.4.270\lib\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Xamarin.Forms.Platform, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Xamarin.Forms.2.3.4.270\lib\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.Platform.dll</HintPath>
+    </Reference>
+    <Reference Include="Xamarin.Forms.Xaml, Version=2.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\..\..\packages\Xamarin.Forms.2.3.4.270\lib\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.Xaml.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="GettingStarted.Xamarin" />
+    <None Include="packages.config" />
+    <None Include="Scripts\jquery-3.2.1.min.map" />
+    <None Include="Scripts\jquery-3.2.1.slim.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="View\CustomCellsTemplate\Configuracion\" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Login\LoginPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Scripts\jquery-3.2.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.2.1.js" />
+    <Content Include="Scripts\jquery-3.2.1.min.js" />
+    <Content Include="Scripts\jquery-3.2.1.slim.js" />
+    <Content Include="Scripts\jquery-3.2.1.slim.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Pedido\PedidoPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Pedido\TestPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Login\LoadingPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Pedido\PedidosTabPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\MetaDiaria\MetaDiariaTabPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\MetaDiaria\MetaDiariaPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\ClientesPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Historico\HistoricoPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Ruta\RutaPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\InformacionPersonal\InformacionPersonalPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Splash\SplashPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Configuracion\ParametrizarPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\NuevoClientePage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\ClientesTabPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\ClientesVisitadosPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\DatosOpcionalesPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Pedido\NuevoPedidoPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Producto\ProductosPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\ClienteRutaTabPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\ClientesExtraRutaPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\InfoClientePage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\MetaDiaria\MetaDetallePage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\TestPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Historico\HistoricoTabPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Historico\FiltrarHistoricoPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Pedido\PedidoDetalladoPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\ClientesRutaDiariaPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Ruta\RutaDetalladaPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="View\Cliente\ClientesNuevosPage.xaml">
+      <Generator>MSBuild:UpdateDesignTimeXaml</Generator>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\Portable\$(TargetFrameworkVersion)\Microsoft.Portable.CSharp.targets" />
+  <Import Project="..\..\..\packages\Xamarin.Forms.2.3.4.270\build\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.targets" Condition="Exists('..\..\..\packages\Xamarin.Forms.2.3.4.270\build\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Este proyecto hace referencia a los paquetes NuGet que faltan en este equipo. Use la restauración de paquetes NuGet para descargarlos. Para obtener más información, consulte http://go.microsoft.com/fwlink/?LinkID=322105. El archivo que falta es {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\..\..\packages\Xamarin.Forms.2.3.4.270\build\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\..\..\packages\Xamarin.Forms.2.3.4.270\build\portable-win+net45+wp80+win81+wpa81+MonoAndroid10+Xamarin.iOS10+xamarinmac20\Xamarin.Forms.targets'))" />
+  </Target>
+  <Import Project="..\..\..\packages\Microsoft.Bcl.Build.1.0.14\tools\Microsoft.Bcl.Build.targets" Condition="Exists('..\..\..\packages\Microsoft.Bcl.Build.1.0.14\tools\Microsoft.Bcl.Build.targets')" />
+  <Target Name="EnsureBclBuildImported" BeforeTargets="BeforeBuild" Condition="'$(BclBuildImported)' == ''">
+    <Error Condition="!Exists('..\..\..\packages\Microsoft.Bcl.Build.1.0.14\tools\Microsoft.Bcl.Build.targets')" Text="This project references NuGet package(s) that are missing on this computer. Enable NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=317567." HelpKeyword="BCLBUILD2001" />
+    <Error Condition="Exists('..\..\..\packages\Microsoft.Bcl.Build.1.0.14\tools\Microsoft.Bcl.Build.targets')" Text="The build restored NuGet packages. Build the project again to include these packages in the build. For more information, see http://go.microsoft.com/fwlink/?LinkID=317568." HelpKeyword="BCLBUILD2002" />
+  </Target>
+</Project>

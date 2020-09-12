@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ClientesPage:BasePage  xmlns:ClientesPage="clr-namespace:Pedidos.View" 
+                        xmlns:circleButton="clr-namespace:ButtonCircle.FormsPlugin.Abstractions;assembly=ButtonCircle.FormsPlugin.Abstractions" xmlns="http://xamarin.com/schemas/2014/forms"
+                         xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+                         xmlns:android="clr-namespace:Pedidos.CustomRenderers.Android;assembly=Pedidos"
+                         x:Class="Pedidos.View.Cliente.ClientesPage"
+                         Title="Clientes">
+
+    <ClientesPage:BasePage.Content>
+
+        <AbsoluteLayout 
+            x:Name="mainAboluteContainer">
+
+            <RelativeLayout 
+                x:Name="mainRelativeContainer"                     
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+
+                <StackLayout
+                    RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                    RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}">
+
+                    <StackLayout 
+                        Padding="5" 
+                        VerticalOptions="FillAndExpand">
+
+                        <Frame  
+                            Padding="0, 1, 4, 1">
+
+                            <android:CustomSearchBar   
+                                x:Name="MainSearchBar" 
+                                HeightRequest="35" 
+                                FontSize="Medium" 
+                                Placeholder="Buscar..."
+                                PlaceholderColor="{StaticResource accent}"
+                                Text="{Binding SearchText}" 
+                                TextChanged="SearchBar_OnTextChanged"/>
+                        </Frame>
+
+                        <StackLayout 
+                            x:Name="lblResultContainer" 
+                            IsVisible="false"
+                            HorizontalOptions="CenterAndExpand" 
+                            VerticalOptions="CenterAndExpand">
+
+                            <Label 
+                                x:Name="lblResultados" 
+                                HorizontalOptions="Center"
+                                TextColor="Black" 
+                                FontSize="Medium" 
+                                Text="No se encontraron resultados."/>
+                        </StackLayout>
+
+                        <android:InfiniteListView 
+                            HasUnevenRows="True"
+                            ItemSelected="ListView_OnItemSelected"
+                            SeparatorVisibility="None"
+                            x:Name="lst_InfiniteListView"/>
+
+                    </StackLayout>
+
+                </StackLayout>
+
+                <circleButton:CircleButton
+                    x:Name="fabBtn"
+                    RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1, Constant=-75}"
+                    RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-75}" 
+                    Icon="ic_arrow_forward"
+                    Clicked="BtnNuevoCliente_OnClicked"
+                    TextColor="White"
+                    HeightRequest="48"
+                    WidthRequest="48"
+                    BorderThickness="0" 
+                    BorderColor="OrangeRed"
+                    BackgroundColor="OrangeRed" 
+                    BorderRadius="30"/>
+                
+            </RelativeLayout>
+
+            <!--Informative Modal Layout-->
+            <ContentView 
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                AbsoluteLayout.LayoutFlags="All"
+                x:Name="infoContainer"
+                IsVisible="False" 
+                Opacity="0" 
+                BackgroundColor="#95c6de" 
+                Padding="0">
+
+                <AbsoluteLayout>
+
+                    <StackLayout 
+                        AbsoluteLayout.LayoutBounds=".955, .009, .08, .08" 
+                        AbsoluteLayout.LayoutFlags="All">
+
+                        <Label 
+                            Text="X" 
+                            FontSize="Large" 
+                            TextColor="Red"
+                            x:Name="lblCerrarModal" 
+                            HorizontalOptions="End">
+                        </Label>
+
+                        <StackLayout.GestureRecognizers>
+
+                            <TapGestureRecognizer 
+                                Tapped="CerrarModal_OnTapped"/>
+                        </StackLayout.GestureRecognizers>
+                    </StackLayout>
+
+                    <Image 
+                        Source="help_dialogo_pedidos" 
+                        Opacity="0" 
+                        x:Name="imgDialogo"
+                        AbsoluteLayout.LayoutFlags="All" 
+                        AbsoluteLayout.LayoutBounds="1, .15, .65, .57"/>
+
+                    <Image 
+                        Source="help_half_informacion_general" 
+                        Opacity="0" 
+                        x:Name="imgInformacion"
+                        AbsoluteLayout.LayoutFlags="All" 
+                        AbsoluteLayout.LayoutBounds="0, 1, .5, .7"/>
+
+                </AbsoluteLayout>
+
+            </ContentView>
+
+            <StackLayout
+                x:Name="LoadingContainer"
+                IsVisible="False"
+                BackgroundColor="#C0808080"
+                AbsoluteLayout.LayoutFlags="All" 
+                AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+
+                <ActivityIndicator
+                    x:Name="Loading"
+                    IsRunning="False"
+                    VerticalOptions="CenterAndExpand"/>
+            </StackLayout>
+            
+        </AbsoluteLayout>
+
+    </ClientesPage:BasePage.Content>
+
+</ClientesPage:BasePage>

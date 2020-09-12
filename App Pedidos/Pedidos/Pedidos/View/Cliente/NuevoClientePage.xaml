@@ -1,0 +1,490 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewModel="clr-namespace:Pedidos.ViewModel.Clientes;assembly=Pedidos"
+             xmlns:controls="clr-namespace:Messier16.Forms.Controls;assembly=Messier16.Forms.Controls"
+             xmlns:customviews="clr-namespace:Pedidos.CustomRenderers.Android;assembly=Pedidos"
+             xmlns:forms="clr-namespace:FAB.Forms;assembly=FAB.Forms"
+             x:Class="Pedidos.View.Cliente.NuevoClientePage"
+             Title="Nuevo Cliente">
+
+    <ContentPage.ToolbarItems>
+        <ToolbarItem 
+            Order="Primary" 
+            Text="Guardar"
+            x:Name="tbiGuardar" 
+            Clicked="btnRegistrar_OnClicked"/>
+    </ContentPage.ToolbarItems>
+
+    <AbsoluteLayout x:Name="mainAbsoluteContainer">
+
+        <RelativeLayout  
+            x:Name="mainRelativeLayout"
+            AbsoluteLayout.LayoutBounds="0,0,1,1"
+            AbsoluteLayout.LayoutFlags="All">
+
+            <ScrollView 
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}">
+
+                <StackLayout 
+                    x:Name="layoutPrincipal"
+                    Orientation="Vertical"
+                    Spacing="13"
+                    Padding="5">
+
+                    <StackLayout 
+                        x:Name="docContainer" 
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="FillAndExpand" Spacing="12"
+                        Padding="10">
+
+
+                        <StackLayout 
+                            Orientation="Vertical">
+
+                            <!--BackgroundColor="#2A3F54"-->
+                            <customviews:CustomRoundedFrame 
+                                BackgroundColor="AntiqueWhite"
+                                CornerRadio="15" 
+                                Padding="5">
+                                
+                                <StackLayout 
+                                    Padding="5">
+                                    
+                                    <Label 
+                                        Text="Identificación" 
+                                        FontSize="16"
+                                        HorizontalOptions="Center" VerticalOptions="Start"
+                                        TextColor="Black"/>
+                                    
+                                </StackLayout>
+                                
+                            </customviews:CustomRoundedFrame>
+
+                            <StackLayout 
+                                Orientation="Vertical" 
+                                HorizontalOptions="FillAndExpand">
+                                
+                                <Label 
+                                    Text="Tipo Documento *" 
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Start"/>
+
+                                <Picker 
+                                    x:Name="PickerTDoc"
+                                    SelectedIndexChanged="TDocumento_OnSelectedIndexChanged"/>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Spacing="10" 
+                                Orientation="Horizontal"
+                                IsVisible="True" 
+                                x:Name="docLayout">
+
+                                <Label 
+                                    Text="Nro. Documento *" 
+                                    VerticalOptions="Center"/>
+
+                                <Entry 
+                                    Placeholder="Nro. Documento"
+                                    HorizontalOptions="FillAndExpand"
+                                    VerticalOptions="Center" 
+                                    x:Name="txtDocumento" 
+                                    Unfocused="NoDocumento_OnUnfocused"
+                                    TextChanged="NoDocumento_OnTextChanged" 
+                                    Keyboard="Numeric"/>
+
+                            </StackLayout>
+
+                        </StackLayout>
+
+                    </StackLayout>
+
+
+                    <StackLayout 
+                        x:Name="personalDataContainer"
+                        Orientation="Vertical"
+                        Spacing="12" 
+                        Padding="10"
+                        IsVisible="True">
+
+                        <customviews:CustomRoundedFrame 
+                            BackgroundColor="AntiqueWhite"
+                            CornerRadio="15" Padding="5">
+                            
+                            <StackLayout 
+                                Padding="5">
+                                
+                                <Label 
+                                    Text="Información Personal" 
+                                    FontSize="16"
+                                    HorizontalOptions="Center" 
+                                    VerticalOptions="Start"
+                                    TextColor="Black"/>
+                                
+                            </StackLayout>
+                            
+                        </customviews:CustomRoundedFrame>
+
+                        <StackLayout 
+                            x:Name="nombreApellidoContainer" 
+                            Spacing="2" 
+                            Padding="2">
+
+                            <StackLayout 
+                                Orientation="Vertical">
+                                
+                                <Label 
+                                    Text="Primer Nombre *" 
+                                    VerticalOptions="Center"/>
+
+                                <Entry 
+                                    Placeholder="Primer Nombre" 
+                                    x:Name="txtPNombre"
+                                    Unfocused="Nombre_OnUnfocused" 
+                                    TextChanged="Nombre_OnTextChanged"/>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Orientation="Vertical">
+                                
+                                <Label 
+                                    Text="Segundo Nombre"
+                                    VerticalOptions="Center"/>
+
+                                <Entry 
+                                    Placeholder="Segundo Nombre" 
+                                    x:Name="txtSNombre"
+                                    Unfocused="SNombre_OnUnfocused" 
+                                    TextChanged="SNombre_OnTextChanged"/>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Orientation="Vertical">
+                                
+                                <Label 
+                                    Text="Primer Apellido *"
+                                    VerticalOptions="Center"/>
+
+                                <Entry 
+                                    Placeholder="Primer Apellido" 
+                                    x:Name="txtPApellido"
+                                    Unfocused="Apellido_OnUnfocused" 
+                                    TextChanged="Apellido_OnTextChanged"/>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Orientation="Vertical">
+                                
+                                <Label 
+                                    VerticalOptions="Center"/>
+
+                                <Entry 
+                                    Placeholder="Segundo Apellido" 
+                                    x:Name="txtSApellido"
+                                    Unfocused="SApellido_OnUnfocused" 
+                                    TextChanged="SApellido_OnTextChanged"/>
+                            </StackLayout>
+
+                        </StackLayout>
+
+                        <StackLayout Orientation="Vertical">
+                            <Label 
+                                Text="Teléfono *"
+                                VerticalOptions="Center"/>
+
+                            <Entry 
+                                Placeholder="Teléfono" 
+                                x:Name="txtTelefono"
+                                Unfocused="Telefono_OnUnfocused" 
+                                Keyboard="Numeric" 
+                                TextChanged="Telefono_OnTextChanged"/>
+                        </StackLayout>
+
+                        <StackLayout 
+                            Orientation="Vertical">
+                            
+                            <Label 
+                                Text="Email"
+                                VerticalOptions="Center"/>
+
+                            <Entry
+                                Placeholder="Correo Electrónico" 
+                                x:Name="txtCorreo"
+                                Unfocused="Mail_OnUnfocused" 
+                                Keyboard="Email" 
+                                TextChanged="Email_OnTextChanged"/>
+                        </StackLayout>
+
+                        <StackLayout 
+                            Orientation="Vertical"
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="Center">
+                            
+                            <Label 
+                                Text="Fecha Nacimiento"
+                                HorizontalOptions="Center"/>
+
+                            <DatePicker 
+                                x:Name="datePickerFecha"
+                                HorizontalOptions="FillAndExpand" 
+                                DateSelected="Fecha_OnDateSelected"/>
+                        </StackLayout>
+
+                        <StackLayout 
+                            Orientation="Horizontal" 
+                            Spacing="8">
+
+                            <StackLayout 
+                                Orientation="Vertical"
+                                HorizontalOptions="FillAndExpand" 
+                                VerticalOptions="Center">
+                                
+                                <Label 
+                                    Text="Departamento *"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Center"/>
+
+                                <Picker 
+                                    x:Name="PickerDpto" 
+                                    HorizontalOptions="FillAndExpand"
+                                    SelectedIndexChanged="Departamento_OnSelectedIndexChanged"/>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Orientation="Vertical" 
+                                HorizontalOptions="FillAndExpand" 
+                                VerticalOptions="Center">
+                                
+                                <Label 
+                                    Text="Ciudad *"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Center"/>
+
+                                <Picker 
+                                    x:Name="PickerCiudad" 
+                                    HorizontalOptions="FillAndExpand"
+                                    SelectedIndexChanged="PickerCiudad_OnSelectedIndexChanged"/>
+                            </StackLayout>
+
+                        </StackLayout>
+
+                        <StackLayout 
+                            Orientation="Horizontal" 
+                            Spacing="8">
+
+                            <StackLayout 
+                                Orientation="Vertical" 
+                                HorizontalOptions="FillAndExpand" 
+                                VerticalOptions="Center">
+                                
+                                <Label 
+                                    Text="Barrio"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Center"/>
+
+                                <Picker 
+                                    x:Name="PickerBarrio" 
+                                    HorizontalOptions="FillAndExpand"
+                                    SelectedIndexChanged="Barrio_OnSelectedIndexChanged"/>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Orientation="Vertical"
+                                HorizontalOptions="FillAndExpand" 
+                                VerticalOptions="Center">
+                                
+                                <Label 
+                                    Text="Ciudad Expedición"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Center"/>
+
+                                <Picker 
+                                    x:Name="PickerCiudadExp" 
+                                    HorizontalOptions="FillAndExpand"
+                                    SelectedIndexChanged="CExpedicion_OnSelectedIndexChanged"/>
+                            </StackLayout>
+
+                        </StackLayout>
+
+                        <StackLayout 
+                            Orientation="Vertical">
+                            
+                            <Label 
+                                Text="Dirección *"
+                                VerticalOptions="Center"/>
+
+                            <Editor 
+                                x:Name="DirEditor" 
+                                Unfocused="Direccion_OnUnfocused"
+                                TextChanged="Editor_OnTextChanged"/>
+                        </StackLayout>
+
+                    </StackLayout>
+
+                    <StackLayout 
+                        x:Name="fiscalDataContainer" 
+                        Spacing="10" 
+                        IsVisible="true">
+
+                        <customviews:CustomRoundedFrame 
+                            BackgroundColor="AntiqueWhite"
+                            CornerRadio="15"
+                            Padding="5">
+                            
+                            <StackLayout 
+                                Padding="5">
+                                
+                                <Label 
+                                    Text="Operatividad" 
+                                    FontSize="16"
+                                    HorizontalOptions="Center"
+                                    VerticalOptions="Start"
+                                    TextColor="Black"/>
+                            </StackLayout>
+                        </customviews:CustomRoundedFrame>
+
+                        <StackLayout 
+                            Orientation="Horizontal" 
+                            Spacing="5">
+
+                            <StackLayout 
+                                HorizontalOptions="FillAndExpand">
+                                
+                                <Label 
+                                    Text="Jornada"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Center"/>
+
+                                <Picker 
+                                    x:Name="JornadaPicker" 
+                                    HorizontalOptions="FillAndExpand"
+                                    SelectedIndexChanged="Jornada_OnSelectedIndexChanged"/>
+                            </StackLayout>
+
+                            <StackLayout 
+                                HorizontalOptions="End">
+                                
+                                <Label
+                                    Text="Permite datos"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Start"/>
+
+                                <controls:Checkbox 
+                                    x:Name="chkDatos" 
+                                    WidthRequest="35"
+                                    Checked="false" 
+                                    HorizontalOptions="Center" 
+                                    Unfocused="UsaDatos_OnUnfocused"/>
+                            </StackLayout>
+
+                        </StackLayout>
+
+                        <StackLayout 
+                            Orientation="Horizontal" 
+                            Spacing="5">
+
+                            <StackLayout 
+                                Orientation="Vertical" 
+                                HorizontalOptions="FillAndExpand" 
+                                VerticalOptions="Center">
+                                
+                                <Label 
+                                    Text="Regimen *"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Center"/>
+
+                                <Picker 
+                                    x:Name="PickerRegimen" 
+                                    HorizontalOptions="FillAndExpand"
+                                    SelectedIndexChanged="Regimen_OnSelectedIndexChanged"/>
+                            </StackLayout>
+
+                            <StackLayout 
+                                Orientation="Vertical" 
+                                HorizontalOptions="FillAndExpand">
+                                
+                                <Label 
+                                    Text="Tipo Contribuyente *"
+                                    VerticalOptions="Center"
+                                    HorizontalOptions="Center"/>
+
+                                <Picker 
+                                    x:Name="PickerTContribuyente" 
+                                    HorizontalOptions="FillAndExpand"
+                                    SelectedIndexChanged="TContribuyente_OnSelectedIndexChanged"/>
+                            </StackLayout>
+
+                        </StackLayout>
+
+                        <StackLayout 
+                            Padding="8,8,8,4">
+                            
+                            <Label 
+                                Text="Alias"
+                                VerticalOptions="Center"/>
+
+                            <Entry 
+                                Placeholder="Alias"
+                                x:Name="txtAlias"
+                                Unfocused="Alias_OnUnfocused" 
+                                TextChanged="Alias_OnTextChanged"/>
+                        </StackLayout>
+
+                        <StackLayout 
+                            Padding="8,8,8,40">
+
+                            <Label 
+                                Text="Ruta *" 
+                                VerticalOptions="Center"/>
+
+                            <Picker 
+                                x:Name="rutaPicker" 
+                                HorizontalOptions="FillAndExpand"
+                                SelectedIndexChanged="PickerRuta_OnSelectedIndexChanged"/>
+
+                        </StackLayout>
+
+                    </StackLayout>
+
+                </StackLayout>
+            </ScrollView>
+        </RelativeLayout>
+
+        <!--Modal del activity indicator-->
+        <StackLayout 
+            x:Name="loadingContainer" 
+            BackgroundColor="#60303030" 
+            IsVisible="False"
+            AbsoluteLayout.LayoutFlags="All" 
+            AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+
+            <AbsoluteLayout 
+                HorizontalOptions="FillAndExpand" 
+                VerticalOptions="FillAndExpand">
+                
+                <StackLayout
+                    AbsoluteLayout.LayoutFlags="All" 
+                    AbsoluteLayout.LayoutBounds=".5, .5, .6, .20"
+                    BackgroundColor="White"
+                    Orientation="Horizontal" 
+                    Padding="10">
+                    
+                    <ActivityIndicator 
+                        IsRunning="False" 
+                        HorizontalOptions="Start" 
+                        x:Name="loading"/>
+                    
+                    <Label 
+                        Text="Autenticando..." 
+                        HorizontalOptions="CenterAndExpand" 
+                        VerticalOptions="CenterAndExpand" 
+                        x:Name="textoEspera"/>
+                </StackLayout>
+            </AbsoluteLayout>
+
+        </StackLayout>
+
+    </AbsoluteLayout>
+</ContentPage>

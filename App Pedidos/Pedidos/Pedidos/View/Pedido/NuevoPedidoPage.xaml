@@ -1,0 +1,992 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<NuevoPedidoPage:BasePage  
+             xmlns:NuevoPedidoPage="clr-namespace:Pedidos.View" xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:customView="clr-namespace:Pedidos.CustomRenderers.Android;assembly=Pedidos" xmlns:circleButton="clr-namespace:ButtonCircle.FormsPlugin.Abstractions;assembly=ButtonCircle.FormsPlugin.Abstractions"
+    x:Class="Pedidos.View.Pedido.NuevoPedidoPage"
+             Title="Nuevo Pedido">
+
+    <NuevoPedidoPage:BasePage.Resources>
+
+        <ResourceDictionary>
+
+            <Color x:Key="Encabezado1">Black</Color>
+
+            <Color x:Key="Blanco">White</Color>
+
+            <FontAttributes x:Key="TipoLetra">Bold</FontAttributes>
+
+        </ResourceDictionary>
+
+    </NuevoPedidoPage:BasePage.Resources>
+
+    <NuevoPedidoPage:BasePage.ToolbarItems>
+
+        <ToolbarItem 
+            Text="Guardar" 
+            Order="Primary"
+            x:Name="tbiGuardar" 
+            Clicked="tbiGuardarPedido_OnClicked"/>
+
+        <ToolbarItem 
+            Text="P. Sugeridos"
+            Order="Secondary"
+            x:Name="TbiSugeridos" 
+            Clicked="TbiOpenSugeridos_OnClicked"/>
+
+        <ToolbarItem 
+            Text="Cancelar pedido"
+            Order="Secondary"
+            x:Name="TbiRecargar" 
+            Clicked="TbiRecargar_OnClicked"/>
+
+    </NuevoPedidoPage:BasePage.ToolbarItems>
+
+    <StackLayout>
+
+        <RelativeLayout
+            HorizontalOptions="FillAndExpand"
+            VerticalOptions="FillAndExpand">
+
+            <!--MainContainer-->
+            <StackLayout 
+                x:Name="mainContainer" 
+                Spacing="5" 
+                Padding="5"
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}">
+
+                <Frame 
+                    BackgroundColor="White" 
+                    Padding="5">
+
+                    <!--Contenedor del encabezado del pedido-->
+                    <StackLayout 
+                        Orientation="Horizontal" 
+                        Padding="2"
+                        x:Name="PedidoNroContainer">
+
+                        <Label
+                            x:Name="LblPedidoId"
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="CenterAndExpand"
+                            Text="Nro. Pedido"
+                            FontSize="Medium"
+                            TextColor="Black"/>
+
+                        <DatePicker 
+                                DateSelected ="FechaPedido_DateSelected"
+                                HorizontalOptions="FillAndExpand" 
+                                x:Name="fechaPedido"/>
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame 
+                    BackgroundColor="White" 
+                    Padding="5">
+
+                    <!--Contenedor del encabezado del pedido-->
+                    <StackLayout 
+                        Orientation="Horizontal" 
+                        Padding="2"
+                        x:Name="headerContainer">
+
+                        <StackLayout
+                            Orientation="Horizontal" 
+                            HorizontalOptions="End" 
+                            Padding="2">
+
+                            <Image 
+                                Source="customer_details"
+                                WidthRequest="20"
+                                HeightRequest="20"/>
+
+                            <StackLayout.GestureRecognizers>
+
+                                <TapGestureRecognizer 
+                                        Tapped="CheckUserData_OnTapped"/>
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        
+                        <Label 
+                            Text="Cliente" 
+                            TextColor="{StaticResource Encabezado1}"
+                            FontAttributes="{StaticResource TipoLetra}" 
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="Center" 
+                            FontSize="Medium" 
+                            x:Name="lblCliente">
+
+                            <Label.GestureRecognizers>
+
+                                <TapGestureRecognizer 
+                                        Tapped="Cliente_OnTapped"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+
+                        <StackLayout 
+                            Orientation="Horizontal" 
+                            HorizontalOptions="End" 
+                            Spacing="2">
+
+                            <Label 
+                                Text="No Compra" 
+                                TextColor="Red"
+                                FontSize="Medium" 
+                                x:Name="lblCompra" 
+                                VerticalOptions="Center"/>
+
+                            <Image 
+                                Source="ic_money_off_black_24dp"/>
+
+                            <StackLayout.GestureRecognizers>
+
+                                <TapGestureRecognizer 
+                                        Tapped="Compra_OnTapped"/>
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame 
+                    Padding="4" 
+                    BackgroundColor="White">
+
+                    <StackLayout Spacing="1">
+
+                        <StackLayout 
+                            Orientation="Horizontal" 
+                            Padding="2">
+
+                            <Label 
+                                Text="Observación" 
+                                TextColor="{StaticResource Encabezado1}"
+                                HorizontalOptions="StartAndExpand"/>
+
+                            <Image 
+                                Source="ic_keyboard_arrow_down_black_24dp" 
+                                HorizontalOptions="End"
+                                x:Name="rotarImg"
+                                WidthRequest="25" 
+                                HeightRequest="25"/>
+
+                            <StackLayout.GestureRecognizers>
+
+                                <TapGestureRecognizer 
+                                    Tapped="Observacion_OnTapped"/>
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+
+                        <StackLayout 
+                            Padding="1" 
+                            IsVisible="False" 
+                            x:Name="obsContainer">
+
+                            <Editor 
+                                HeightRequest="60" 
+                                TextColor="{StaticResource Encabezado1}"
+                                x:Name="observacionEditor" 
+                                Unfocused="Observacion_OnUnfocused"/>
+                        </StackLayout>
+
+                    </StackLayout>
+
+                </Frame>
+
+                <Frame 
+                    Padding="4" 
+                    BackgroundColor="White" 
+                    VerticalOptions="FillAndExpand">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!--Layout contenedor del encabezado del detalle-->
+                        <StackLayout 
+                            Orientation="Horizontal" 
+                            Grid.Row="0" 
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Spacing="5" 
+                            Padding="5">
+
+                            <customView:CustomRoundedFrame 
+                                Padding="6" 
+                                CornerRadio="5"
+                                BackgroundColor="{StaticResource primaryColor}" 
+                                HorizontalOptions="FillAndExpand">
+
+                                <Grid 
+                                        ColumnSpacing="6">
+
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="70"/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition Width="60"/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <Label 
+                                            Text="Productos:" 
+                                            HorizontalOptions="Center"
+                                            TextColor="{StaticResource Blanco}"
+                                            Grid.Column="0" 
+                                            Grid.Row="0"/>
+
+                                    <Label 
+                                            Text="0" 
+                                            HorizontalOptions="End"
+                                            TextColor="{StaticResource Blanco}"
+                                            x:Name="lblcantidadProductos"
+                                            Grid.Column="1" 
+                                            Grid.Row="0"/>
+
+                                    <Label 
+                                            Text="Total:" 
+                                            HorizontalOptions="Center"
+                                            TextColor="{StaticResource Blanco}"
+                                            Grid.Column="2" 
+                                            Grid.Row="0"/>
+
+                                    <Label 
+                                            Text="0" 
+                                            HorizontalOptions="End"
+                                            TextColor="{StaticResource Blanco}"
+                                            x:Name="lblTotalPedido" 
+                                            Grid.Column="3" 
+                                            Grid.Row="0"/>
+
+                                </Grid>
+
+                            </customView:CustomRoundedFrame>
+
+                        </StackLayout>
+
+                        <!--Layout contenedor del detalle del pedido-->
+                        <StackLayout 
+                            VerticalOptions="FillAndExpand" 
+                            Grid.Row="1"
+                            Grid.Column="0" 
+                            Grid.ColumnSpan="2">
+
+                            <Label 
+                                Text="Agregue productos al pedido."
+                                HorizontalOptions="Center"
+                                VerticalOptions="CenterAndExpand"
+                                x:Name="lblInfo"
+                                IsVisible="False"/>
+
+                            <ListView 
+                                x:Name="productosPedido" 
+                                HasUnevenRows="True" 
+                                VerticalOptions="StartAndExpand"
+                                ItemSelected="ProductosPedidoListView_OnItemSelected"/>
+
+                        </StackLayout>
+
+                    </Grid>
+                    
+                </Frame>
+
+            </StackLayout>
+
+            <circleButton:CircleButton
+                    x:Name="fabAgregar"
+                    RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1, Constant=-75}"
+                    RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1, Constant=-75}" 
+                    Icon="ic_arrow_forward"
+                    Clicked="AgregarProductos_OnClicked"
+                    TextColor="White"
+                    HeightRequest="48"
+                    WidthRequest="48"
+                    BorderThickness="0" 
+                    BorderColor="OrangeRed"
+                    BackgroundColor="OrangeRed" 
+                    BorderRadius="30"/>
+            
+            <Grid
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}" 
+                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
+                IsVisible="False"
+                Opacity="0"
+                x:Name="ModalsContainer"
+                BackgroundColor="#C0808080">
+
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                </Grid.ColumnDefinitions>
+
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="20"/>
+                </Grid.RowDefinitions>
+
+                <!--Motivo Modal-->
+                <StackLayout
+                    Grid.Column="1"
+                    Grid.Row="1"
+                    x:Name="modalMotivo"
+                    IsVisible="False">
+
+                    <StackLayout
+                        BackgroundColor="White"
+                        VerticalOptions="CenterAndExpand"
+                        HorizontalOptions="FillAndExpand"
+                        Padding="10, 0"
+                        Spacing="6">
+
+                        <!--Motivo Picker-->
+                        <StackLayout 
+                        VerticalOptions="Start"
+                        Orientation="Horizontal">
+
+                            <Label 
+                        Text="Motivo" 
+                        TextColor="{StaticResource Encabezado1}" 
+                        VerticalOptions="Center"/>
+
+                            <Picker 
+                        x:Name="motivoPicker" 
+                        HorizontalOptions="FillAndExpand" 
+                        SelectedIndexChanged="MotivoPicker_OnSelectedIndexChanged"/>
+
+                        </StackLayout>
+
+                        <!--Observation Editor-->
+                        <StackLayout
+                    VerticalOptions="CenterAndExpand"
+                    HorizontalOptions="FillAndExpand">
+
+                            <Label 
+                        Text="Observación" 
+                        TextColor="{StaticResource Encabezado1}"/>
+
+                            <Editor 
+                        HeightRequest="75" 
+                        TextColor="{StaticResource Encabezado1}" 
+                        x:Name="observacion2Editor"
+                        Unfocused="ObservacionMotivo_OnUnfocused"/>
+
+                        </StackLayout>
+
+                        <!--Button's Container-->
+                        <Grid
+                    VerticalOptions="End"
+                    HorizontalOptions="FillAndExpand">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+
+                            <Button 
+                        Grid.Column="0"
+                        Grid.Row="0"
+                        HorizontalOptions="FillAndExpand" 
+                        Text="Cancelar" 
+                        TextColor="Red"
+                        Clicked="CancelarNoCompra_OnClicked" 
+                        BackgroundColor="Transparent"/>
+
+                            <Button 
+                        Grid.Column="1"
+                        Grid.Row="0"
+                        HorizontalOptions="FillAndExpand" 
+                        Text="Saltar Cliente" 
+                        TextColor="DarkOliveGreen"
+                        Clicked="GuardarNoCompra_OnClicked" 
+                        BackgroundColor="Transparent"/>
+                        </Grid>
+
+                    </StackLayout>
+
+                </StackLayout>
+
+                <!--Products Modal-->
+                <StackLayout
+                    Grid.Column="1"
+                    Grid.Row="1" 
+                    x:Name="listaProductosContainer"
+                    IsVisible="False"
+                    BackgroundColor="White">
+
+                    <!--Search Section-->
+                    <StackLayout
+                        VerticalOptions="Start"
+                        HorizontalOptions="FillAndExpand"
+                        Padding="4, 1">
+
+                        <Frame
+                            HorizontalOptions="FillAndExpand"
+                            Padding="0"
+                            OutlineColor="{StaticResource primaryColor}">
+
+                            <StackLayout
+                                Orientation="Horizontal">
+
+                                <Entry 
+                                    Placeholder="Código o nombre" 
+                                    x:Name="productoSearch"
+                                    HorizontalTextAlignment="Center" 
+                                    HorizontalOptions="FillAndExpand"/>
+
+                                <customView:FlatButton 
+                                    Image="ic_search_black_24dp"
+                                    WidthRequest="50"
+                                    HeightRequest="50"
+                                    BackgroundColor="Transparent"
+                                    Clicked="BuscarProducto_OnClicked"/>
+                            </StackLayout>
+
+                        </Frame>
+
+                    </StackLayout>
+
+                    <!--Title Section-->
+                    <StackLayout 
+                        BackgroundColor="#317cc4"
+                        HorizontalOptions="FillAndExpand">
+
+                        <Label 
+                            Text="Productos" 
+                            TextColor="White"
+                            HorizontalOptions="Center" 
+                            FontSize="Medium"/>
+                    </StackLayout>
+
+                    <!--Products List Section-->
+                    <StackLayout 
+                        HorizontalOptions="CenterAndExpand" 
+                        VerticalOptions="CenterAndExpand">
+
+                        <Label 
+                            IsVisible="False" 
+                            x:Name="lblResultadosBusquedaProductos" 
+                            HorizontalOptions="Center"
+                            TextColor="Black" 
+                            FontSize="Small" 
+                            Text="No se encontraron productos."/>
+
+                        <customView:InfiniteListView
+                            IsVisible="True"
+                            HasUnevenRows="True"
+                            ItemSelected="ProductoLV_OnItemSelected"
+                            x:Name="infiniteProductoList"/>
+                    </StackLayout>
+
+                    <!--Close modal Button-->
+                    <Button 
+                        VerticalOptions="End"
+                        HorizontalOptions="CenterAndExpand"
+                        x:Name="fabClienteSalir"
+                        Text="Cerrar"
+                        TextColor="Red"
+                        BackgroundColor="Transparent"
+                        Clicked="CerrarModalProductos_OnClicked"/>
+
+                </StackLayout>
+
+                <!--Product's Qty. Modal-->
+                <StackLayout
+                    x:Name="modalAgregarProductoPedido"
+                    Grid.Column="1"
+                    Grid.Row="1" 
+                    HorizontalOptions="Center"
+                    IsVisible="False"
+                    Spacing="2">
+
+                    <StackLayout
+                        BackgroundColor="White"
+                        VerticalOptions="CenterAndExpand"
+                        HorizontalOptions="FillAndExpand">
+
+                        <!--Modal's Title-->
+                        <StackLayout
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="Start"
+                            BackgroundColor="{StaticResource primaryColor}"
+                            Padding="6">
+
+                            <Label 
+                                Text="Item Selected" 
+                                TextColor="White"
+                                FontSize="Medium" 
+                                HorizontalOptions="CenterAndExpand"
+                                x:Name="lblNombreProducto"/>
+
+                            <!--Product's Price-->
+                            <StackLayout 
+                                HorizontalOptions="Center" 
+                                x:Name="tablaPrecios" 
+                                IsVisible="False"
+                                Padding="6, 0">
+
+                                <customView:CustomRoundedFrame 
+                                    Padding="5" 
+                                    CornerRadio="5"
+                                    BackgroundColor="White">
+
+                                    <!--Product Informative Chart-->
+                                    <Grid 
+                                        ColumnSpacing="2" 
+                                        RowSpacing="2">
+
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="*"/>
+                                            <RowDefinition Height="*"/>
+                                        </Grid.RowDefinitions>
+
+                                        <!--Row 0-->
+                                        <customView:CustomRoundedFrame 
+                                            Grid.Column="0" 
+                                            Grid.Row="0" 
+                                            Padding="1" 
+                                            CornerRadio="6" 
+                                            BackgroundColor="{StaticResource accent}">
+
+                                            <Label 
+                                                Text="Cantidad" 
+                                                HorizontalOptions="Center" 
+                                                TextColor="White"/>
+                                        </customView:CustomRoundedFrame>
+
+                                        <customView:CustomRoundedFrame 
+                                            Grid.Column="1" 
+                                            Grid.Row="0" 
+                                            Padding="1" 
+                                            CornerRadio="6" 
+                                            BackgroundColor="{StaticResource accent}">
+
+                                            <Label 
+                                                Text="Precio" 
+                                                HorizontalOptions="Center" 
+                                                TextColor="White"/>
+                                        </customView:CustomRoundedFrame>
+
+                                        <customView:CustomRoundedFrame 
+                                            Grid.Column="2" 
+                                            Grid.Row="0" 
+                                            Padding="1" 
+                                            CornerRadio="6" 
+                                            BackgroundColor="{StaticResource accent}">
+
+                                            <Label 
+                                                Text="Total" 
+                                                HorizontalOptions="Center" 
+                                                TextColor="White"/>
+                                        </customView:CustomRoundedFrame>
+
+                                        <!--Row 1-->
+                                        <Label 
+                                            Text="1" 
+                                            Grid.Column="0" 
+                                            Grid.Row="1" 
+                                            HorizontalOptions="Center"
+                                            x:Name="lblCantidad1"/>
+
+                                        <Label 
+                                            Text="2" 
+                                            Grid.Column="1" 
+                                            Grid.Row="1" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblPrecio1"/>
+
+                                        <Label 
+                                            Text="3" 
+                                            Grid.Column="2" 
+                                            Grid.Row="1" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblTotal1"/>
+
+                                        <!--Row 2-->
+                                        <Label 
+                                            Text="1" 
+                                            Grid.Column="0" 
+                                            Grid.Row="2" 
+                                            HorizontalOptions="Center"
+                                            x:Name="lblCantidad2"/>
+
+                                        <Label 
+                                            Text="2" 
+                                            Grid.Column="1" 
+                                            Grid.Row="2" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblPrecio2"/>
+
+                                        <Label 
+                                            Text="3" 
+                                            Grid.Column="2"
+                                            Grid.Row="2" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblTotal2"/>
+
+                                        <!--Row 3-->
+                                        <Label 
+                                            Text="1" 
+                                            Grid.Column="0"
+                                            Grid.Row="3" 
+                                            HorizontalOptions="Center"
+                                            x:Name="lblCantidad3"/>
+
+                                        <Label 
+                                            Text="2" 
+                                            Grid.Column="1" 
+                                            Grid.Row="3" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblPrecio3"/>
+
+                                        <Label 
+                                            Text="3" 
+                                            Grid.Column="2" 
+                                            Grid.Row="3" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblTotal3"/>
+
+                                        <!--Row 4-->
+                                        <Label 
+                                            Text="1" 
+                                            Grid.Column="0" 
+                                            Grid.Row="4" 
+                                            HorizontalOptions="Center"
+                                            x:Name="lblCantidad4"/>
+
+                                        <Label 
+                                            Text="2" 
+                                            Grid.Column="1" 
+                                            Grid.Row="4" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblPrecio4"/>
+
+                                        <Label 
+                                            Text="3" 
+                                            Grid.Column="2" 
+                                            Grid.Row="4" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblTotal4"/>
+
+                                    </Grid>
+
+                                </customView:CustomRoundedFrame>
+
+                            </StackLayout>
+
+                            <!--Special price-->
+                            <StackLayout 
+                                x:Name="especialLayout" 
+                                IsVisible="False" 
+                                Padding="2">
+
+                                <Label 
+                                    Text="price" 
+                                    TextColor="White" 
+                                    FontSize="Large"
+                                    x:Name="lblPrecioEspecial" 
+                                    HorizontalOptions="Center"/>
+
+                            </StackLayout>
+
+                        </StackLayout>
+
+                        <!--Product's Qty.-->
+                        <Frame 
+                            HorizontalOptions="CenterAndExpand"
+                            VerticalOptions="Start"
+                            Padding="2">
+
+                            <Label 
+                                Text="Cantidad" 
+                                HorizontalOptions="CenterAndExpand"/>
+
+                            <StackLayout 
+                                x:Name="cantidadContainer" 
+                                Orientation="Horizontal" 
+                                Padding="5" 
+                                HorizontalOptions="Center">
+
+                                <Button 
+                                    Image="ic_remove_black_24dp" 
+                                    x:Name="btnSustraer"
+                                    HorizontalOptions="Start" 
+                                    BackgroundColor="Transparent"
+                                    WidthRequest="35" 
+                                    HeightRequest="35"
+                                    Clicked="btnSustraer_OnClicked"/>
+
+                                <Entry 
+                                    x:Name="txtCantidad" 
+                                    HorizontalOptions="Center" 
+                                    HorizontalTextAlignment="Center"
+                                    WidthRequest="50" 
+                                    Keyboard="Numeric" 
+                                    TextColor="#001850"
+                                    TextChanged="Cantidad_OnTextChanged"/>
+
+                                <Button 
+                                    Image="ic_add_black_24dp" 
+                                    x:Name="btnAdicionar"
+                                    HorizontalOptions="End" 
+                                    BackgroundColor="Transparent"
+                                    WidthRequest="35" 
+                                    HeightRequest="35"
+                                    Clicked="btnAdicionar_OnClicked"/>
+
+                            </StackLayout>
+
+                        </Frame>
+
+                        <!--Total View-->
+                        <StackLayout
+                            Padding="6"
+                            HorizontalOptions="FillAndExpand">
+
+                            <customView:CustomRoundedFrame 
+                                CornerRadio="5" 
+                                Padding="5" 
+                                HorizontalOptions="End">
+
+                                <StackLayout 
+                                    Spacing="2">
+
+                                    <StackLayout 
+                                        Orientation="Horizontal" 
+                                        Spacing="4" 
+                                        HorizontalOptions="End">
+
+                                        <Label 
+                                            Text="Precio Unitario: " 
+                                            FontSize="Small"
+                                            TextColor="Black" 
+                                            HorizontalOptions="End"/>
+
+                                        <Label 
+                                            Text="0" 
+                                            FontSize="Small"
+                                            TextColor="Black" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblPrecioUnitario"/>
+
+                                    </StackLayout>
+
+                                    <StackLayout 
+                                        Orientation="Horizontal" 
+                                        Spacing="4" 
+                                        HorizontalOptions="End">
+
+                                        <Label 
+                                            Text="Total: " 
+                                            FontSize="Small"
+                                            TextColor="Black" 
+                                            HorizontalOptions="End"/>
+
+                                        <Label 
+                                            Text="0" 
+                                            FontSize="Small"
+                                            TextColor="Black" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblTotal"/>
+
+                                    </StackLayout>
+
+                                </StackLayout>
+
+                            </customView:CustomRoundedFrame>
+
+                        </StackLayout>
+
+                        <!--Button's Container-->
+                        <StackLayout 
+                            HorizontalOptions="FillAndExpand"
+                            VerticalOptions="End">
+
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Button 
+                                    Grid.Column="0"
+                                    Grid.Row="0"
+                                    HorizontalOptions="CenterAndExpand" 
+                                    Text="Cancelar"
+                                    TextColor="Red"
+                                    Clicked="Cancelar_OnClicked" 
+                                    BackgroundColor="Transparent"/>
+
+                                <Button 
+                                    Grid.Column="1"
+                                    Grid.Row="0"
+                                    HorizontalOptions="CenterAndExpand" 
+                                    Text="Actualizar"
+                                    TextColor="DarkOliveGreen"
+                                    Clicked="AgregarAlPedido_OnClicked" 
+                                    BackgroundColor="Transparent"
+                                    x:Name="btnAddProducto"/>
+                            </Grid>
+
+                        </StackLayout>
+
+                    </StackLayout>
+
+                </StackLayout>
+
+                <!--Suggested Products Modal-->
+                <StackLayout
+                    Grid.Column="1"
+                    Grid.Row="1"
+                    x:Name="SugeridosListContainer"
+                    IsVisible="False"
+                    BackgroundColor="White">
+
+                    <StackLayout
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="Start"
+                        Padding="4"
+                        BackgroundColor="{StaticResource primaryColor}">
+
+                        <Label
+                            Text="Sugeridos"
+                            TextColor="White"
+                            FontSize="Medium"
+                            HorizontalOptions="Center"/>
+                    </StackLayout>
+
+                    <Label
+                        Text="No se encontraron resultados."
+                        HorizontalOptions="CenterAndExpand"
+                        VerticalOptions="CenterAndExpand"
+                        FontSize="Medium"
+                        IsVisible="False"
+                        x:Name="LblSugeridosResult"/>
+
+                    <ListView
+                        HasUnevenRows="True"
+                        VerticalOptions="StartAndExpand"
+                        HorizontalOptions="FillAndExpand"
+                        x:Name="SugeridosList"
+                        ItemSelected="SugeridosList_ItemSelected"/>
+
+                    <Button
+                        Text="Cerrar"
+                        TextColor="Red"
+                        BackgroundColor="Transparent"
+                        VerticalOptions="End"
+                        HorizontalOptions="FillAndExpand"
+                        Clicked="CerrarSugeridos_OnCliked"/>
+                </StackLayout>
+
+                <!--Products without Existence Modal-->
+                <StackLayout
+                    Grid.Column="1"
+                    Grid.Row="1"
+                    x:Name="NoExistenceListContainer"
+                    IsVisible="False"
+                    BackgroundColor="White">
+
+                    <StackLayout
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="Start"
+                        Padding="4"
+                        BackgroundColor="{StaticResource primaryColor}">
+
+                        <Label
+                            Text="Sin Existencia"
+                            TextColor="White"
+                            FontSize="Medium"
+                            HorizontalOptions="Center"/>
+                    </StackLayout>
+
+                    <Label
+                        Text="No se encontraron resultados."
+                        HorizontalOptions="CenterAndExpand"
+                        VerticalOptions="CenterAndExpand"
+                        FontSize="Medium"
+                        IsVisible="False"
+                        x:Name="LblExistenceResult"/>
+
+                    <ListView
+                        HasUnevenRows="True"
+                        VerticalOptions="StartAndExpand"
+                        HorizontalOptions="FillAndExpand"
+                        x:Name="NoExistenceList"
+                        ItemSelected="NoStock_OnItemSelected"/>
+
+                    <Button
+                        Text="Cerrar"
+                        TextColor="Red"
+                        BackgroundColor="Transparent"
+                        VerticalOptions="End"
+                        HorizontalOptions="FillAndExpand"
+                        Clicked="CloseNoExistenceList_OnClicked"/>
+                </StackLayout>
+
+            </Grid>
+
+            <!--Activity Indicator's Modal-->
+            <StackLayout 
+                RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+                RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}" 
+                RelativeLayout.XConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=0}"
+                RelativeLayout.YConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=0}"
+                x:Name="loadingContainer" 
+                BackgroundColor="#60303030" 
+                IsVisible="False">
+
+                <StackLayout 
+                        VerticalOptions="CenterAndExpand"
+                        HorizontalOptions="CenterAndExpand"
+                        BackgroundColor="White" 
+                        Orientation="Horizontal" 
+                        Padding="10">
+
+                    <ActivityIndicator 
+                            IsRunning="False" 
+                            HorizontalOptions="Start" 
+                            x:Name="loading"/>
+
+                    <Label 
+                            Text="" 
+                            HorizontalOptions="CenterAndExpand" 
+                            VerticalOptions="CenterAndExpand" 
+                            x:Name="textoEspera"/>
+                </StackLayout>
+
+            </StackLayout>
+
+        </RelativeLayout>
+
+    </StackLayout>
+
+</NuevoPedidoPage:BasePage>

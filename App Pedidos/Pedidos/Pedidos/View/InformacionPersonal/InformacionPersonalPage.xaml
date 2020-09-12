@@ -1,0 +1,86 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Pedidos.View.InformacionPersonal.InformacionPersonalPage"
+             xmlns:viewModel="clr-namespace:Pedidos.ViewModel.Vendedor;assembly=Pedidos"
+             Title="Mi Información">
+
+  <!--<ContentPage.BindingContext>
+    <viewModel:InformacionPersonaPageViewModel/>
+  </ContentPage.BindingContext>-->
+
+  <AbsoluteLayout x:Name="mainAbsoluteContainer">
+
+    <!--Pagina de informacion del vendedor-->
+    <StackLayout x:Name="infoContainer" Opacity="0"
+                 AbsoluteLayout.LayoutFlags="All" AbsoluteLayout.LayoutBounds="0, 0, 1, 1">
+
+      <StackLayout x:Name="headerContainer" HorizontalOptions="FillAndExpand"
+                   Padding="10, 5" Orientation="Horizontal">
+
+        <StackLayout HorizontalOptions="Start">
+
+          <Image Source="ic_account_circle_black_24dp" WidthRequest="70" HeightRequest="70"
+                 VerticalOptions="CenterAndExpand" HorizontalOptions="CenterAndExpand"/>
+
+        </StackLayout>
+
+        <StackLayout>
+
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+              <RowDefinition Height="*"/>
+              <RowDefinition Height="*"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <Label Text="Nombre Vendedor" Grid.Column="0" Grid.Row="0"/>
+            <Label Text="Vendedor Nro: 5"  Grid.Column="0" Grid.Row="1"/>
+            <Label Text="Estado: Activo"  Grid.Column="0" Grid.Row="2"/>
+          </Grid>
+
+        </StackLayout>
+
+      </StackLayout>
+
+    </StackLayout>
+
+    <!--Informative Modal Layout-->
+    <ContentView AbsoluteLayout.LayoutBounds="0, 0, 1, 1"
+                 AbsoluteLayout.LayoutFlags="All" x:Name="modalInformativeContainer"
+                 IsVisible="False" Opacity="0" BackgroundColor="#95c6de" Padding="0">
+
+      <AbsoluteLayout>
+
+        <StackLayout AbsoluteLayout.LayoutBounds=".955, .009, .08, .08" AbsoluteLayout.LayoutFlags="All">
+
+          <Label Text="X" FontSize="38" TextColor="Red"
+                 x:Name="lblCerrarModal" HorizontalOptions="End">
+
+            <!--<Label.GestureRecognizers>
+                <TapGestureRecognizer Tapped="CerrarModal_OnTapped"/>
+              </Label.GestureRecognizers>-->
+          </Label>
+
+          <StackLayout.GestureRecognizers>
+            <TapGestureRecognizer Tapped="CerrarModal_OnTapped"/>
+          </StackLayout.GestureRecognizers>
+        </StackLayout>
+
+        <Image Source="help_dialogo_informacion_personal" Opacity="0" x:Name="imgDialogo"
+               AbsoluteLayout.LayoutFlags="All" AbsoluteLayout.LayoutBounds="1, .15, .65, .57"/>
+
+        <Image Source="help_half_informacion_general" Opacity="0" x:Name="imgInformacion"
+               AbsoluteLayout.LayoutFlags="All" AbsoluteLayout.LayoutBounds="0, 1, .5, .7"/>
+
+      </AbsoluteLayout>
+
+    </ContentView>
+
+  </AbsoluteLayout>
+
+</ContentPage>

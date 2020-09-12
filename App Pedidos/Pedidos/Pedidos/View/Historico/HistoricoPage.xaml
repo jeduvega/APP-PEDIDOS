@@ -1,0 +1,135 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<root:BasePage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:root="clr-namespace:Pedidos.View;assembly:Pedidos"
+             xmlns:viewModel="clr-namespace:Pedidos.View.Historico;assembly=Pedidos"
+             xmlns:android="clr-namespace:Pedidos.CustomRenderers.Android;assembly=Pedidos"
+             x:Class="Pedidos.View.Historico.HistoricoPage"
+             Title="Pedidos">
+
+    <RelativeLayout>
+
+        <StackLayout
+            Padding="5" 
+            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}">
+
+            <Frame 
+                BackgroundColor="White" 
+                Padding="0, 1, 4, 1">
+
+                <android:CustomSearchBar  
+                    x:Name="MainSearchBar"
+                    HeightRequest="35" 
+                    FontSize="Medium" 
+                    Placeholder="Buscar..."
+                    PlaceholderColor="{StaticResource accent}"
+                    TextChanged="SearchBar_OnTextChanged"/>
+
+            </Frame>
+
+            <StackLayout 
+                VerticalOptions ="CenterAndExpand" 
+                IsVisible="False" 
+                x:Name="lblResultContainer">
+
+                <Label 
+                    x:Name="lblResultados" 
+                    HorizontalOptions="Center"
+                    TextColor="{StaticResource primaryColor}" 
+                    FontSize="Small" 
+                    Text="No se encontraron resultados."/>
+
+            </StackLayout>
+
+            <android:InfiniteListView 
+                HasUnevenRows="True"
+                ItemSelected="ListView_OnItemSelected"
+                x:Name="historico_InfiniteListView">
+
+                <android:InfiniteListView.Header>
+                    <StackLayout
+                        Padding="4"
+                        VerticalOptions="Start"
+                        BackgroundColor="{StaticResource primaryColor}">
+
+                        <Grid 
+                            ColumnSpacing="3">
+
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="70"/>
+                                <ColumnDefinition Width="30"/>
+                                <ColumnDefinition Width="150"/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackLayout
+                                Grid.Column="0" 
+                                Grid.ColumnSpan="2"
+                                Grid.Row="0"
+                                Spacing="1"
+                                Orientation="Horizontal">
+
+                                <Label 
+                                    Text="Pedidos: " 
+                                    x:Name="lblPedido"
+                                    HorizontalOptions="Start"
+                                    TextColor="White"
+                                    FontSize="Small"/>
+
+                                <Label 
+                                    Text="0" 
+                                    x:Name="lblPedidoQty"
+                                    HorizontalOptions="StartAndExpand"
+                                    TextColor="White"
+                                    FontSize="Small"/>
+
+                            </StackLayout>
+
+                            <StackLayout
+                                Grid.Column="2" 
+                                Grid.ColumnSpan="2"
+                                Grid.Row="0"
+                                Orientation="Horizontal">
+
+                                <Label 
+                                    Text="Total:" 
+                                    x:Name="lblTotalPedido"
+                                    HorizontalOptions="Start"
+                                    TextColor="White"
+                                    FontSize="Small"/>
+
+                                <Label 
+                                    Text="0" 
+                                    x:Name="lblPedidoTotal"
+                                    HorizontalOptions="StartAndExpand"
+                                    TextColor="White"
+                                    FontSize="Small"/>
+
+                            </StackLayout>
+
+                        </Grid>
+
+                    </StackLayout>
+
+                </android:InfiniteListView.Header>
+            </android:InfiniteListView>
+
+        </StackLayout>
+
+        <StackLayout
+            x:Name="LoadingContainer"
+            IsVisible="False"
+            BackgroundColor="#C0808080"
+            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}">
+
+            <ActivityIndicator
+                x:Name="Loading"
+                IsRunning="False"
+                VerticalOptions="CenterAndExpand"/>
+        </StackLayout>
+
+    </RelativeLayout>
+
+</root:BasePage>

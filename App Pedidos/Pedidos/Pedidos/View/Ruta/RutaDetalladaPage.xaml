@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<root:BasePage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"             
+             xmlns:root="clr-namespace:Pedidos.View;assembly:Pedidos"
+             xmlns:android="clr-namespace:Pedidos.CustomRenderers.Android;assembly=Pedidos"
+             x:Class="Pedidos.View.Ruta.RutaDetalladaPage"
+             Title="Detalle de Ruta">
+
+    <root:BasePage.Content>
+
+        <StackLayout 
+            x:Name="detalleRutaContainer" 
+            Padding="5"
+            AbsoluteLayout.LayoutFlags="All" 
+            AbsoluteLayout.LayoutBounds="0,0,1,1">
+
+            <Frame 
+                BackgroundColor="White"
+                Padding="5"
+                HorizontalOptions="FillAndExpand">
+
+                <StackLayout 
+                    x:Name="encabezadoRutaContainer">
+
+                    <Grid 
+                        RowSpacing="5">
+                        
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!--Fila 1-->
+                        <StackLayout 
+                            Grid.Row="0" 
+                            Grid.Column="0" 
+                            Grid.ColumnSpan="2" 
+                            HorizontalOptions="CenterAndExpand"
+                            Padding="5">
+
+                            <Label 
+                                x:Name="lblNombreRuta"
+                                TextColor="Black"
+                                HorizontalOptions="Center"
+                                FontSize="Large"/>
+
+                        </StackLayout>
+
+                        <!--Fila 2-->
+                        <StackLayout 
+                            Grid.Row="1" 
+                            Grid.Column="0">
+
+                            <Label 
+                                Text="Dias disponible: "
+                                TextColor="{StaticResource primaryColor}"
+                                HorizontalOptions="Start"/>
+                            
+                            <Label 
+                                x:Name="lblDiasRuta"
+                                TextColor="{StaticResource accent}"
+                                HorizontalOptions="StartAndExpand"/>
+
+                        </StackLayout>
+
+                        <StackLayout 
+                            Grid.Row="1" 
+                            Grid.Column="1">
+
+                            <Label 
+                                Text="Zona: "
+                                TextColor="{StaticResource primaryColor}"
+                                HorizontalOptions="Start"/>
+                            
+                            <Label 
+                                x:Name="lblZonaRuta"
+                                TextColor="{StaticResource accent}"
+                                HorizontalOptions="StartAndExpand"/>
+
+                        </StackLayout>
+                    </Grid>
+
+                </StackLayout>
+
+            </Frame >
+
+            <Frame 
+                BackgroundColor="White" 
+                Padding="5"
+                HorizontalOptions="FillAndExpand" 
+                VerticalOptions="FillAndExpand">
+
+                <StackLayout 
+                    x:Name="listaClientesRutaContainer" 
+                    VerticalOptions="FillAndExpand">
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="40"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <StackLayout 
+                            Orientation="Horizontal"
+                            Grid.Column="0"
+                            Grid.Row="0"
+                            Spacing="5" 
+                            Padding="5">
+
+                            <android:CustomRoundedFrame 
+                                Padding="6" 
+                                CornerRadio="5"
+                                BackgroundColor="{StaticResource primaryColor}"
+                                HorizontalOptions="FillAndExpand">
+
+                                <StackLayout 
+                                    HorizontalOptions="CenterAndExpand"
+                                    Orientation="Horizontal">
+
+                                    <Label 
+                                        Text="Cliente(s): " 
+                                        HorizontalOptions="Center"
+                                        TextColor="White"/>
+
+                                    <Label 
+                                        Text="0" 
+                                        HorizontalOptions="Center"
+                                        TextColor="White" 
+                                        x:Name="lblTotalClientesRuta"/>
+
+                                </StackLayout>
+
+                            </android:CustomRoundedFrame>
+
+                        </StackLayout>
+
+                        <!--Layout contenedor de los clientes de la ruta-->
+                        <StackLayout 
+                            VerticalOptions="FillAndExpand" 
+                            Grid.Column="0" 
+                            Grid.Row="1">
+
+                            <StackLayout 
+                                VerticalOptions="CenterAndExpand" 
+                                HorizontalOptions="CenterAndExpand"
+                                IsVisible="False">
+                                
+                                <Label 
+                                    Text="La ruta no tiene clientes."
+                                    HorizontalOptions="Center"
+                                    x:Name="lblResultTotalClientesRuta"/>
+                                
+                            </StackLayout>
+
+                            <ListView 
+                                x:Name="listaClientesRuta" 
+                                HasUnevenRows="True" 
+                                VerticalOptions="FillAndExpand"/>
+                        </StackLayout>
+
+                    </Grid>
+
+                </StackLayout>
+            </Frame>
+
+        </StackLayout>
+        
+    </root:BasePage.Content>
+
+</root:BasePage>

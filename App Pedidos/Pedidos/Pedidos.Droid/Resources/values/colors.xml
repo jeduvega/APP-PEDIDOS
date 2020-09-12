@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<resources>
+
+  <color name="primary">#003d59</color>
+  <color name="primaryDark">#012032</color>
+  <color name="accent">#75c200</color>
+
+  <color name="my_blue">#3498DB</color>
+  <color name="my_green">#77D065</color>
+  <color name="my_purple">#B455B6</color>
+  <color name="my_gray">#738182</color>
+  
+  <!--APL Color Scheme - Base APL Theme-->
+  <color name="apl_base">#607D8B</color>
+  <color name="apl_baseDark">#455A64</color>
+  <color name="apl_accent">#90BCD4</color>
+
+  <!--New Color Scheme - New Theme-->
+  <color name="new_base">#2A3F54</color>
+  <color name="new_baseDark">#172D44</color>
+  <color name="new_accent">#1ABB9C</color>
+
+  <!--Stepha's Color Scheme - Stepha's Theme-->
+  <!--<color name="stepha_base">#001E63</color>-->
+  <color name="stepha_base">#001850</color>
+  <color name="stepha_baseDark">#16223D</color>
+  <color name="stepha_accent">#00CCEA</color>
+
+  <!--Carlos's Color Scheme - Carlos's Theme-->
+  <color name="carlos_base">#4682b4</color>
+  <color name="carlos_baseDark">#2c5272</color>
+  <color name="carlos_accent">#a9a9a9</color>
+
+  <!--My Color Scheme - My personal Theme-->
+  <color name="personal_base">#1D2430</color>
+  <color name="personal_baseDark">#1a1a1c</color>
+  <color name="personal_accent">#4682b4</color>
+
+  <color name="entry_background">#ffffff</color>
+  <color name="entry_border_default">#777777</color>
+
+  <color name="white">#FFFFFF</color>
+  <color name="whitesecondary">#f1f1f1</color>
+  <color name="whitetransparente">#ceffffff</color>
+  <color name="botonlogin">#00ffffff</color>
+  <color name="transparente">#07000000</color>
+
+</resources>

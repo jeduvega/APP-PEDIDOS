@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Pedidos.CustomRenderers;assembly=Pedidos"
+             xmlns:forms="clr-namespace:FAB.Forms;assembly=FAB.Forms"
+             x:Class="Pedidos.View.MetaDiaria.MetaDetallePage"
+             Title="Meta Detalle">
+
+    <ContentPage.Content>
+
+        <StackLayout>
+
+            <StackLayout
+                HorizontalOptions="FillAndExpand"
+                VerticalOptions="Start"
+                BackgroundColor="{StaticResource primaryColor}"
+                Padding="0,8">
+
+                <Label
+                    Text="Lista de items"
+                    FontSize="Large"
+                    TextColor="White"
+                    x:Name="lblNombreMeta"
+                    HorizontalOptions="CenterAndExpand"/>
+            </StackLayout>
+
+            <ListView
+                x:Name="MetaDetalleListView"
+                HasUnevenRows="True"
+                VerticalOptions="FillAndExpand"
+                ItemSelected="MetaDetalleListView_ItemSelected"/>
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

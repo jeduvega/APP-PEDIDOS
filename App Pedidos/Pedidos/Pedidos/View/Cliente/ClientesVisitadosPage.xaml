@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<root:BasePage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:root="clr-namespace:Pedidos.View;assembly:Pedidos"
+             xmlns:android="clr-namespace:Pedidos.CustomRenderers.Android;assembly=Pedidos"
+             xmlns:viewModel="clr-namespace:Pedidos.ViewModel.Clientes;assembly=Pedidos"
+             x:Class="Pedidos.View.Cliente.ClientesVisitadosPage"
+             Title="Visitados">
+
+    <RelativeLayout>
+        
+        <StackLayout 
+            x:Name="mainContainer" 
+            Spacing="8" 
+            Padding="5"
+            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}">
+
+            <Frame 
+                BackgroundColor="White" 
+                Padding="0, 1, 4, 1"
+                VerticalOptions="Start">
+
+                <android:CustomSearchBar 
+                    x:Name="buscador"  
+                    HeightRequest="35"
+                    FontSize="17" 
+                    Placeholder="Buscar..." 
+                    PlaceholderColor="{StaticResource accent}"
+                    TextChanged="SearchBar_OnTextChanged"/>
+
+            </Frame>
+
+            <StackLayout 
+                x:Name="lblResutlContainer" 
+                IsVisible="false"
+                HorizontalOptions="CenterAndExpand" 
+                VerticalOptions="CenterAndExpand">
+
+                <Label 
+                    x:Name="lblResultados" 
+                    HorizontalOptions="Center"
+                    TextColor="Black" 
+                    FontSize="13" 
+                    Text="No se há visitado ningún cliente."/>
+            
+            </StackLayout>
+
+            <android:InfiniteListView 
+                HasUnevenRows="True"
+                ItemSelected="ListView_OnItemSelected"
+                x:Name="ListaClientesVisitados"/>        
+
+        </StackLayout>
+        
+        <StackLayout
+            x:Name="LoadingContainer"
+            IsVisible="False"
+            BackgroundColor="#C0808080"
+            RelativeLayout.WidthConstraint="{ConstraintExpression Type=RelativeToParent, Property=Width, Factor=1}"
+            RelativeLayout.HeightConstraint="{ConstraintExpression Type=RelativeToParent, Property=Height, Factor=1}">
+
+            <ActivityIndicator
+                x:Name="Loading"
+                IsRunning="False"
+                VerticalOptions="CenterAndExpand"/>
+        </StackLayout>
+    </RelativeLayout>    
+
+</root:BasePage>

@@ -1,0 +1,37 @@
+﻿using Pedidos.Model.AppModels.Enums;
+using System;
+
+namespace Pedidos.Model.AppModels
+{
+    public class PersonaMovil
+    {
+        public int PersonaId { get; set; }
+        public byte TipoDocumento { get; set; }
+        public string NoIdentificacion { get; set; }
+        public byte DigitoChequeo { get; set; }
+        public string Representante { get; set; }
+        public string RazonSocial { get; set; }
+        public string NombreCompleto { get; set; }
+        public string PrimerNombre { get; set; }
+        public string PrimerApellido { get; set; }
+        public string SegundoNombre { get; set; }
+        public string SegundoApellido { get; set; }
+        public string Alias { get; set; }
+        public string Direccion { get; set; }
+        public string Telefono { get; set; }
+        public string Telefono2 { get; set; }
+        public string Email { get; set; }
+        public short? PaisId { get; set; }
+        public short? DepartamentoId { get; set; }
+        public short? CiudadId { get; set; }
+        public short? BarrioId { get; set; }
+        public byte EstadoCivil { get; set; }
+        public short CiudadExpedicionId { get; set; }
+        public DateTime? FechaNacimiento { get; set; }
+        public byte Genero { get; set; }
+        public TipoPersona TipoPersonaId { get; set; }
+        public byte RegimenId { get; set; }
+        public byte TipoContribuyenteId { get; set; }
+        public DateTime FechaSistema { get; set; }
+    }
+}
