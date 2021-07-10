@@ -13,6 +13,7 @@ namespace Pedidos.Model.DBMovil
         public string HostLocal { get; set; }
         public string Password { get; set; }
         public bool RecordarPassword { get; set; }
+        public string Imei { get; set; }
         public bool Servidor { get; set; }
         public bool Informacion { get; set; }
         public bool ExigeOrden { get; set; }

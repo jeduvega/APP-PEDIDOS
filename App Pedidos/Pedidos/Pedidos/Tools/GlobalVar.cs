@@ -18,6 +18,5 @@ namespace Pedidos.Tools
         public static short DiaActual { get; set; }
         public static bool PermisoConfig { get; set; }
         public static string AuthHeaderValue { get; set; }
-        public static string Imei { get; set; }
     }
 }

@@ -38,56 +38,54 @@ namespace WebAPI.Controllers
         [Route("WebApi/Vendedores/Nuevo/Cliente/{vendedorId}/{rutaId}/{equipoId}")]
         public IHttpActionResult Post([FromBody]ClientesNuevosDb cliente, int vendedorId, short rutaId, short equipoId)
         {
-            return BadRequest(ModelState);
-            //try
-            //{
-            //    ServerLog.Add("verificando estado del modelo de servidor");
-            //    if (!ModelState.IsValid)
-            //    {
-            //        return BadRequest(ModelState);
-            //    }
+            try
+            {
+                ServerLog.Add("verificando estado del modelo de servidor");
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest(ModelState);
+                }
 
-            //    ServerLog.Add("ejecutando metodos para insertar nuevo cliente");
-            //    _clienteService.NuevoCliente(cliente, vendedorId, rutaId, equipoId);
-            //}
-            //catch (Exception error)
-            //{
-            //    var messageError = error.InnerException?.InnerException?.InnerException?.Message ??
-            //                       error.InnerException?.InnerException?.Message ??
-            //                       error.InnerException?.Message ?? error.Message;
+                ServerLog.Add("ejecutando metodos para insertar nuevo cliente");
+                _clienteService.NuevoCliente(cliente, vendedorId, rutaId, equipoId);
+            }
+            catch (Exception error)
+            {
+                var messageError = error.InnerException?.InnerException?.InnerException?.Message ??
+                                   error.InnerException?.InnerException?.Message ??
+                                   error.InnerException?.Message ?? error.Message;
 
-            //    ServerLog.Add($"Error proveniente del equipo nro: {equipoId} operado por el vendedor nro: {vendedorId}");
-            //    ServerLog.Add(error);
-            //    throw new Exception(messageError, error);
-            //}
+                ServerLog.Add($"Error proveniente del equipo nro: {equipoId} operado por el vendedor nro: {vendedorId}");
+                ServerLog.Add(error);
+                throw new Exception(messageError, error);
+            }
 
-            //return Ok();
+            return Ok();
         }
 
         [Route("WebApi/Vendedores/Nuevo/ClienteMovil/{vendedorId}/{rutaId}/{equipoId}")]
         public IHttpActionResult PostC([FromBody]ClienteMovil c, int vendedorId, short rutaId, short equipoId)
         {
-            return BadRequest(ModelState);
-            //try
-            //{
-            //    if (!ModelState.IsValid)
-            //    {
-            //        return BadRequest(ModelState);
-            //    }
+            try
+            {
+                if (!ModelState.IsValid)
+                {
+                    return BadRequest(ModelState);
+                }
 
-            //    _clienteService.NuevoCliente(c, vendedorId, rutaId, equipoId);
-            //}
-            //catch (Exception error)
-            //{
-            //    var messageError = error.InnerException?.InnerException?.InnerException?.Message ??
-            //                       error.InnerException?.InnerException?.Message ??
-            //                       error.InnerException?.Message ?? error.Message;
-            //    ServerLog.Add($"Error proveniente del equipo nro: {equipoId} operado por el vendedor nro: {vendedorId}");
-            //    ServerLog.Add(error);
-            //    throw new Exception(messageError, error);
-            //}
+                _clienteService.NuevoCliente(c, vendedorId, rutaId, equipoId);
+            }
+            catch (Exception error)
+            {
+                var messageError = error.InnerException?.InnerException?.InnerException?.Message ??
+                                   error.InnerException?.InnerException?.Message ??
+                                   error.InnerException?.Message ?? error.Message;
+                ServerLog.Add($"Error proveniente del equipo nro: {equipoId} operado por el vendedor nro: {vendedorId}");
+                ServerLog.Add(error);
+                throw new Exception(messageError, error);
+            }
 
-            //return Ok();
+            return Ok();
         }
 
         #endregion

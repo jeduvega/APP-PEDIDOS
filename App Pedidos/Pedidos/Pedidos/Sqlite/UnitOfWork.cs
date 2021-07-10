@@ -173,7 +173,7 @@ namespace Pedidos.Sqlite
             _infoServiceRepository = null;
             _lastLocationRepository = null;
             _gpsRepository = null;
-            DataAccess<ParametrizarDb>._conn = null;
+            //DataAccess<ParametrizarDb>._conn = null;
             _pSucursalRepository = null;
 
             _zPedidoComboRepository = null;

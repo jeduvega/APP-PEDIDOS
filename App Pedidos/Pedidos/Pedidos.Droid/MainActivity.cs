@@ -37,60 +37,60 @@ namespace Pedidos.Droid
 
         protected override void OnCreate(Bundle bundle)
         {
-            try
+            base.OnCreate(bundle);
+
+            ButtonCircleRenderer.Init();
+            TabLayoutResource = Resource.Layout.Tabbar;
+            ToolbarResource = Resource.Layout.Toolbar;
+
+            //var uniqueId = GetImei();
+
+            global::Xamarin.Forms.Forms.Init(this, bundle);
+            LoadApplication(new App());
+
+            AppDomain.CurrentDomain.UnhandledException += SaveErrorOnCrash;
+
+            AppService.Current.LocationServiceConnected += (object sender, ServiceConnectedEventArgs e) =>
             {
-                base.OnCreate(bundle);
-
-                ButtonCircleRenderer.Init();
-                TabLayoutResource = Resource.Layout.Tabbar;
-                ToolbarResource = Resource.Layout.Toolbar;
-
-                var uniqueId = GetImei();
-
-                global::Xamarin.Forms.Forms.Init(this, bundle);
-                LoadApplication(new App(uniqueId));
-
-                AppDomain.CurrentDomain.UnhandledException += SaveErrorOnCrash;
-
-                AppService.Current.LocationServiceConnected += (object sender, ServiceConnectedEventArgs e) =>
-                {
-                    Log.Debug("Service", "ServiceConnected Event Raised");
-                    // notifies us of location changes from the system
-                    AppService.Current.LocationService.LocationChanged += HandleLocationChanged;
-                    //notifies us of user changes to the location provider (ie the user disables or enables GPS)
-                    AppService.Current.LocationService.ProviderDisabled += HandleProviderDisabled;
-                    AppService.Current.LocationService.ProviderEnabled += HandleProviderEnabled;
-                    // notifies us of the changing status of a provider (ie GPS no longer available)
-                    AppService.Current.LocationService.StatusChanged += HandleStatusChanged;
-                };
-            }
-            catch 
-            {
-                //ignore
-            }
+                Log.Debug("Service", "ServiceConnected Event Raised");
+                // notifies us of location changes from the system
+                AppService.Current.LocationService.LocationChanged += HandleLocationChanged;
+                //notifies us of user changes to the location provider (ie the user disables or enables GPS)
+                AppService.Current.LocationService.ProviderDisabled += HandleProviderDisabled;
+                AppService.Current.LocationService.ProviderEnabled += HandleProviderEnabled;
+                // notifies us of the changing status of a provider (ie GPS no longer available)
+                AppService.Current.LocationService.StatusChanged += HandleStatusChanged;
+            };
         }
 
         private string GetImei()
         {
-            var tm = (TelephonyManager)GetSystemService(TelephonyService);
-            string imei;
-            if (Build.VERSION.SdkInt >= BuildVersionCodes.M)
+            try
             {
-                //Mayores a Android 6.0
-                int permissionCheck = Convert.ToInt32(ContextCompat.CheckSelfPermission(this, Android.Manifest.Permission.ReadPhoneState));
-
-                if (permissionCheck != PermissionChecker.PermissionGranted)
+                var tm = (TelephonyManager)GetSystemService(TelephonyService);
+                string imei;
+                if (Build.VERSION.SdkInt >= BuildVersionCodes.M)
                 {
-                    ActivityCompat.RequestPermissions(this, new string[] { Android.Manifest.Permission.ReadPhoneState }, 0);
-                    Thread.Sleep(5000);
-                    permissionCheck = Convert.ToInt32(ContextCompat.CheckSelfPermission(this, Android.Manifest.Permission.ReadPhoneState));
-                    if (permissionCheck != PermissionChecker.PermissionGranted) return "";
+                    //Mayores a Android 6.0
+                    int permissionCheck = Convert.ToInt32(ContextCompat.CheckSelfPermission(this, Android.Manifest.Permission.ReadPhoneState));
+
+                    if (permissionCheck != PermissionChecker.PermissionGranted)
+                    {
+                        ActivityCompat.RequestPermissions(this, new string[] { Android.Manifest.Permission.ReadPhoneState }, 0);
+                        Thread.Sleep(5000);
+                        permissionCheck = Convert.ToInt32(ContextCompat.CheckSelfPermission(this, Android.Manifest.Permission.ReadPhoneState));
+                        if (permissionCheck != PermissionChecker.PermissionGranted) return "";
+                    }
                 }
+
+                imei = tm.GetImei(0);
+
+                return imei;
             }
-
-            imei = tm.GetImei(0);
-
-            return imei;
+            catch
+            {
+                return string.Empty;
+            }
         }
 
         protected void SaveErrorOnCrash(object sender, UnhandledExceptionEventArgs e)

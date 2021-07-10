@@ -782,6 +782,26 @@
                                         HorizontalOptions="End">
 
                                         <Label 
+                                            Text="Embalaje: " 
+                                            FontSize="Small"
+                                            TextColor="Black" 
+                                            HorizontalOptions="End"/>
+
+                                        <Label 
+                                            Text="0" 
+                                            FontSize="Small"
+                                            TextColor="Black" 
+                                            HorizontalOptions="End"
+                                            x:Name="lblEmbalaje"/>
+
+                                    </StackLayout>
+
+                                    <StackLayout 
+                                        Orientation="Horizontal" 
+                                        Spacing="4" 
+                                        HorizontalOptions="End">
+
+                                        <Label 
                                             Text="Precio Unitario: " 
                                             FontSize="Small"
                                             TextColor="Black" 

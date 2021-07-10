@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Linq.Expressions;
-using Microsoft.Practices.ObjectBuilder2;
 using Pedidos.Interface.Android;
 using Xamarin.Forms;
 using Pedidos.Model.DBMovil.Prueba;
@@ -14,7 +13,7 @@ namespace Pedidos.Sqlite
 {
     public class DataAccess<TEntity> : IDisposable where TEntity :  new()
     {
-        public static SQLiteConnection _conn = null;
+        private SQLiteConnection _conn = null;
         private const string _dbName = "App_Plus.sqlite";
         private IConfig _config { get => DependencyService.Get<IConfig>(); }
         public string dbRoute { get => Path.Combine(_config.DirectorioDb, _dbName); }

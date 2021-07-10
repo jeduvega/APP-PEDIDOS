@@ -509,10 +509,10 @@ namespace Pedidos.View.Configuracion
 
         private async Task SetNroEquipo()
         {
-            if (string.IsNullOrEmpty(GlobalVar.Imei))
+            if (string.IsNullOrEmpty(App.LocalData.Imei))
                 throw new Exception("Hay un error con los datos del dispositivo!");
 
-            var nroEquipo = await _pCajaService.GetNroEquipoXImei(GlobalVar.Imei);
+            var nroEquipo = await _pCajaService.GetNroEquipoXImei(App.LocalData.Imei);
 
             if (nroEquipo == 0)
                 throw new Exception("Este dispositivo no tiene asignado un identificador de equipo asignado en el sistema principal, contacte con el administrador para mas información!");

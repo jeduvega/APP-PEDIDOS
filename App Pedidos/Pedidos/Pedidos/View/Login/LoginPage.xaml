@@ -316,6 +316,15 @@
                             Placeholder="Escriba aquí" 
                             FontSize="Small"/>
 
+                        <Label 
+                            Text="Imei" 
+                            Style="{StaticResource subTitleText}"/>
+
+                        <Entry 
+                            x:Name="txtImei" 
+                            Placeholder="Escriba aquí" 
+                            FontSize="Small"/>
+
                     </StackLayout>
 
                     <StackLayout 

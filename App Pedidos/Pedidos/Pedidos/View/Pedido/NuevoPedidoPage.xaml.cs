@@ -1923,6 +1923,7 @@ namespace Pedidos.View.Pedido
             lblTotal.Text = IsUpdate ? "$" + (qty * p.PrecioPublico1).ToString("##,###,##0")
                                        : "$" + p.PrecioPublico1.ToString("#,###,##0");
             txtCantidad.Text = qty.ToString();
+            lblEmbalaje.Text = p.Embalaje.ToString();
 
             tablaPrecios.IsVisible = false;
             especialLayout.IsVisible = true;
@@ -1935,6 +1936,7 @@ namespace Pedidos.View.Pedido
             lblTotal.Text = IsUpdate ? "$" + PrecioPorCantidad(qty, p, true).ToString("##,###,##0")
                                        : "$" + p.PrecioPublico1.ToString("#,###,##0");
             txtCantidad.Text = qty.ToString();
+            lblEmbalaje.Text = p.Embalaje.ToString();
 
             tablaPrecios.IsVisible = true;
             especialLayout.IsVisible = false;
@@ -2318,6 +2320,7 @@ namespace Pedidos.View.Pedido
                 lblNombreProducto.Text = string.Empty;
                 lblPrecioEspecial.Text = "$0";
                 lblPrecioUnitario.Text = "$0";
+                lblEmbalaje.Text = string.Empty;
                 tablaPrecios.IsVisible = false;
                 especialLayout.IsVisible = false;
                 txtCantidad.Text = string.Empty;

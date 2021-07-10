@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 using Pedidos.Helpers.Herramientas;
@@ -9,12 +8,10 @@ using Pedidos.LocalServices;
 using Pedidos.Model.AppModels;
 using Pedidos.View.MasterPage;
 using Xamarin.Forms;
-using Pedidos.Model.DBMovil;
 using Pedidos.Services;
 using Pedidos.ServidorServices;
 using Pedidos.Sqlite;
 using Pedidos.Tools;
-using Pedidos.ViewModel;
 using Plugin.Connectivity;
 using Pedidos.Model.AppModels.Enums;
 
@@ -208,8 +205,7 @@ namespace Pedidos.View.Login
                 var usuariosDb = EntityConverterMovil.MovilUserToDbUser(usuarios);
                 UnitOfWorkGlobal.UsuarioRepository.InsertAll(usuariosDb);
 
-                if (App.LocalData.IdEquipo == 0)
-                    await SetNroEquipo();
+                await SetNroEquipo();
 
                 await GetParametrosEquipo(App.LocalData.IdEquipo);
 
@@ -233,11 +229,19 @@ namespace Pedidos.View.Login
             {
                 await SesionBoton();
             }
-            catch (Exception ex)
+            catch (InvalidOperationException inv)
             {
-                LoadingScreen(false);
+                SeguimientoDeErrores.AddEntry(inv);
+                await DisplayAlert("Alerta", inv.Message, "Ok");
+            }
+            catch (Exception ex)
+            {              
                 SeguimientoDeErrores.AddEntry(ex);
                 await DisplayAlert("Alerta", "Ocurrio el siguiente error mientras iniciaba sesión:" + ex.Message, "Ok");
+            }
+            finally
+            {
+                LoadingScreen(false);
             }
         }
 
@@ -262,11 +266,10 @@ namespace Pedidos.View.Login
 
                 LoadingScreen(true, "Guardando configuración de hosts...");
 
-                if (App.LocalData.Host != txtHostLocal.Text)
-                {
-                    App.LocalData.Host = txtHostLocal.Text;
-                    _parametrizarLocalService.UpdateConfig(App.LocalData);
-                }
+                App.LocalData.Host = txtHostLocal.Text;
+                App.LocalData.Imei = txtImei.Text;
+
+                _parametrizarLocalService.UpdateConfig(App.LocalData);
 
                 //if (App.ClienteMqtt == null)
                 //    App.CreateMqttManager(_parametrizarLocalService);
@@ -329,13 +332,20 @@ namespace Pedidos.View.Login
 
                 await IniciaSesion(userData);
             }
-            catch (Exception ex)
+            catch (InvalidOperationException inv)
             {
-                LoadingScreen(false);
+                SeguimientoDeErrores.AddEntry(inv);
+                await DisplayAlert("Alerta", inv.Message, "Ok");
+            }
+            catch (Exception ex)
+            {              
                 SeguimientoDeErrores.AddEntry(ex);
                 await DisplayAlert("Alerta", "Ocurrio el siguiente error mientras iniciaba sesión:" + ex.Message, "Ok");
             }
-
+            finally
+            {
+                LoadingScreen(false);
+            }
         }
 
         private async Task SesionBoton()
@@ -419,6 +429,7 @@ namespace Pedidos.View.Login
                     txtPass.Text = string.IsNullOrEmpty(App.LocalData.Password) ? "" : DependencyService.Get<ISecurity>().Desencriptar(App.LocalData.Password);
                     recordarPass.Checked = App.LocalData.RecordarPassword;
                     txtHostLocal.Text = string.IsNullOrEmpty(App.LocalData.Host) ? "" : App.LocalData.Host;
+                    txtImei.Text = App.LocalData.Imei;
                 });
             }
             catch (Exception ex)
@@ -511,18 +522,21 @@ namespace Pedidos.View.Login
         private void ValidarAntesDeLogin()
         {
             if (App.LocalData.IdEquipo == 0)
-                throw new Exception("Contacte con el personal administrativo para asignarle un id de equipo a su dispositivo!");
+                throw new InvalidOperationException("Contacte con el personal administrativo para asignarle un id de equipo a su dispositivo!");
 
             if (App.LocalData.SucursalId == 0)
-                throw new Exception("Contacte con el personal administrativo para asignar su dispositivo a una sucursal!");
+                throw new InvalidOperationException("Contacte con el personal administrativo para asignar su dispositivo a una sucursal!");
+
+            if (string.IsNullOrWhiteSpace(App.LocalData.Imei))
+                throw new InvalidOperationException("Configure el Imei antes de iniciar sesion");
         }
 
         private async Task SetNroEquipo()
         {
-            if (string.IsNullOrEmpty(GlobalVar.Imei))
-                throw new Exception($"Imei no valido, Imei : {GlobalVar.Imei}");
+            if (string.IsNullOrEmpty(App.LocalData.Imei))
+                throw new Exception($"Imei no valido, Imei : {App.LocalData.Imei}");
 
-            var nroEquipo = await _pCajaServidorService.GetNroEquipoXImei("351878091946990");
+            var nroEquipo = await _pCajaServidorService.GetNroEquipoXImei(App.LocalData.Imei);
 
             if (nroEquipo == 0)
                 throw new Exception("Este dispositivo no tiene asignado un identificador de equipo asignado en el sistema principal, contacte con el administrador para mas información!");
@@ -608,8 +622,6 @@ namespace Pedidos.View.Login
 
         #endregion
 
-        #endregion
-
         private async void Test_Click(object sender, EventArgs e)
         {
             try
@@ -671,5 +683,8 @@ namespace Pedidos.View.Login
             //{ 0.5, 1, new Animation (v => image.Scale = v, 2, 1) }
             //}.Commit(this, "ChildAnimations", 16, 4000, null, (v, c) => { });
         }
+
+        #endregion
+
     }
 }

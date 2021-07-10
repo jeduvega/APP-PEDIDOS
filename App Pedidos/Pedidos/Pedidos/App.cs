@@ -35,9 +35,9 @@ namespace Pedidos
             //get => true;
         }
 
-        public App(string imei)
+        public App()
         {
-            GlobalVar.Imei = imei;
+            //GlobalVar.Imei = imei;
             UnitOfWorkGlobal.CrearTablas();
             _configService = new ParametrizarLocalService();
             CreateStyles();
