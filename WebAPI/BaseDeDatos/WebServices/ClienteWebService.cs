@@ -1,8 +1,11 @@
-﻿using System;
+﻿using MoreLinq;
+using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Globalization;
 using System.Linq;
-using MoreLinq;
+using System.Net;
+using System.Text.RegularExpressions;
 using WebAPI.BaseDeDatos.Context;
 using WebAPI.BaseDeDatos.Context.ServidorModels;
 using WebAPI.BaseDeDatos.Context.ServidorModels.Datos_cliente;
@@ -115,6 +118,9 @@ namespace WebAPI.BaseDeDatos.WebServices
         //Obtiene los clientes de la ruta actual
         public List<ClientesRutasMovil> GetClientesRuta(int idVendedor, int rutaId, short sucursalId, DateTime appDate)
         {
+            ActualizarCoordenadas();
+            converterToCoordenadas(500);
+
             var fecha = appDate.Date;
 
             var clientesVisitados = _db.ClientesVisitados
@@ -147,7 +153,10 @@ namespace WebAPI.BaseDeDatos.WebServices
                         Email = c.Persona.Email,
                         BarrioId = c.Persona.BarrioId,
                         NoIdentificacion = c.Persona.NoIdentificacion,
-                        AplicaDpc = c.AplicaDpc
+                        AplicaDpc = c.AplicaDpc,
+                        Coordenadas = c.Coordenadas,
+                        UrlGps = c.UrlGps,
+                        FechaUltimoPedido= c.SalidasDeMercancias.Max(x => x.FechaDeSalida),
                     }
                 }).OrderBy(y => y.Orden).ToList();
 
@@ -363,6 +372,9 @@ namespace WebAPI.BaseDeDatos.WebServices
                         ccs.FechaInicioLista,
                         ccs.FechaFinLista,
                         c.Persona.Alias,
+                        c.Coordenadas,
+                        c.UrlGps,
+                        fechaUltimoPedido = c.SalidasDeMercancias.Max(x => x.FechaDeSalida),
                         pedidos = c.SalidasDeMercancias.Count
                     } into g
                     select new ClienteMovil
@@ -396,7 +408,10 @@ namespace WebAPI.BaseDeDatos.WebServices
                         FechaInicioLista = g.Key.FechaInicioLista,
                         FechaFinLista = g.Key.FechaFinLista,
                         Alias = g.Key.Alias,
-                        Pedidos = g.Key.pedidos
+                        Pedidos = g.Key.pedidos,
+                        Coordenadas = g.Key.Coordenadas,
+                        UrlGps = g.Key.UrlGps,
+                        FechaUltimoPedido = g.Key.fechaUltimoPedido,
                     }).OrderBy(x => x.NombreCompleto).ToList();
         }
 
@@ -787,6 +802,213 @@ namespace WebAPI.BaseDeDatos.WebServices
                 return 0;
 
             return (registro.CupoNeto - registro.SaldoCartera);
+        }
+
+        #endregion
+
+        #region Actualizar Coordenadas
+
+        private void ActualizarCoordenadas()
+        {
+            var clientesPendientes = _db.Clientes
+                .Where(c => c.Coordenadas == "PENDIENTE" && !string.IsNullOrEmpty(c.UrlGps))
+                .ToList();
+
+            foreach (var cliente in clientesPendientes)
+            {
+                try
+                {
+                    if (ValidUrl(cliente.UrlGps))
+                    {
+                        // Llama a tu función que extrae coordenadas desde la URL
+                        double? lat = null;
+                        double? lng = null;
+                        bool status = false;
+                        var extracUrl = ExtraerUrl(cliente.UrlGps);
+
+                        (status, lat, lng) = ExtraerCoordenadas(extracUrl);
+                        if (!status)
+                        {
+                            (status, lat, lng) = ExtractLatLng(extracUrl);
+                        }
+                        if (!status)
+                        {
+                            (status, lat, lng) = ExtractFromMapsSearchUrl(extracUrl);
+                        }
+                        if (status)
+                        {
+                            cliente.Coordenadas = $"{lat};{lng}";
+                        }
+                    }
+                    else
+                    {
+                        cliente.Coordenadas = "NO VALID";
+                    }
+                }
+                catch (Exception ex)
+                {
+                    // Aquí puedes loguear el error si tienes un sistema de logs
+                    // o simplemente continuar con el siguiente
+                    Console.WriteLine($"Error actualizando cliente {cliente.PersonaId}: {ex.Message}");
+                }
+            }
+
+            _db.SaveChanges();
+        }
+
+        public void converterToCoordenadas(int take)
+        {
+            var query = _db.Clientes.OrderBy(c => c.PersonaId)
+                        .Where(c => !string.IsNullOrEmpty(c.UrlGps) && string.IsNullOrEmpty(c.Coordenadas))
+                        .Take(take)
+                        .ToList();
+
+            query.ForEach(x =>
+            {
+                if (ValidUrl(x.UrlGps))
+                {
+                    var url = ExtraerUrl(x.UrlGps);
+                    double? lat = null;
+                    double? lng = null;
+                    bool status = false;
+
+                    (status, lat, lng) = ExtraerCoordenadas(url);
+                    if (!status)
+                    {
+                        (status, lat, lng) = ExtractLatLng(url);
+                    }
+                    if (!status)
+                    {
+                        (status, lat, lng) = ExtractFromMapsSearchUrl(url);
+                    }
+
+                    if (status)
+                    {
+                        x.Coordenadas = $"{lat};{lng}";
+                    }
+                    else
+                    {
+                        x.Coordenadas = "NO VALID";
+                    }
+
+                }
+                else
+                {
+                    x.Coordenadas = "NO VALID";
+                }
+            });
+
+            _db.SaveChanges();
+        }
+
+
+        private bool ValidUrl(string url)
+        {
+            return !string.IsNullOrWhiteSpace(url) &&
+                   Uri.TryCreate(url, UriKind.Absolute, out Uri uriResult) &&
+                   (uriResult.Scheme == Uri.UriSchemeHttp || uriResult.Scheme == Uri.UriSchemeHttps) &&
+                   // Comprobar que el texto original coincide exactamente con la URL analizada
+                   uriResult.AbsoluteUri == url.Trim();
+        }
+
+        private string ExtraerUrl(string gpsUrl)
+        {
+            try
+            {
+                var request = (HttpWebRequest)WebRequest.Create(gpsUrl);
+                request.Method = "HEAD";
+                request.AllowAutoRedirect = false;
+
+                using (var response = (HttpWebResponse)request.GetResponse())
+                {
+                    if ((int)response.StatusCode == 301 || (int)response.StatusCode == 302)
+                    {
+                        string urlFinal = response.Headers["Location"];
+                        return urlFinal;
+                    }
+                }
+
+                return "No Valid";
+            }
+            catch (Exception)
+            {
+
+                return "No Valid";
+            }
+        }
+
+        public static (bool ok, double? Latitud, double? Longitud) ExtraerCoordenadas(string url)
+        {
+            if (string.IsNullOrWhiteSpace(url))
+                return (false, null, null);
+
+            // Busca !3dLAT!4dLNG en la URL
+            var regex = new Regex(@"!3d([-+]?[0-9]*\.?[0-9]+)!4d([-+]?[0-9]*\.?[0-9]+)");
+            var match = regex.Match(url);
+
+            if (match.Success && match.Groups.Count == 3)
+            {
+                if (double.TryParse(match.Groups[1].Value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lat) &&
+                    double.TryParse(match.Groups[2].Value, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double lng))
+                {
+                    return (true, lat, lng);
+                }
+            }
+
+            return (false, null, null);
+        }
+
+        static (bool ok, double lat, double lon) ExtractLatLng(string url)
+        {
+            var atPart = url.Split('@');
+            if (atPart.Length < 2) return (false, 0, 0);
+
+            var coords = atPart[1].Split(',');
+            if (coords.Length < 2) return (false, 0, 0);
+
+            if (double.TryParse(coords[0], NumberStyles.Float, CultureInfo.InvariantCulture, out double lat) &&
+                double.TryParse(coords[1], NumberStyles.Float, CultureInfo.InvariantCulture, out double lon))
+            {
+                return (true, lat, lon);
+            }
+
+            return (false, 0, 0);
+        }
+
+        (bool ok, double lat, double lon) ExtractFromMapsSearchUrl(string url)
+        {
+            try
+            {
+                var uri = new Uri(url);
+                var path = uri.AbsolutePath; // "/maps/search/10.473164,+-73.260362"
+                var segments = path.Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);
+
+                // Buscar segmento que tenga "numbers,coordinates"
+                foreach (var seg in segments)
+                {
+                    if (seg.Contains(","))
+                    {
+                        var parts = seg.Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries);
+                        if (parts.Length == 2)
+                        {
+                            string latStr = parts[0].Replace("+", "").Trim();
+                            string lonStr = parts[1].Replace("+", "").Trim();
+
+                            if (double.TryParse(latStr, NumberStyles.Float, CultureInfo.InvariantCulture, out double lat) &&
+                                double.TryParse(lonStr, NumberStyles.Float, CultureInfo.InvariantCulture, out double lon))
+                            {
+                                return (true, lat, lon);
+                            }
+                        }
+                    }
+                }
+            }
+            catch
+            {
+                // Ignorar errores de parseo
+            }
+
+            return (false, 0, 0);
         }
 
         #endregion

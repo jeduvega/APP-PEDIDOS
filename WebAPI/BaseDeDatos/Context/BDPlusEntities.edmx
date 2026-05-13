@@ -1141,7 +1141,9 @@
           <Property Name="Vie" Type="bit" Nullable="false" />
           <Property Name="Sab" Type="bit" Nullable="false" />
           <Property Name="Dom" Type="bit" Nullable="false" />
-        </EntityType>
+		  <Property Name="UrlGps" Type="nvarchar" MaxLength="1000" Nullable="true" />
+		  <Property Name="Coordenadas" Type="nvarchar" MaxLength="100" Nullable="true" />
+		</EntityType>
         <EntityType Name="ClientesCortePuntos">
           <Key>
             <PropertyRef Name="PersonaId" />
@@ -17599,6 +17601,8 @@
           <Property Name="Vie" Type="Boolean" Nullable="false" />
           <Property Name="Sab" Type="Boolean" Nullable="false" />
           <Property Name="Dom" Type="Boolean" Nullable="false" />
+		  <Property Name="UrlGps" Type="String" MaxLength="1000" Nullable="true" Unicode="true" />
+          <Property Name="Coordenadas" Type="String" MaxLength="100" Nullable="true" Unicode="true" />
           <NavigationProperty Name="AjustePuntos" Relationship="Self.FK_dbo_AjustePuntos_dbo_Clientes_ClienteId" FromRole="Clientes" ToRole="AjustePuntos" />
           <NavigationProperty Name="BonoKardexes" Relationship="Self.FK_dbo_BonoKardex_dbo_Clientes_ClienteId" FromRole="Clientes" ToRole="BonoKardex" />
           <NavigationProperty Name="Bonos" Relationship="Self.FK_dbo_Bonos_dbo_Clientes_PersonaId" FromRole="Clientes" ToRole="Bonos" />
@@ -34850,6 +34854,8 @@
                 <ScalarProperty Name="Vie" ColumnName="Vie" />
                 <ScalarProperty Name="Sab" ColumnName="Sab" />
                 <ScalarProperty Name="Dom" ColumnName="Dom" />
+				<ScalarProperty Name="UrlGps" ColumnName="UrlGps" />
+				<ScalarProperty Name="Coordenadas" ColumnName="Coordenadas" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

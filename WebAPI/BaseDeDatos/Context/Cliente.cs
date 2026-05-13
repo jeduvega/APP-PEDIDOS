@@ -52,6 +52,8 @@ namespace WebAPI.BaseDeDatos.Context
         public bool Vie { get; set; }
         public bool Sab { get; set; }
         public bool Dom { get; set; }
+        public string UrlGps { get; set; }
+        public string Coordenadas { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AjustePunto> AjustePuntos { get; set; }

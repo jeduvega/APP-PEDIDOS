@@ -19,8 +19,8 @@ namespace WebAPI
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);
 
-            var mqttServer = new MqttServer();
-            mqttServer.Start();
+            //var mqttServer = new MqttServer();
+            //mqttServer.Start();
         }
     }
 }

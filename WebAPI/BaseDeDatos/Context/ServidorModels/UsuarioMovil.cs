@@ -10,6 +10,7 @@ namespace WebAPI.BaseDeDatos.Context.ServidorModels
         public int UsuarioId { get; set; }
         public string Contrasena { get; set; }
         public string NombreUsuario { get; set; }
+        public string ContrasenaNew { get; set; }
 
     }
 }

@@ -1,0 +1,19 @@
+
+
+--------------------------------------------------------------------------------
+14-11-2025 - 11:09:14 - EXCEPCION
+Mensaje: El relleno entre caracteres no es válido y no se puede quitar. 
+Fuente del error: mscorlib 
+Seguimiento del error:    en System.Security.Cryptography.RijndaelManagedTransform.DecryptData(Byte[] inputBuffer, Int32 inputOffset, Int32 inputCount, Byte[]& outputBuffer, Int32 outputOffset, PaddingMode paddingMode, Boolean fLast)
+   en System.Security.Cryptography.RijndaelManagedTransform.TransformFinalBlock(Byte[] inputBuffer, Int32 inputOffset, Int32 inputCount)
+   en System.Security.Cryptography.CryptoStream.FlushFinalBlock()
+   en System.Security.Cryptography.CryptoStream.Dispose(Boolean disposing)
+   en System.IO.Stream.Close()
+   en System.IO.StreamReader.Dispose(Boolean disposing)
+   en System.IO.TextReader.Dispose()
+   en WebAPI.Models.Tools.Tools.Desencriptar(String cadena, Boolean newEncrypt) en D:\Xion\Pedidos Ok\WebAPI\Models\Tools\Tools.cs:línea 87
+   en WebAPI.BaseDeDatos.WebServices.UserWebService.GetUsuarios() en D:\Xion\Pedidos Ok\WebAPI\BaseDeDatos\WebServices\UserWebService.cs:línea 52
+   en WebAPI.Controllers.UsuarioController.GetUsuarios() en D:\Xion\Pedidos Ok\WebAPI\Controllers\UsuarioController.cs:línea 43 
+-------------------------------------------------------------------------------- 
+
+

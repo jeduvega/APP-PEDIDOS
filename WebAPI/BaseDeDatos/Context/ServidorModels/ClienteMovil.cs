@@ -42,6 +42,9 @@ namespace WebAPI.BaseDeDatos.Context.ServidorModels
         public DateTime? FechaFinLista { get; set; }
         public bool Visitado { get; set; }
         public bool NoParticipaEventos { get; set; }
+        public string Coordenadas { get; set; }
+        public string UrlGps { get; set; }
+        public DateTime? FechaUltimoPedido { get; set; }
 
         //Propiedad que contiene los datos empresariales
         public ParamsEmpresa ParametrosEmpresariales { get; set; }
